@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RouteLab" />
+  <title>RouteLab — Multi-Hub Flight Explorer</title>
+
+  <!-- Google Fonts: Space Grotesk, JetBrains Mono, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFEDE6;
+      --text: #111318;
+      --text-muted: #5C6370;
+      --border: #E2E0D8;
+      --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --leg2: #0F766E;
+      --layover: #D97706;
+      --ok: #15803D;
+      --ok-soft: #F0FDF4;
+      --err: #B91C1C;
+      --err-soft: #FEF2F2;
+      --warn-soft: #FFFBEB;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-data {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Safe-area top header */
+    .safe-header {
+      padding-top: env(safe-area-inset-top);
+      background-color: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Surface Cards */
+    .rl-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.03);
+    }
+
+    .rl-card-hover {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .rl-card-hover:hover {
+      border-color: #CBC8BE;
+      box-shadow: 0 4px 12px rgba(17, 19, 24, 0.05);
+    }
+
+    /* Inputs: 16px on mobile prevents iOS Safari auto-zoom */
+    .rl-input {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .rl-input {
+        font-size: 14px;
+      }
+    }
+
+    .rl-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-press {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-press:active {
+      transform: scale(0.98);
+    }
+
+    /* Staggered Reveal */
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: riseIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Layover Diagonal Stripe */
+    .layover-stripe {
+      background-color: var(--layover);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 255, 255, 0.2) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    .bar-seg {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Status Dot */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background-color: var(--text-muted);
+    }
+    .status-dot.live { background-color: var(--ok); }
+    .status-dot.fetching { background-color: var(--layover); }
+    .status-dot.error { background-color: var(--err); }
+
+    /* Loading Skeleton */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #EFEDE6 25%, #E6E3DA 50%, #EFEDE6 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 6px;
+    }
+
+    /* Comparison Table */
+    .compare-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .compare-table th:last-child,
+    .compare-table td:last-child {
+      border-right: none;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(17, 19, 24, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Sticky Bottom Dock */
+    .safe-dock {
+      padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. TOP BAR ==================== -->
+  <header class="sticky top-0 z-30 safe-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Left: Wordmark -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0" style="background-color: var(--text);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+          <span class="font-display text-lg font-bold tracking-tight leading-none" style="color: var(--text);">RouteLab</span>
+          <span class="font-mono-data text-[10px] font-semibold tracking-widest uppercase" style="color: var(--text-muted);">MULTI-HUB DISPATCH</span>
+        </div>
+      </div>
+
+      <!-- Right: Backend Status Pill -->
+      <button id="btn-backend-status" type="button" class="btn-press inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-mono-data font-medium" style="background-color: var(--surface); border-color: var(--border); color: var(--text);">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-label">Demo Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== 2. ROUTE BUILDER BAR ==================== -->
+    <section class="rl-card p-4 sm:p-5 space-y-4 reveal" aria-label="Route Builder">
+      <!-- Primary Inputs Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+
+        <!-- Origin + Swap + Destination -->
+        <div class="md:col-span-5 grid grid-cols-11 gap-2 items-end">
+          <div class="col-span-5">
+            <label for="input-origin" class="block font-mono-data text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Departure</label>
+            <input id="input-origin" list="airport-datalist" maxlength="3" autocomplete="off" spellcheck="false" value="DOH" placeholder="DOH" class="rl-input w-full h-11 px-3 font-display font-bold uppercase tracking-wider" />
+          </div>
+
+          <div class="col-span-1 flex justify-center pb-1">
+            <button id="btn-swap" type="button" title="Swap Departure & Arrival" aria-label="Swap Departure and Arrival" class="btn-press w-9 h-9 rounded-lg border flex items-center justify-center hover:bg-stone-100" style="background-color: var(--surface-subtle); border-color: var(--border); color: var(--text);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="col-span-5">
+            <label for="input-dest" class="block font-mono-data text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Arrival</label>
+            <input id="input-dest" list="airport-datalist" maxlength="3" autocomplete="off" spellcheck="false" value="MIA" placeholder="MIA" class="rl-input w-full h-11 px-3 font-display font-bold uppercase tracking-wider" />
+          </div>
+        </div>
+
+        <!-- Optional Hub 1 & Hub 2 -->
+        <div class="md:col-span-3 grid grid-cols-2 gap-2">
+          <div>
+            <label for="input-hub1" class="block font-mono-data text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Hub 1 (Opt)</label>
+            <div class="relative">
+              <input id="input-hub1" list="airport-datalist" maxlength="3" autocomplete="off" spellcheck="false" value="LHR" placeholder="Any" class="rl-input w-full h-11 pl-3 pr-8 font-display font-bold uppercase tracking-wider" />
+              <button id="clear-hub1" type="button" aria-label="Clear Hub 1" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-stone-200" style="color: var(--text-muted);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="input-hub2" class="block font-mono-data text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Hub 2 (Opt)</label>
+            <div class="relative">
+              <input id="input-hub2" list="airport-datalist" maxlength="3" autocomplete="off" spellcheck="false" value="BCN" placeholder="Any" class="rl-input w-full h-11 pl-3 pr-8 font-display font-bold uppercase tracking-wider" />
+              <button id="clear-hub2" type="button" aria-label="Clear Hub 2" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-stone-200" style="color: var(--text-muted);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Travel Date -->
+        <div class="md:col-span-2">
+          <label for="input-date" class="block font-mono-data text-[10px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Travel Date</label>
+          <input id="input-date" type="date" class="rl-input w-full h-11 px-2.5 font-mono-data font-medium" />
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="md:col-span-2">
+          <button id="btn-map-routes" type="button" class="btn-press w-full h-11 px-4 rounded-lg font-display font-bold text-sm text-white flex items-center justify-center gap-2" style="background-color: var(--accent);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Map Routes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Secondary Compact Filter Row -->
+      <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs" style="border-color: var(--border);">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-1.5" style="color: var(--text-muted);">
+            <span class="font-mono-data text-[11px] uppercase">Min Layover</span>
+            <select id="select-min-layover" class="rl-input h-8 px-2 font-mono-data text-xs font-semibold">
+              <option value="60">60m</option>
+              <option value="90" selected>90m</option>
+              <option value="120">120m</option>
+              <option value="180">180m</option>
+            </select>
+          </label>
+
+          <label class="inline-flex items-center gap-1.5" style="color: var(--text-muted);">
+            <span class="font-mono-data text-[11px] uppercase">Max Layover</span>
+            <select id="select-max-layover" class="rl-input h-8 px-2 font-mono-data text-xs font-semibold">
+              <option value="360">6h</option>
+              <option value="600" selected>10h</option>
+              <option value="960">16h</option>
+              <option value="1440">24h</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none" style="color: var(--text-muted);">
+          <input id="check-next-day" type="checkbox" class="w-4 h-4 rounded accent-blue-700 cursor-pointer" />
+          <span class="text-xs font-medium">Include next-day hub flights <span class="font-mono-data text-[11px]">(+4 units/hub)</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Global Airport Datalist -->
+    <datalist id="airport-datalist">
+      <option value="DOH">Doha — Hamad Intl</option>
+      <option value="DXB">Dubai Intl</option>
+      <option value="AUH">Abu Dhabi — Zayed Intl</option>
+      <option value="RUH">Riyadh — King Khalid</option>
+      <option value="LHR">London — Heathrow</option>
+      <option value="BCN">Barcelona — El Prat</option>
+      <option value="MAD">Madrid — Barajas</option>
+      <option value="CDG">Paris — Charles de Gaulle</option>
+      <option value="FRA">Frankfurt</option>
+      <option value="AMS">Amsterdam — Schiphol</option>
+      <option value="IST">Istanbul</option>
+      <option value="FCO">Rome — Fiumicino</option>
+      <option value="ZRH">Zurich</option>
+      <option value="MIA">Miami Intl</option>
+      <option value="JFK">New York — JFK</option>
+      <option value="LAX">Los Angeles Intl</option>
+      <option value="ORD">Chicago — O'Hare</option>
+      <option value="SFO">San Francisco Intl</option>
+      <option value="BOS">Boston — Logan</option>
+      <option value="IAD">Washington — Dulles</option>
+      <option value="DFW">Dallas / Fort Worth</option>
+      <option value="ATL">Atlanta — Hartsfield-Jackson</option>
+      <option value="YYZ">Toronto — Pearson</option>
+      <option value="SIN">Singapore — Changi</option>
+      <option value="HKG">Hong Kong Intl</option>
+      <option value="NRT">Tokyo — Narita</option>
+      <option value="SYD">Sydney</option>
+    </datalist>
+
+    <!-- Inline Error / Validation Banner -->
+    <div id="error-banner" class="hidden px-4 py-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="background-color: var(--err-soft); border-color: #FECACA; color: var(--err);" role="alert">
+      <div class="flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="error-text" class="font-medium"></span>
+      </div>
+      <button id="btn-retry" type="button" class="font-mono-data font-bold underline self-start sm:self-auto">Retry Fetch</button>
+    </div>
+
+    <!-- Live API Telemetry Ribbon -->
+    <div id="telemetry-ribbon" class="hidden px-3.5 py-2 rounded-lg border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-data" style="background-color: var(--surface-subtle); border-color: var(--border); color: var(--text-muted);">
+      <div id="telemetry-left" class="flex items-center gap-2 flex-wrap"></div>
+      <div id="telemetry-right"></div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loading-skeleton" class="hidden space-y-4" aria-busy="true" aria-label="Loading flights">
+      <div class="rl-card p-5 space-y-3">
+        <div class="skeleton h-4 w-44"></div>
+        <div class="skeleton h-8 w-3/4"></div>
+      </div>
+      <div class="rl-card p-5 space-y-4">
+        <div class="flex justify-between">
+          <div class="skeleton h-5 w-48"></div>
+          <div class="skeleton h-8 w-24"></div>
+        </div>
+        <div class="skeleton h-7 w-full"></div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="skeleton h-14"></div>
+          <div class="skeleton h-14"></div>
+          <div class="skeleton h-14"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RESULTS CONTAINER ==================== -->
+    <div id="results-container" class="space-y-7">
+
+      <!-- SECTION A: DIRECT ROUTE BASELINE -->
+      <section aria-label="Direct Route Baseline" class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono-data text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white" style="background-color: var(--text);">Section A</span>
+            <h2 class="font-display text-sm font-bold uppercase tracking-wide">Direct Route Baseline</h2>
+          </div>
+          <span id="direct-route-tag" class="font-mono-data text-xs" style="color: var(--text-muted);">DOH → MIA</span>
+        </div>
+        <div id="direct-results" class="space-y-3"></div>
+      </section>
+
+      <!-- SECTION B: HUB CONNECTION OPTIONS -->
+      <section aria-label="Hub Connection Options" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border);">
+          <div class="flex items-center gap-2">
+            <span class="font-mono-data text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white" style="background-color: var(--accent);">Section B</span>
+            <h2 class="font-display text-sm font-bold uppercase tracking-wide">Hub Connection Options</h2>
+          </div>
+
+          <!-- Filter Tabs & Sort -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="hub-filter-tabs" class="inline-flex items-center p-0.5 rounded-lg border text-xs font-medium" style="background-color: var(--surface); border-color: var(--border);" role="tablist"></div>
+
+            <div class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg border text-xs" style="background-color: var(--surface); border-color: var(--border);">
+              <span style="color: var(--text-muted);">Sort:</span>
+              <select id="select-sort" class="bg-transparent font-semibold cursor-pointer pr-1" style="color: var(--text);">
+                <option value="fastest">Fastest Total</option>
+                <option value="layover">Shortest Layover</option>
+                <option value="arrival">Earliest Arrival</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Legend -->
+        <div id="bar-legend" class="flex flex-wrap items-center justify-between gap-2 px-0.5 text-[11px] font-medium" style="color: var(--text-muted);">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm inline-block" style="background-color: var(--accent);"></span>Leg 1</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm inline-block layover-stripe"></span>Hub Layover</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm inline-block" style="background-color: var(--leg2);"></span>Leg 2</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-0.5 h-3 inline-block border-l-2 border-dashed" style="border-color: var(--text);"></span>Direct Benchmark</span>
+          </div>
+          <span class="font-mono-data text-[10px]">Proportional to longest itinerary</span>
+        </div>
+
+        <div id="hub-results" class="space-y-4"></div>
+      </section>
+
+      <!-- SECTION C: SIDE-BY-SIDE COMPARISON MATRIX -->
+      <section id="compare-section" aria-label="Side-by-Side Comparison Matrix" class="hidden space-y-3 pt-4 border-t" style="border-color: var(--border);">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono-data text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white" style="background-color: var(--leg2);">Section C</span>
+            <h2 class="font-display text-sm font-bold uppercase tracking-wide">Side-by-Side Comparison Matrix</h2>
+          </div>
+          <button id="btn-clear-compare" type="button" class="btn-press self-start sm:self-auto px-3 py-1.5 rounded-lg border text-xs font-semibold hover:bg-red-50" style="background-color: var(--surface); border-color: var(--border); color: var(--err);">
+            Clear All Saved
+          </button>
+        </div>
+
+        <div id="compare-helper-banner" class="hidden px-4 py-2.5 rounded-lg border text-xs" style="background-color: var(--warn-soft); border-color: #FDE68A; color: #92400E;">
+          Select at least <strong>1 more</strong> hub option above to compare 2+ connecting routes side-by-side against the Direct baseline.
+        </div>
+
+        <div class="rl-card overflow-hidden">
+          <div class="compare-scroll">
+            <table id="compare-table" class="compare-table text-xs"></table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== STICKY BOTTOM COMPARISON BAR ==================== -->
+  <div id="compare-dock" class="hidden fixed bottom-0 left-0 right-0 z-30 safe-dock shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="dock-count-badge" class="font-mono-data text-xs font-bold px-2.5 py-1 rounded-full text-white shrink-0" style="background-color: var(--text);">0</span>
+        <div class="min-w-0">
+          <div id="dock-title" class="text-xs font-bold truncate">Saved for Comparison</div>
+          <div id="dock-subtitle" class="text-[11px] truncate" style="color: var(--text-muted);">Select 2+ options to compare vs Direct</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-dock-clear" type="button" class="btn-press px-2.5 py-2 rounded-lg text-xs font-semibold" style="color: var(--text-muted);">Clear</button>
+        <button id="btn-dock-jump" type="button" class="btn-press px-4 py-2 rounded-lg text-xs font-display font-bold text-white" style="background-color: var(--accent);">
+          Compare Saved →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BACKEND CONFIGURATION MODAL ==================== -->
+  <div id="backend-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="rl-card w-full max-w-md p-5 sm:p-6 space-y-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-title" class="font-display text-lg font-bold">AeroDataBox Backend Proxy</h3>
+          <p class="text-xs mt-1" style="color: var(--text-muted);">
+            Connect your Google Apps Script Web App URL (ending in <code class="font-mono-data">/exec</code>) to pull live flight schedules &amp; terminals. Leave blank for Demo Mode.
+          </p>
+        </div>
+        <button id="btn-modal-close" type="button" aria-label="Close modal" class="p-1 rounded hover:bg-stone-100" style="color: var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="input-script-url" class="block font-mono-data text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Google Apps Script /exec URL</label>
+        <input id="input-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="rl-input w-full h-11 px-3 font-mono-data text-xs" />
+        <p class="text-[11px]" style="color: var(--text-muted);">Stored privately in this device's <code class="font-mono-data">localStorage</code> (never uploaded to GitHub).</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button id="btn-modal-demo" type="button" class="btn-press px-3 py-2 rounded-lg border text-xs font-semibold hover:bg-stone-50" style="border-color: var(--border); color: var(--text-muted);">
+          Use Demo Mode
+        </button>
+        <button id="btn-modal-save" type="button" class="btn-press px-4 py-2 rounded-lg text-xs font-display font-bold text-white" style="background-color: var(--accent);">
+          Save &amp; Map Routes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // BACKEND CONFIGURATION
+      // Option A (Hardcoded): Paste your Google Apps Script /exec URL below so
+      //   the app connects automatically on every device (visible in public GitHub).
+      // Option B (Private, Recommended): Leave blank "" and paste your /exec URL
+      //   inside the app's top-right status modal (saved privately in localStorage).
+      // =========================================================================
+      const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLyvd51b750Ha7RAzTZzOZNtZaG5vLS9JdCdK8Hy3CxVWJ-OS8FZPQFzEg-ThMROEj/exec";
+      const STORAGE_URL_KEY = "routelab_script_url_v1";
+
+      // =========================================================================
+      // STATE
+      // =========================================================================
+      const state = {
+        scriptUrl: localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_SCRIPT_URL,
+        origin: 'DOH',
+        dest: 'MIA',
+        hub1: 'LHR',
+        hub2: 'BCN',
+        date: getTomorrowISO(),
+        minLayover: 90,
+        maxLayover: 600,
+        includeNextDay: false,
+        activeHubTab: 'ALL',
+        sortBy: 'fastest',
+        flights: [],
+        directFlights: [],
+        itineraries: [],
+        savedIds: [],
+        lastTelemetry: null,
+        isLoading: false
+      };
+
+      // =========================================================================
+      // DOM ELEMENTS
+      // =========================================================================
+      const el = {
+        btnBackendStatus: document.getElementById('btn-backend-status'),
+        statusDot: document.getElementById('status-dot'),
+        statusLabel: document.getElementById('status-label'),
+        inputOrigin: document.getElementById('input-origin'),
+        inputDest: document.getElementById('input-dest'),
+        btnSwap: document.getElementById('btn-swap'),
+        inputHub1: document.getElementById('input-hub1'),
+        inputHub2: document.getElementById('input-hub2'),
+        clearHub1: document.getElementById('clear-hub1'),
+        clearHub2: document.getElementById('clear-hub2'),
+        inputDate: document.getElementById('input-date'),
+        btnMapRoutes: document.getElementById('btn-map-routes'),
+        selectMinLayover: document.getElementById('select-min-layover'),
+        selectMaxLayover: document.getElementById('select-max-layover'),
+        checkNextDay: document.getElementById('check-next-day'),
+        errorBanner: document.getElementById('error-banner'),
+        errorText: document.getElementById('error-text'),
+        btnRetry: document.getElementById('btn-retry'),
+        telemetryRibbon: document.getElementById('telemetry-ribbon'),
+        telemetryLeft: document.getElementById('telemetry-left'),
+        telemetryRight: document.getElementById('telemetry-right'),
+        loadingSkeleton: document.getElementById('loading-skeleton'),
+        resultsContainer: document.getElementById('results-container'),
+        directRouteTag: document.getElementById('direct-route-tag'),
+        directResults: document.getElementById('direct-results'),
+        hubFilterTabs: document.getElementById('hub-filter-tabs'),
+        selectSort: document.getElementById('select-sort'),
+        barLegend: document.getElementById('bar-legend'),
+        hubResults: document.getElementById('hub-results'),
+        compareSection: document.getElementById('compare-section'),
+        compareHelperBanner: document.getElementById('compare-helper-banner'),
+        compareTable: document.getElementById('compare-table'),
+        btnClearCompare: document.getElementById('btn-clear-compare'),
+        compareDock: document.getElementById('compare-dock'),
+        dockCountBadge: document.getElementById('dock-count-badge'),
+        dockTitle: document.getElementById('dock-title'),
+        dockSubtitle: document.getElementById('dock-subtitle'),
+        btnDockClear: document.getElementById('btn-dock-clear'),
+        btnDockJump: document.getElementById('btn-dock-jump'),
+        backendModal: document.getElementById('backend-modal'),
+        inputScriptUrl: document.getElementById('input-script-url'),
+        btnModalClose: document.getElementById('btn-modal-close'),
+        btnModalDemo: document.getElementById('btn-modal-demo'),
+        btnModalSave: document.getElementById('btn-modal-save')
+      };
+
+      // =========================================================================
+      // DATE & TIME UTILITIES (iOS Safari Safe)
+      // =========================================================================
+      function getTomorrowISO() {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        const offset = d.getTimezoneOffset() * 60000;
+        return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+      }
+
+      function addDaysISO(isoDate, days) {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + days));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      /**
+       * AeroDataBox returns UTC strings like "2026-12-20 05:10Z".
+       * iOS Safari requires "T" instead of space for reliable Date parsing.
+       */
+      function parseUtcDate(str) {
+        if (!str) return null;
+        const normalized = String(str).trim().replace(' ', 'T');
+        const dt = new Date(normalized);
+        return isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function extractLocalHHMM(localStr) {
+        if (!localStr) return '--:--';
+        const match = String(localStr).match(/(\d{2}:\d{2})/);
+        return match ? match[1] : '--:--';
+      }
+
+      function extractDatePart(localStr) {
+        if (!localStr) return '';
+        const match = String(localStr).match(/^(\d{4}-\d{2}-\d{2})/);
+        return match ? match[1] : '';
+      }
+
+      function formatDuration(mins) {
+        if (mins == null || isNaN(mins)) return '—';
+        const abs = Math.abs(Math.round(mins));
+        const h = Math.floor(abs / 60);
+        const m = abs % 60;
+        if (h === 0) return `${m}m`;
+        return `${h}h ${m < 10 ? '0' + m : m}m`;
+      }
+
+      function formatTerminal(term) {
+        if (!term || term === '—' || term === '-' || String(term).trim() === '') return null;
+        const t = String(term).trim();
+        return /^T/i.test(t) || t.length > 2 ? t : `T${t}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      // =========================================================================
+      // BUILT-IN DEMO MODE DATA GENERATOR (Anchored to Selected Travel Date)
+      // =========================================================================
+      const DEMO_OFFSETS = {
+        DOH: 3, LHR: 0, BCN: 1, MAD: 1, CDG: 1,
+        MIA: -5, JFK: -5, LAX: -8, ORD: -6
+      };
+
+      function buildDemoFlight(dateISO, spec) {
+        const [from, to, code, airline, depHHMM, durMin, depT, arrT, aircraft] = spec;
+        const [h, m] = depHHMM.split(':').map(Number);
+        const fromOff = DEMO_OFFSETS[from] || 0;
+        const toOff = DEMO_OFFSETS[to] || 0;
+
+        // Compute UTC departure from local departure
+        const [yr, mo, dy] = dateISO.split('-').map(Number);
+        const depUtcMs = Date.UTC(yr, mo - 1, dy, h - fromOff, m);
+        const arrUtcMs = depUtcMs + durMin * 60000;
+
+        const fmtIso = (ms, offHrs) => {
+          const shifted = new Date(ms + offHrs * 3600000);
+          const yyyy = shifted.getUTCFullYear();
+          const mm = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+          const dd = String(shifted.getUTCDate()).padStart(2, '0');
+          const hh = String(shifted.getUTCHours()).padStart(2, '0');
+          const mn = String(shifted.getUTCMinutes()).padStart(2, '0');
+          if (offHrs === null) return `${yyyy}-${mm}-${dd} ${hh}:${mn}Z`;
+          const sign = offHrs >= 0 ? '+' : '-';
+          const absOff = String(Math.abs(offHrs)).padStart(2, '0');
+          return `${yyyy}-${mm}-${dd} ${hh}:${mn}${sign}${absOff}:00`;
+        };
+
+        const depUtc = fmtIso(depUtcMs, null);
+        const arrUtc = fmtIso(arrUtcMs, null);
+
+        return {
+          id: `${code}_${depUtc}`.replace(/\s+/g, ''),
+          airline,
+          code,
+          from,
+          to,
+          depLocal: fmtIso(depUtcMs, fromOff),
+          arrLocal: fmtIso(arrUtcMs, toOff),
+          depUtc,
+          arrUtc,
+          durationMin: durMin,
+          depTerminal: depT,
+          arrTerminal: arrT,
+          aircraft
+        };
+      }
+
+      const DEMO_SPECS = [
+        // Direct DOH -> US
+        ['DOH', 'MIA', 'QR 777', 'Qatar Airways', '08:05', 985, 'Main', 'S', 'Airbus A350-1000'],
+        ['DOH', 'JFK', 'QR 701', 'Qatar Airways', '08:15', 865, 'Main', '8', 'Airbus A350-1000'],
+        ['DOH', 'JFK', 'QR 703', 'Qatar Airways', '01:55', 870, 'Main', '8', 'Boeing 777-300ER'],
+        ['DOH', 'LAX', 'QR 739', 'Qatar Airways', '08:20', 1060, 'Main', 'B', 'Airbus A350-1000'],
+        ['DOH', 'ORD', 'QR 725', 'Qatar Airways', '08:00', 915, 'Main', '5', 'Boeing 777-300ER'],
+
+        // Leg 1: DOH -> Hubs
+        ['DOH', 'LHR', 'QR 011', 'Qatar Airways', '02:05', 435, 'Main', '4', 'Airbus A380-800'],
+        ['DOH', 'LHR', 'BA 122', 'British Airways', '01:40', 455, 'Main', '5', 'Boeing 777-300ER'],
+        ['DOH', 'LHR', 'QR 003', 'Qatar Airways', '07:45', 435, 'Main', '4', 'Airbus A350-1000'],
+        ['DOH', 'BCN', 'QR 137', 'Qatar Airways', '02:00', 425, 'Main', '1', 'Boeing 787-9'],
+        ['DOH', 'BCN', 'QR 145', 'Qatar Airways', '08:15', 425, 'Main', '1', 'Boeing 787-9'],
+        ['DOH', 'MAD', 'QR 149', 'Qatar Airways', '01:25', 465, 'Main', '4S', 'Boeing 777-300ER'],
+        ['DOH', 'MAD', 'QR 151', 'Qatar Airways', '08:10', 465, 'Main', '4S', 'Airbus A350-900'],
+        ['DOH', 'CDG', 'QR 041', 'Qatar Airways', '01:30', 450, 'Main', '1', 'Airbus A380-800'],
+        ['DOH', 'CDG', 'QR 039', 'Qatar Airways', '08:00', 450, 'Main', '1', 'Boeing 777-300ER'],
+
+        // Leg 2: LHR -> US
+        ['LHR', 'MIA', 'BA 207', 'British Airways', '09:45', 595, '5', 'S', 'Airbus A380-800'],
+        ['LHR', 'MIA', 'AA 057', 'American Airlines', '11:15', 595, '3', 'N', 'Boeing 777-300ER'],
+        ['LHR', 'MIA', 'VS 005', 'Virgin Atlantic', '09:40', 615, '3', 'S', 'Boeing 787-9'],
+        ['LHR', 'MIA', 'BA 209', 'British Airways', '14:35', 600, '5', 'S', 'Airbus A380-800'],
+        ['LHR', 'JFK', 'BA 117', 'British Airways', '08:25', 480, '5', '8', 'Boeing 777-300ER'],
+        ['LHR', 'JFK', 'AA 101', 'American Airlines', '10:15', 485, '3', '8', 'Boeing 777-300ER'],
+        ['LHR', 'JFK', 'VS 045', 'Virgin Atlantic', '14:15', 485, '3', '4', 'Airbus A350-1000'],
+        ['LHR', 'LAX', 'BA 283', 'British Airways', '09:50', 675, '5', 'B', 'Airbus A380-800'],
+        ['LHR', 'LAX', 'AA 137', 'American Airlines', '11:55', 675, '3', 'B', 'Boeing 777-300ER'],
+        ['LHR', 'ORD', 'BA 295', 'British Airways', '10:40', 535, '5', '5', 'Airbus A350-1000'],
+        ['LHR', 'ORD', 'AA 087', 'American Airlines', '09:05', 535, '3', '5', 'Boeing 787-9'],
+
+        // Leg 2: BCN -> US
+        ['BCN', 'MIA', 'AA 113', 'American Airlines', '11:00', 635, '1', 'N', 'Boeing 777-200'],
+        ['BCN', 'MIA', 'IB 2629', 'LEVEL / Iberia', '15:05', 645, '1', 'S', 'Airbus A330-200'],
+        ['BCN', 'JFK', 'AA 107', 'American Airlines', '11:30', 550, '1', '8', 'Boeing 777-200'],
+        ['BCN', 'JFK', 'IB 2627', 'LEVEL / Iberia', '15:40', 555, '1', '8', 'Airbus A330-200'],
+        ['BCN', 'LAX', 'IB 2623', 'LEVEL / Iberia', '11:10', 775, '1', 'B', 'Airbus A330-200'],
+
+        // Leg 2: MAD -> US
+        ['MAD', 'MIA', 'AA 069', 'American Airlines', '10:15', 620, '4S', 'N', 'Boeing 777-200'],
+        ['MAD', 'MIA', 'IB 6123', 'Iberia', '11:55', 610, '4S', 'S', 'Airbus A330-300'],
+        ['MAD', 'MIA', 'IB 6117', 'Iberia', '16:35', 610, '4S', 'S', 'Airbus A330-300'],
+        ['MAD', 'JFK', 'IB 6251', 'Iberia', '12:15', 525, '4S', '8', 'Airbus A350-900'],
+        ['MAD', 'LAX', 'IB 6171', 'Iberia', '12:35', 760, '4S', 'B', 'Airbus A350-900'],
+        ['MAD', 'ORD', 'IB 6275', 'Iberia', '11:30', 585, '4S', '5', 'Airbus A330-300'],
+
+        // Leg 2: CDG -> US
+        ['CDG', 'MIA', 'AA 063', 'American Airlines', '10:45', 620, '2A', 'N', 'Boeing 787-8'],
+        ['CDG', 'MIA', 'AF 090', 'Air France', '13:50', 620, '2E', 'S', 'Boeing 777-300ER'],
+        ['CDG', 'JFK', 'AA 045', 'American Airlines', '11:00', 525, '2A', '8', 'Boeing 777-200'],
+        ['CDG', 'JFK', 'AF 006', 'Air France', '15:50', 520, '2E', '1', 'Boeing 777-300ER'],
+        ['CDG', 'LAX', 'AF 066', 'Air France', '10:30', 705, '2E', 'B', 'Boeing 777-300ER'],
+        ['CDG', 'ORD', 'AF 136', 'Air France', '10:55', 565, '2E', '5', 'Airbus A350-900']
+      ];
+
+      function getDemoFlights(dateISO, includeNextDay) {
+        const list = DEMO_SPECS.map(s => buildDemoFlight(dateISO, s));
+        if (includeNextDay) {
+          const nextISO = addDaysISO(dateISO, 1);
+          DEMO_SPECS.filter(s => s[0] !== 'DOH').forEach(s => {
+            list.push(buildDemoFlight(nextISO, s));
+          });
+        }
+        return list;
+      }
+
+      // =========================================================================
+      // STATUS & ERROR UI HELPERS
+      // =========================================================================
+      function setStatus(mode, label) {
+        el.statusDot.className = 'status-dot ' + (mode || '');
+        el.statusLabel.textContent = label;
+      }
+
+      function showError(msg, showRetry = true) {
+        el.errorText.textContent = msg;
+        el.btnRetry.classList.toggle('hidden', !showRetry);
+        el.errorBanner.classList.remove('hidden');
+      }
+
+      function hideError() {
+        el.errorBanner.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // DATA FETCHING (LIVE API OR DEMO MODE)
+      // =========================================================================
+      function readInputs() {
+        const origin = el.inputOrigin.value.trim().toUpperCase().slice(0, 3);
+        const dest = el.inputDest.value.trim().toUpperCase().slice(0, 3);
+        const hub1 = el.inputHub1.value.trim().toUpperCase().slice(0, 3);
+        const hub2 = el.inputHub2.value.trim().toUpperCase().slice(0, 3);
+        const date = el.inputDate.value || getTomorrowISO();
+
+        el.inputOrigin.value = origin;
+        el.inputDest.value = dest;
+        el.inputHub1.value = hub1;
+        el.inputHub2.value = hub2;
+
+        // Validation
+        if (origin.length !== 3 || dest.length !== 3) {
+          showError('Please enter valid 3-letter IATA codes for both Departure and Arrival airports.', false);
+          return false;
+        }
+        if (origin === dest) {
+          showError('Departure and Arrival airports must be different.', false);
+          return false;
+        }
+        if (hub1 && (hub1 === origin || hub1 === dest)) {
+          showError(`Hub 1 (${hub1}) cannot be the same as Departure or Arrival.`, false);
+          return false;
+        }
+        if (hub2 && (hub2 === origin || hub2 === dest)) {
+          showError(`Hub 2 (${hub2}) cannot be the same as Departure or Arrival.`, false);
+          return false;
+        }
+        if (hub1 && hub2 && hub1 === hub2) {
+          showError(`Hub 1 and Hub 2 cannot both be ${hub1}. Clear one or pick a different hub.`, false);
+          return false;
+        }
+
+        state.origin = origin;
+        state.dest = dest;
+        state.hub1 = hub1;
+        state.hub2 = hub2;
+        state.date = date;
+        state.minLayover = Number(el.selectMinLayover.value);
+        state.maxLayover = Number(el.selectMaxLayover.value);
+        state.includeNextDay = el.checkNextDay.checked;
+        return true;
+      }
+
+      async function mapRoutes() {
+        hideError();
+        if (!readInputs()) return;
+
+        // Reset saved comparisons & tab when route changes
+        state.activeHubTab = 'ALL';
+        state.savedIds = [];
+
+        if (!state.scriptUrl) {
+          // DEMO MODE
+          setStatus('', 'Demo Mode');
+          el.telemetryRibbon.classList.add('hidden');
+          state.flights = getDemoFlights(state.date, state.includeNextDay);
+          computeAndRender();
+          return;
+        }
+
+        // LIVE API MODE
+        state.isLoading = true;
+        setStatus('fetching', 'Fetching...');
+        el.loadingSkeleton.classList.remove('hidden');
+        el.resultsContainer.classList.add('hidden');
+        el.telemetryRibbon.classList.add('hidden');
+
+        try {
+          const hubs = [state.hub1, state.hub2].filter(Boolean);
+          const originTargets = [state.dest, ...hubs].join(',');
+
+          const urls = [
+            `${state.scriptUrl}?airport=${encodeURIComponent(state.origin)}&date=${encodeURIComponent(state.date)}&to=${encodeURIComponent(originTargets)}`
+          ];
+
+          const nextDate = addDaysISO(state.date, 1);
+          hubs.forEach(h => {
+            urls.push(`${state.scriptUrl}?airport=${encodeURIComponent(h)}&date=${encodeURIComponent(state.date)}&to=${encodeURIComponent(state.dest)}`);
+            if (state.includeNextDay) {
+              urls.push(`${state.scriptUrl}?airport=${encodeURIComponent(h)}&date=${encodeURIComponent(nextDate)}&to=${encodeURIComponent(state.dest)}`);
+            }
+          });
+
+          const responses = await Promise.all(
+            urls.map(async (u) => {
+              const res = await fetch(u);
+              if (!res.ok) throw new Error(`HTTP ${res.status} from backend proxy`);
+              const json = await res.json();
+              if (json.status === 'error') throw new Error(json.message || 'Backend returned an error');
+              return json;
+            })
+          );
+
+          let allFlights = [];
+          let totalUnits = 0;
+          let cachedCount = 0;
+
+          responses.forEach(r => {
+            if (Array.isArray(r.flights)) allFlights = allFlights.concat(r.flights);
+            if (r.cached) {
+              cachedCount++;
+            } else {
+              totalUnits += Number(r.unitsSpent || 0);
+            }
+          });
+
+          // Deduplicate flights by id
+          const seen = new Set();
+          state.flights = allFlights.filter(f => {
+            if (!f.id || seen.has(f.id)) return false;
+            seen.add(f.id);
+            return true;
+          });
+
+          state.lastTelemetry = {
+            flightsLoaded: state.flights.length,
+            calls: responses.length,
+            cachedCount,
+            unitsSpent: totalUnits
+          };
+
+          setStatus('live', 'Live API');
+          renderTelemetry();
+          computeAndRender();
+        } catch (err) {
+          setStatus('error', 'API Error');
+          showError(`Live API fetch failed: ${err.message}`, true);
+        } finally {
+          state.isLoading = false;
+          el.loadingSkeleton.classList.add('hidden');
+          el.resultsContainer.classList.remove('hidden');
+        }
+      }
+
+      function renderTelemetry() {
+        if (!state.lastTelemetry) {
+          el.telemetryRibbon.classList.add('hidden');
+          return;
+        }
+        const t = state.lastTelemetry;
+        const cacheLabel = t.cachedCount === t.calls
+          ? 'All responses served from 6h cache'
+          : (t.cachedCount > 0 ? `${t.cachedCount}/${t.calls} calls cached` : 'Fresh live pull');
+
+        el.telemetryLeft.innerHTML = `
+          <span style="color: var(--ok); font-weight: 600;">LIVE TELEMETRY</span>
+          <span>·</span>
+          <span>${t.flightsLoaded} flights loaded</span>
+          <span>·</span>
+          <span>${cacheLabel}</span>
+        `;
+        el.telemetryRight.innerHTML = `AeroDataBox units spent: <strong style="color: var(--text);">${t.unitsSpent}</strong>`;
+        el.telemetryRibbon.classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // ROUTING ENGINE (UTC-ACCURATE)
+      // =========================================================================
+      function computeAndRender() {
+        const hubs = [state.hub1, state.hub2].filter(Boolean);
+
+        // 1. Direct Flights
+        state.directFlights = state.flights
+          .filter(f => f.from === state.origin && f.to === state.dest)
+          .map(f => {
+            let dur = f.durationMin;
+            if (!dur) {
+              const d1 = parseUtcDate(f.depUtc);
+              const d2 = parseUtcDate(f.arrUtc);
+              if (d1 && d2) dur = Math.round((d2 - d1) / 60000);
+            }
+            return { ...f, durationMin: dur };
+          })
+          .sort((a, b) => (a.durationMin || 99999) - (b.durationMin || 99999));
+
+        const directBenchmarkMin = state.directFlights.length > 0 && state.directFlights[0].durationMin
+          ? state.directFlights[0].durationMin
+          : null;
+
+        // 2. Hub Connections
+        const itineraries = [];
+        hubs.forEach(hub => {
+          const leg1List = state.flights.filter(f => f.from === state.origin && f.to === hub);
+          const leg2List = state.flights.filter(f => f.from === hub && f.to === state.dest);
+
+          leg1List.forEach(l1 => {
+            const l1ArrUtc = parseUtcDate(l1.arrUtc);
+            const l1DepUtc = parseUtcDate(l1.depUtc);
+            if (!l1ArrUtc || !l1DepUtc) return;
+
+            const l1Dur = l1.durationMin || Math.round((l1ArrUtc - l1DepUtc) / 60000);
+
+            leg2List.forEach(l2 => {
+              const l2DepUtc = parseUtcDate(l2.depUtc);
+              const l2ArrUtc = parseUtcDate(l2.arrUtc);
+              if (!l2DepUtc || !l2ArrUtc) return;
+
+              const layoverMin = Math.round((l2DepUtc - l1ArrUtc) / 60000);
+              if (layoverMin < state.minLayover || layoverMin > state.maxLayover) return;
+
+              const l2Dur = l2.durationMin || Math.round((l2ArrUtc - l2DepUtc) / 60000);
+              const totalAirMin = l1Dur + l2Dur;
+              const totalJourneyMin = totalAirMin + layoverMin;
+              const deltaMin = directBenchmarkMin != null ? (totalJourneyMin - directBenchmarkMin) : null;
+
+              // Comfort Tier
+              let comfort = 'Ideal';
+              let comfortColor = 'var(--ok)';
+              let comfortBg = 'var(--ok-soft)';
+              if (layoverMin < 105) {
+                comfort = 'Tight';
+                comfortColor = 'var(--err)';
+                comfortBg = 'var(--err-soft)';
+              } else if (layoverMin > 270) {
+                comfort = 'Long';
+                comfortColor = 'var(--layover)';
+                comfortBg = 'var(--warn-soft)';
+              }
+
+              // Terminal transfer info
+              const arrT = formatTerminal(l1.arrTerminal);
+              const depT = formatTerminal(l2.depTerminal);
+              let transferNote = 'Terminal info N/A';
+              let isTerminalChange = false;
+              if (arrT && depT) {
+                if (arrT === depT) {
+                  transferNote = `Same Terminal (${arrT})`;
+                } else {
+                  transferNote = `${arrT} → ${depT} Transfer`;
+                  isTerminalChange = true;
+                }
+              } else if (arrT || depT) {
+                transferNote = arrT ? `Arr ${arrT}` : `Dep ${depT}`;
+              }
+
+              itineraries.push({
+                id: `${l1.id}__${l2.id}`,
+                hub,
+                leg1: { ...l1, durationMin: l1Dur },
+                leg2: { ...l2, durationMin: l2Dur },
+                layoverMin,
+                totalAirMin,
+                totalJourneyMin,
+                deltaMin,
+                arrUtcMs: l2ArrUtc.getTime(),
+                comfort,
+                comfortColor,
+                comfortBg,
+                transferNote,
+                isTerminalChange
+              });
+            });
+          });
+        });
+
+        state.itineraries = itineraries;
+        renderDirectSection();
+        renderHubSection(directBenchmarkMin);
+        renderCompareSection(directBenchmarkMin);
+      }
+
+      // =========================================================================
+      // RENDER SECTION A: DIRECT ROUTE BASELINE
+      // =========================================================================
+      function renderDirectSection() {
+        el.directRouteTag.textContent = `${state.origin} → ${state.dest} · ${state.date}`;
+
+        if (state.directFlights.length === 0) {
+          el.directResults.innerHTML = `
+            <div class="rl-card p-4 flex items-center justify-between gap-3 text-xs" style="background-color: var(--surface-subtle);">
+              <span class="font-medium" style="color: var(--text-muted);">No nonstop flights found on <strong>${state.origin} → ${state.dest}</strong> for ${state.date}.</span>
+              <span class="font-mono-data text-[11px]" style="color: var(--text-muted);">0 Direct</span>
+            </div>
+          `;
+          return;
+        }
+
+        el.directResults.innerHTML = state.directFlights.map((f, idx) => {
+          const depT = formatTerminal(f.depTerminal);
+          const arrT = formatTerminal(f.arrTerminal);
+          const isFastest = idx === 0;
+          return `
+            <div class="rl-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 reveal">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${isFastest ? `<span class="font-mono-data text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white" style="background-color: var(--text);">Direct Benchmark</span>` : ''}
+                  <span class="font-mono-data text-xs font-bold" style="color: var(--accent);">${escapeHtml(f.code)}</span>
+                  <span class="text-xs font-semibold">${escapeHtml(f.airline)}</span>
+                  <span class="font-mono-data text-[11px]" style="color: var(--text-muted);">· ${escapeHtml(f.aircraft)}</span>
+                </div>
+                <div class="flex items-baseline gap-2.5 flex-wrap font-mono-data">
+                  <span class="text-xl font-bold">${extractLocalHHMM(f.depLocal)}</span>
+                  <span class="text-xs font-semibold" style="color: var(--text-muted);">${state.origin}${depT ? ` (${depT})` : ''}</span>
+                  <span style="color: var(--text-muted);">→</span>
+                  <span class="text-xl font-bold">${extractLocalHHMM(f.arrLocal)}</span>
+                  <span class="text-xs font-semibold" style="color: var(--text-muted);">${state.dest}${arrT ? ` (${arrT})` : ''}</span>
+                </div>
+              </div>
+
+              <div class="md:text-right shrink-0 flex md:flex-col items-baseline md:items-end justify-between border-t md:border-t-0 pt-3 md:pt-0" style="border-color: var(--border);">
+                <span class="font-mono-data text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Nonstop Duration</span>
+                <span class="font-mono-data text-2xl font-bold" style="color: var(--text);">${formatDuration(f.durationMin)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // RENDER SECTION B: HUB CONNECTION OPTIONS
+      // =========================================================================
+      function renderHubSection(directBenchmarkMin) {
+        const hubs = [state.hub1, state.hub2].filter(Boolean);
+
+        // Build Filter Tabs
+        const tabs = [{ key: 'ALL', label: `All Options (${state.itineraries.length})` }];
+        hubs.forEach(h => {
+          const count = state.itineraries.filter(i => i.hub === h).length;
+          tabs.push({ key: h, label: `Via ${h} (${count})` });
+        });
+
+        if (!tabs.some(t => t.key === state.activeHubTab)) {
+          state.activeHubTab = 'ALL';
+        }
+
+        el.hubFilterTabs.innerHTML = tabs.map(t => {
+          const active = state.activeHubTab === t.key;
+          return `
+            <button type="button" role="tab" aria-selected="${active}" data-hub-tab="${t.key}" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors" style="${active ? 'background-color: var(--text); color: #FFFFFF;' : 'background-color: transparent; color: var(--text-muted);'}">
+              ${t.label}
+            </button>
+          `;
+        }).join('');
+
+        // Filter & Sort
+        let list = state.activeHubTab === 'ALL'
+          ? [...state.itineraries]
+          : state.itineraries.filter(i => i.hub === state.activeHubTab);
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'layover') return a.layoverMin - b.layoverMin;
+          if (state.sortBy === 'arrival') return a.arrUtcMs - b.arrUtcMs;
+          return a.totalJourneyMin - b.totalJourneyMin;
+        });
+
+        // Empty State
+        if (list.length === 0) {
+          el.barLegend.classList.add('hidden');
+          const isDemoEmpty = !state.scriptUrl;
+          el.hubResults.innerHTML = `
+            <div class="rl-card p-8 text-center space-y-3">
+              <div class="font-display text-base font-bold">No Connecting Itineraries Found</div>
+              <p class="text-xs max-w-md mx-auto" style="color: var(--text-muted);">
+                ${isDemoEmpty
+                  ? 'Demo Mode includes sample schedules for <strong>DOH → MIA, JFK, LAX, ORD</strong> via hubs <strong>LHR, BCN, MAD, CDG</strong>. Connect your Live AeroDataBox API to search any global airport pair.'
+                  : 'Try widening your Min/Max Layover window, enabling next-day hub flights, or selecting different transit hubs.'}
+              </p>
+              <div class="flex items-center justify-center gap-2.5 pt-1 flex-wrap">
+                ${isDemoEmpty ? `
+                  <button id="btn-empty-reset" type="button" class="btn-press px-4 py-2 rounded-lg text-xs font-display font-bold text-white" style="background-color: var(--accent);">Reset to DOH → MIA</button>
+                  <button id="btn-empty-api" type="button" class="btn-press px-4 py-2 rounded-lg border text-xs font-semibold" style="background-color: var(--surface); border-color: var(--border); color: var(--text);">Connect Live API</button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+          const resetBtn = document.getElementById('btn-empty-reset');
+          const apiBtn = document.getElementById('btn-empty-api');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              el.inputOrigin.value = 'DOH';
+              el.inputDest.value = 'MIA';
+              el.inputHub1.value = 'LHR';
+              el.inputHub2.value = 'BCN';
+              mapRoutes();
+            });
+          }
+          if (apiBtn) {
+            apiBtn.addEventListener('click', openBackendModal);
+          }
+          return;
+        }
+
+        el.barLegend.classList.remove('hidden');
+
+        // Scale bars against longest displayed itinerary (or direct benchmark if longer)
+        const maxScale = Math.max(
+          directBenchmarkMin || 0,
+          ...list.map(i => i.totalJourneyMin)
+        );
+        const directPct = directBenchmarkMin ? (directBenchmarkMin / maxScale) * 100 : null;
+
+        el.hubResults.innerHTML = list.map((item, idx) => {
+          const isSaved = state.savedIds.includes(item.id);
+          const l1Pct = (item.leg1.durationMin / maxScale) * 100;
+          const layPct = (item.layoverMin / maxScale) * 100;
+          const l2Pct = (item.leg2.durationMin / maxScale) * 100;
+
+          const l1DepT = formatTerminal(item.leg1.depTerminal);
+          const l1ArrT = formatTerminal(item.leg1.arrTerminal);
+          const l2DepT = formatTerminal(item.leg2.depTerminal);
+          const l2ArrT = formatTerminal(item.leg2.arrTerminal);
+
+          const nextDayBadge = extractDatePart(item.leg2.depLocal) > extractDatePart(item.leg1.depLocal)
+            ? `<sup class="text-[10px] font-bold ml-0.5" style="color: var(--layover);">+1d</sup>`
+            : '';
+
+          const deltaHtml = item.deltaMin != null
+            ? `<span class="font-mono-data text-[11px] font-semibold px-2 py-0.5 rounded" style="background-color: var(--warn-soft); color: #92400E;">${item.deltaMin >= 0 ? '+' : '-'}${formatDuration(item.deltaMin)} vs Direct</span>`
+            : `<span class="font-mono-data text-[11px] px-2 py-0.5 rounded" style="background-color: var(--surface-subtle); color: var(--text-muted);">No direct baseline</span>`;
+
+          return `
+            <article class="rl-card rl-card-hover p-4 sm:p-5 space-y-4 reveal" style="animation-delay: ${Math.min(idx * 30, 180)}ms; ${isSaved ? 'border-color: var(--ok);' : ''}">
+              <!-- 1. Header Row -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-display text-xs font-bold px-2.5 py-1 rounded-md" style="background-color: var(--surface-subtle); color: var(--text);">
+                    VIA ${item.hub}
+                  </span>
+                  <span class="font-mono-data text-xl font-bold">${formatDuration(item.totalJourneyMin)}</span>
+                  ${deltaHtml}
+                </div>
+
+                <button type="button" data-toggle-compare="${item.id}" class="btn-press self-start sm:self-auto px-3.5 py-2 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5" style="${isSaved ? 'background-color: var(--ok); border-color: var(--ok); color: #FFFFFF;' : 'background-color: var(--surface); border-color: var(--border); color: var(--text);'}">
+                  ${isSaved
+                    ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Saved</span>`
+                    : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg><span>Compare</span>`}
+                </button>
+              </div>
+
+              <!-- 2. Proportional Stacked Journey Bar (28px tall) + Direct Benchmark Line -->
+              <div class="relative ${directPct ? 'pt-5' : 'pt-1'} pb-1">
+                ${directPct ? `
+                  <div class="absolute top-0 bottom-0 z-10 pointer-events-none flex flex-col items-center" style="left: ${directPct.toFixed(2)}%; transform: translateX(-50%);">
+                    <span class="font-mono-data text-[10px] font-semibold px-1.5 py-0.5 rounded text-white whitespace-nowrap" style="background-color: var(--text);">
+                      Direct ${formatDuration(directBenchmarkMin)}
+                    </span>
+                    <div class="w-0.5 flex-1 border-l-2 border-dashed mt-0.5" style="border-color: var(--text); opacity: 0.7;"></div>
+                  </div>
+                ` : ''}
+
+                <div class="w-full h-7 rounded-lg overflow-hidden flex items-center" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+                  <div class="h-full bar-seg flex items-center justify-center px-1.5 font-mono-data text-[11px] font-semibold text-white truncate" style="width: ${l1Pct.toFixed(2)}%; background-color: var(--accent);" title="Leg 1: ${formatDuration(item.leg1.durationMin)}">
+                    ${formatDuration(item.leg1.durationMin)}
+                  </div>
+                  <div class="h-full bar-seg layover-stripe flex items-center justify-center px-1 font-mono-data text-[11px] font-semibold text-white truncate" style="width: ${layPct.toFixed(2)}%;" title="Layover at ${item.hub}: ${formatDuration(item.layoverMin)}">
+                    ${layPct > 9 ? formatDuration(item.layoverMin) : ''}
+                  </div>
+                  <div class="h-full bar-seg flex items-center justify-center px-1.5 font-mono-data text-[11px] font-semibold text-white truncate" style="width: ${l2Pct.toFixed(2)}%; background-color: var(--leg2);" title="Leg 2: ${formatDuration(item.leg2.durationMin)}">
+                    ${formatDuration(item.leg2.durationMin)}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. 3-Stage Flight Ribbon -->
+              <div class="grid grid-cols-1 md:grid-cols-11 gap-3 pt-3 border-t items-center" style="border-color: var(--border);">
+                <!-- Left: Leg 1 -->
+                <div class="md:col-span-4 space-y-1">
+                  <div class="flex items-center gap-1.5 font-mono-data text-[11px] font-semibold" style="color: var(--accent);">
+                    <span>${escapeHtml(item.leg1.code)}</span>
+                    <span style="color: var(--text-muted);">·</span>
+                    <span class="font-sans font-semibold" style="color: var(--text);">${escapeHtml(item.leg1.airline)}</span>
+                  </div>
+                  <div class="font-mono-data text-base font-bold flex items-baseline gap-1.5 flex-wrap">
+                    <span>${extractLocalHHMM(item.leg1.depLocal)}</span>
+                    <span class="text-xs font-semibold" style="color: var(--text-muted);">${state.origin}${l1DepT ? ` ${l1DepT}` : ''}</span>
+                    <span class="text-xs" style="color: var(--text-muted);">→</span>
+                    <span>${extractLocalHHMM(item.leg1.arrLocal)}</span>
+                    <span class="text-xs font-semibold" style="color: var(--text-muted);">${item.hub}${l1ArrT ? ` ${l1ArrT}` : ''}</span>
+                  </div>
+                  <div class="font-mono-data text-[11px]" style="color: var(--text-muted);">
+                    ${formatDuration(item.leg1.durationMin)} · ${escapeHtml(item.leg1.aircraft)}
+                  </div>
+                </div>
+
+                <!-- Center: Connection Node -->
+                <div class="md:col-span-3 flex flex-col items-start md:items-center justify-center px-3 py-2 rounded-lg" style="background-color: var(--surface-subtle);">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold" style="background-color: ${item.comfortBg}; color: ${item.comfortColor};">
+                    <span class="font-mono-data">${formatDuration(item.layoverMin)}</span>
+                    <span>· ${item.comfort}</span>
+                  </div>
+                  <div class="text-[11px] font-medium mt-1" style="color: ${item.isTerminalChange ? 'var(--layover)' : 'var(--text-muted)'};">
+                    ${item.hub} · ${escapeHtml(item.transferNote)}
+                  </div>
+                </div>
+
+                <!-- Right: Leg 2 -->
+                <div class="md:col-span-4 space-y-1 md:text-right">
+                  <div class="flex items-center md:justify-end gap-1.5 font-mono-data text-[11px] font-semibold" style="color: var(--leg2);">
+                    <span>${escapeHtml(item.leg2.code)}</span>
+                    <span style="color: var(--text-muted);">·</span>
+                    <span class="font-sans font-semibold" style="color: var(--text);">${escapeHtml(item.leg2.airline)}</span>
+                  </div>
+                  <div class="font-mono-data text-base font-bold flex items-baseline md:justify-end gap-1.5 flex-wrap">
+                    <span>${extractLocalHHMM(item.leg2.depLocal)}${nextDayBadge}</span>
+                    <span class="text-xs font-semibold" style="color: var(--text-muted);">${item.hub}${l2DepT ? ` ${l2DepT}` : ''}</span>
+                    <span class="text-xs" style="color: var(--text-muted);">→</span>
+                    <span>${extractLocalHHMM(item.leg2.arrLocal)}${nextDayBadge}</span>
+                    <span class="text-xs font-semibold" style="color: var(--text-muted);">${state.dest}${l2ArrT ? ` ${l2ArrT}` : ''}</span>
+                  </div>
+                  <div class="font-mono-data text-[11px]" style="color: var(--text-muted);">
+                    ${formatDuration(item.leg2.durationMin)} · ${escapeHtml(item.leg2.aircraft)}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // RENDER SECTION C: COMPARISON MATRIX & STICKY DOCK
+      // =========================================================================
+      function renderCompareSection(directBenchmarkMin) {
+        const saved = state.savedIds
+          .map(id => state.itineraries.find(i => i.id === id))
+          .filter(Boolean);
+
+        if (saved.length === 0) {
+          el.compareDock.classList.add('hidden');
+          el.compareSection.classList.add('hidden');
+          return;
+        }
+
+        // Update Sticky Dock
+        el.compareDock.classList.remove('hidden');
+        el.dockCountBadge.textContent = saved.length;
+        el.dockTitle.textContent = `${saved.length} ${saved.length === 1 ? 'Option' : 'Options'} Saved vs Direct`;
+        el.dockSubtitle.textContent = saved.length === 1
+          ? 'Pick 1 more hub option for a 2+ route comparison'
+          : 'Ready for side-by-side matrix comparison';
+
+        // Update Comparison Matrix Section
+        el.compareSection.classList.remove('hidden');
+        el.compareHelperBanner.classList.toggle('hidden', saved.length >= 2);
+
+        const direct = state.directFlights[0] || null;
+
+        const headerCols = saved.map(s => `
+          <th class="text-left min-w-[205px]" style="background-color: var(--surface-subtle);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold">Via ${s.hub}</span>
+              <button type="button" data-remove-compare="${s.id}" class="p-1 rounded hover:bg-stone-200" style="color: var(--text-muted);" aria-label="Remove from comparison">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="font-mono-data text-[11px] font-semibold mt-0.5" style="color: var(--accent);">${escapeHtml(s.leg1.code)} → ${escapeHtml(s.leg2.code)}</div>
+          </th>
+        `).join('');
+
+        const rows = [
+          {
+            label: 'Route / Hub',
+            direct: direct ? `<span class="font-mono-data font-bold">${state.origin} → ${state.dest}</span><div class="text-[11px]" style="color: var(--text-muted);">Nonstop</div>` : `<span style="color: var(--text-muted);">No direct flight</span>`,
+            cell: s => `<span class="font-mono-data font-bold">${state.origin} → ${s.hub} → ${state.dest}</span><div class="text-[11px]" style="color: var(--text-muted);">1 Stop</div>`
+          },
+          {
+            label: 'Airlines & Flights',
+            direct: direct ? `<div class="font-semibold">${escapeHtml(direct.airline)}</div><div class="font-mono-data text-[11px]" style="color: var(--text-muted);">${escapeHtml(direct.code)}</div>` : '—',
+            cell: s => `<div><span class="font-semibold">${escapeHtml(s.leg1.airline)}</span> <span class="font-mono-data text-[11px]" style="color: var(--text-muted);">(${escapeHtml(s.leg1.code)})</span></div><div class="mt-0.5"><span class="font-semibold">${escapeHtml(s.leg2.airline)}</span> <span class="font-mono-data text-[11px]" style="color: var(--text-muted);">(${escapeHtml(s.leg2.code)})</span></div>`
+          },
+          {
+            label: 'Total Journey Time',
+            direct: direct ? `<span class="font-mono-data text-base font-bold">${formatDuration(direct.durationMin)}</span>` : '—',
+            cell: s => `<span class="font-mono-data text-base font-bold">${formatDuration(s.totalJourneyMin)}</span>`
+          },
+          {
+            label: 'vs Direct Delta',
+            direct: direct ? `<span class="font-mono-data text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--ok-soft); color: var(--ok);">Baseline (0m)</span>` : '—',
+            cell: s => s.deltaMin != null
+              ? `<span class="font-mono-data font-bold" style="color: var(--layover);">${s.deltaMin >= 0 ? '+' : '-'}${formatDuration(s.deltaMin)}</span>`
+              : `<span style="color: var(--text-muted);">N/A</span>`
+          },
+          {
+            label: 'Total Air Time',
+            direct: direct ? `<span class="font-mono-data font-semibold">${formatDuration(direct.durationMin)}</span>` : '—',
+            cell: s => `<span class="font-mono-data font-semibold">${formatDuration(s.totalAirMin)}</span>`
+          },
+          {
+            label: 'Layover Time',
+            direct: direct ? `<span class="font-mono-data" style="color: var(--text-muted);">0m</span>` : '—',
+            cell: s => `<span class="font-mono-data font-bold" style="color: ${s.comfortColor};">${formatDuration(s.layoverMin)}</span> <span class="text-[11px]" style="color: var(--text-muted);">(${s.comfort})</span>`
+          },
+          {
+            label: 'Terminal Transfer',
+            direct: direct ? `<span style="color: var(--text-muted);">None</span>` : '—',
+            cell: s => `<span class="font-medium" style="color: ${s.isTerminalChange ? 'var(--layover)' : 'var(--ok)'};">${escapeHtml(s.transferNote)}</span>`
+          },
+          {
+            label: 'Aircraft',
+            direct: direct ? `<span class="font-mono-data text-[11px]">${escapeHtml(direct.aircraft)}</span>` : '—',
+            cell: s => `<div class="font-mono-data text-[11px]">L1: ${escapeHtml(s.leg1.aircraft)}</div><div class="font-mono-data text-[11px] mt-0.5">L2: ${escapeHtml(s.leg2.aircraft)}</div>`
+          }
+        ];
+
+        el.compareTable.innerHTML = `
+          <thead>
+            <tr>
+              <th class="text-left font-mono-data text-[10px] uppercase tracking-wider w-40" style="background-color: var(--surface-subtle); color: var(--text-muted);">Metric</th>
+              <th class="text-left min-w-[190px] text-white" style="background-color: var(--text);">
+                <div class="font-display text-sm font-bold">Direct Baseline</div>
+                <div class="font-mono-data text-[11px] opacity-75 mt-0.5">${direct ? escapeHtml(direct.code) : 'Unavailable'}</div>
+              </th>
+              ${headerCols}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td class="font-mono-data text-[11px] font-semibold uppercase" style="background-color: var(--surface-subtle); color: var(--text-muted);">${r.label}</td>
+                <td style="background-color: #FAF9F5;">${r.direct}</td>
+                ${saved.map(s => `<td>${r.cell(s)}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        `;
+      }
+
+      // =========================================================================
+      // MODAL & EVENT HANDLERS
+      // =========================================================================
+      function openBackendModal() {
+        el.inputScriptUrl.value = state.scriptUrl;
+        el.backendModal.classList.add('open');
+        el.inputScriptUrl.focus();
+      }
+
+      function closeBackendModal() {
+        el.backendModal.classList.remove('open');
+      }
+
+      el.btnBackendStatus.addEventListener('click', openBackendModal);
+      el.btnModalClose.addEventListener('click', closeBackendModal);
+      el.backendModal.addEventListener('click', (e) => {
+        if (e.target === el.backendModal) closeBackendModal();
+      });
+
+      el.btnModalDemo.addEventListener('click', () => {
+        state.scriptUrl = '';
+        localStorage.removeItem(STORAGE_URL_KEY);
+        closeBackendModal();
+        mapRoutes();
+      });
+
+      el.btnModalSave.addEventListener('click', () => {
+        const url = el.inputScriptUrl.value.trim();
+        state.scriptUrl = url;
+        if (url) {
+          localStorage.setItem(STORAGE_URL_KEY, url);
+        } else {
+          localStorage.removeItem(STORAGE_URL_KEY);
+        }
+        closeBackendModal();
+        mapRoutes();
+      });
+
+      el.btnSwap.addEventListener('click', () => {
+        const tmp = el.inputOrigin.value;
+        el.inputOrigin.value = el.inputDest.value;
+        el.inputDest.value = tmp;
+      });
+
+      el.clearHub1.addEventListener('click', () => {
+        el.inputHub1.value = '';
+        el.inputHub1.focus();
+      });
+
+      el.clearHub2.addEventListener('click', () => {
+        el.inputHub2.value = '';
+        el.inputHub2.focus();
+      });
+
+      el.btnMapRoutes.addEventListener('click', mapRoutes);
+      el.btnRetry.addEventListener('click', mapRoutes);
+
+      // Re-filter live when layover bounds change
+      el.selectMinLayover.addEventListener('change', () => {
+        state.minLayover = Number(el.selectMinLayover.value);
+        computeAndRender();
+      });
+
+      el.selectMaxLayover.addEventListener('change', () => {
+        state.maxLayover = Number(el.selectMaxLayover.value);
+        computeAndRender();
+      });
+
+      el.hubFilterTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hub-tab]');
+        if (!btn) return;
+        state.activeHubTab = btn.getAttribute('data-hub-tab');
+        const directMin = state.directFlights[0]?.durationMin || null;
+        renderHubSection(directMin);
+      });
+
+      el.selectSort.addEventListener('change', () => {
+        state.sortBy = el.selectSort.value;
+        const directMin = state.directFlights[0]?.durationMin || null;
+        renderHubSection(directMin);
+      });
+
+      el.hubResults.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-toggle-compare]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-toggle-compare');
+        const idx = state.savedIds.indexOf(id);
+        if (idx >= 0) {
+          state.savedIds.splice(idx, 1);
+        } else {
+          state.savedIds.push(id);
+        }
+        const directMin = state.directFlights[0]?.durationMin || null;
+        renderHubSection(directMin);
+        renderCompareSection(directMin);
+      });
+
+      el.compareTable.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-compare]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-remove-compare');
+        state.savedIds = state.savedIds.filter(x => x !== id);
+        const directMin = state.directFlights[0]?.durationMin || null;
+        renderHubSection(directMin);
+        renderCompareSection(directMin);
+      });
+
+      function clearAllSaved() {
+        state.savedIds = [];
+        const directMin = state.directFlights[0]?.durationMin || null;
+        renderHubSection(directMin);
+        renderCompareSection(directMin);
+      }
+
+      el.btnClearCompare.addEventListener('click', clearAllSaved);
+      el.btnDockClear.addEventListener('click', clearAllSaved);
+
+      el.btnDockJump.addEventListener('click', () => {
+        el.compareSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // =========================================================================
+      // BOOT
+      // =========================================================================
+      el.inputDate.value = state.date;
+      if (state.scriptUrl) {
+        setStatus('live', 'Live API');
+      }
+      mapRoutes();
+    })();
+  </script>
+</body>
+</html>
