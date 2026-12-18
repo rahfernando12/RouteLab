@@ -1,0 +1,4718 @@
+{
+  "meta": {
+    "name": "RouteLab Passports, Visas & 2026 Entry Rules",
+    "version": "3.0.0",
+    "updatedAt": "2026-12-18",
+    "referencePassport": "GB",
+    "defaultProfileState": "blank",
+    "notes": "App profile starts BLANK in localStorage until user selects passport(s) and active visas/residencies. UK (GB) is fully verified as the primary 2026 reference baseline, alongside EU_COMMON, US, CA, AU, NZ, QA, AE, SG, IN, PH, and LK matrices."
+  },
+  "passports": [
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "blocs": [
+        "COMMONWEALTH",
+        "FIVE_EYES",
+        "CTA"
+      ]
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "CTA"
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "region": "Europe",
+      "blocs": [
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "region": "Europe",
+      "blocs": [
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "region": "Europe",
+      "blocs": [
+        "EU",
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "region": "Europe",
+      "blocs": [
+        "EEA",
+        "SCHENGEN"
+      ]
+    },
+    {
+      "code": "TR",
+      "name": "Türkiye",
+      "region": "Middle East",
+      "blocs": []
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "region": "Middle East",
+      "blocs": [
+        "GCC"
+      ]
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "region": "Middle East",
+      "blocs": [
+        "GCC"
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "region": "Middle East",
+      "blocs": [
+        "GCC"
+      ]
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "region": "Middle East",
+      "blocs": [
+        "GCC"
+      ]
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "region": "Middle East",
+      "blocs": [
+        "GCC"
+      ]
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "region": "Middle East",
+      "blocs": [
+        "GCC"
+      ]
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "region": "Middle East",
+      "blocs": []
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "region": "Middle East",
+      "blocs": []
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "region": "Middle East",
+      "blocs": []
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "region": "North America",
+      "blocs": [
+        "FIVE_EYES"
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "region": "North America",
+      "blocs": [
+        "COMMONWEALTH",
+        "FIVE_EYES"
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "region": "North America",
+      "blocs": []
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "region": "Latin America",
+      "blocs": []
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "region": "Latin America",
+      "blocs": []
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "region": "Latin America",
+      "blocs": []
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "region": "Latin America",
+      "blocs": []
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "region": "Latin America",
+      "blocs": []
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "region": "Latin America",
+      "blocs": []
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "region": "South Asia",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "region": "South Asia",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "region": "South Asia",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "region": "South Asia",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "region": "South Asia",
+      "blocs": []
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "region": "South Asia",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "region": "Southeast Asia",
+      "blocs": [
+        "ASEAN",
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "region": "Southeast Asia",
+      "blocs": [
+        "ASEAN",
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "region": "Southeast Asia",
+      "blocs": [
+        "ASEAN"
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "region": "Southeast Asia",
+      "blocs": [
+        "ASEAN"
+      ]
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "region": "Southeast Asia",
+      "blocs": [
+        "ASEAN"
+      ]
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "region": "Southeast Asia",
+      "blocs": [
+        "ASEAN"
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "region": "East Asia",
+      "blocs": []
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "region": "East Asia",
+      "blocs": []
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong SAR",
+      "region": "East Asia",
+      "blocs": []
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "region": "East Asia",
+      "blocs": []
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "region": "East Asia",
+      "blocs": []
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "region": "Oceania",
+      "blocs": [
+        "COMMONWEALTH",
+        "FIVE_EYES"
+      ]
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "blocs": [
+        "COMMONWEALTH",
+        "FIVE_EYES"
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "region": "Africa",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "region": "Africa",
+      "blocs": []
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "region": "Africa",
+      "blocs": []
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "region": "Africa",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "region": "Africa",
+      "blocs": []
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "region": "Africa",
+      "blocs": [
+        "COMMONWEALTH"
+      ]
+    }
+  ],
+  "activeCredentials": [
+    {
+      "id": "US_VISA_ESTA",
+      "label": "US Visa / ESTA",
+      "category": "visa",
+      "unlocksCountries": [
+        "US"
+      ],
+      "alsoUnlocks": [
+        "MX",
+        "PA",
+        "CO",
+        "PE"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Satisfies US entry and unlocks visa-free transit/entry for many passports into MX/PA/CO."
+    },
+    {
+      "id": "GLOBAL_ENTRY",
+      "label": "US Global Entry",
+      "category": "trusted_traveler",
+      "unlocksCountries": [
+        "US"
+      ],
+      "eGateTags": [
+        "GLOBAL_ENTRY"
+      ],
+      "borderBoost": 2,
+      "notes": "Unlocks fast CBP biometric kiosks at US hubs and US Preclearance."
+    },
+    {
+      "id": "UK_ETA_VISA",
+      "label": "UK Visa / ETA / ILR",
+      "category": "visa",
+      "unlocksCountries": [
+        "GB"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Satisfies UK ETA/Visa entry requirement (not needed for GB/IE passports)."
+    },
+    {
+      "id": "SCHENGEN",
+      "label": "Schengen Visa / Residence",
+      "category": "visa",
+      "unlocksCountries": [
+        "AT",
+        "BE",
+        "BG",
+        "CH",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "HU",
+        "IS",
+        "IT",
+        "LI",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "SE",
+        "SI",
+        "SK"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Grants entry across all 29 Schengen Area states."
+    },
+    {
+      "id": "CA_ETA_VISA",
+      "label": "Canada eTA / Visa",
+      "category": "visa",
+      "unlocksCountries": [
+        "CA"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Satisfies Canada eTA or visitor visa requirement."
+    },
+    {
+      "id": "NEXUS",
+      "label": "NEXUS (US/CA)",
+      "category": "trusted_traveler",
+      "unlocksCountries": [
+        "CA",
+        "US"
+      ],
+      "eGateTags": [
+        "NEXUS",
+        "GLOBAL_ENTRY"
+      ],
+      "borderBoost": 2,
+      "notes": "Fast lane at Canadian hubs & US Preclearance."
+    },
+    {
+      "id": "QA_RES",
+      "label": "Qatar ID (QID Residency)",
+      "category": "residency",
+      "unlocksCountries": [
+        "QA"
+      ],
+      "voaOrEvisaCountries": [
+        "AE",
+        "BH",
+        "OM",
+        "KW",
+        "SA"
+      ],
+      "eGateTags": [
+        "QA_RES",
+        "GCC"
+      ],
+      "borderBoost": 1.5,
+      "notes": "Unlocks DOH e-Gates and GCC resident eVisa/VOA options."
+    },
+    {
+      "id": "AE_RES",
+      "label": "UAE Emirates ID",
+      "category": "residency",
+      "unlocksCountries": [
+        "AE"
+      ],
+      "voaOrEvisaCountries": [
+        "QA",
+        "BH",
+        "OM",
+        "KW",
+        "SA"
+      ],
+      "eGateTags": [
+        "AE_RES",
+        "GCC"
+      ],
+      "borderBoost": 1.5,
+      "notes": "Unlocks DXB/AUH Smart Gates and GCC resident entry options."
+    },
+    {
+      "id": "IN_EVISA_OCI",
+      "label": "India e-Visa / OCI Card",
+      "category": "visa",
+      "unlocksCountries": [
+        "IN"
+      ],
+      "eGateTags": [
+        "OCI_FTI"
+      ],
+      "borderBoost": 1,
+      "notes": "Essential for separate-ticket non-rev connections via BOM/DEL/BLR."
+    },
+    {
+      "id": "LK_ETA",
+      "label": "Sri Lanka ETA",
+      "category": "visa",
+      "unlocksCountries": [
+        "LK"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Active Sri Lanka Tourist or Transit ETA for CMB."
+    },
+    {
+      "id": "SA_EVISA",
+      "label": "Saudi eVisa / Multi-Entry",
+      "category": "visa",
+      "unlocksCountries": [
+        "SA"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Active Saudi tourist/transit visa for RUH/JED."
+    },
+    {
+      "id": "AU_ETA_VISA",
+      "label": "Australia eVisitor / ETA",
+      "category": "visa",
+      "unlocksCountries": [
+        "AU"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Required for entering Australia (SYD/MEL/BNE)."
+    },
+    {
+      "id": "NZ_NZETA",
+      "label": "New Zealand NZeTA",
+      "category": "visa",
+      "unlocksCountries": [
+        "NZ"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Required for entering or transiting AKL for visa-waiver passports."
+    },
+    {
+      "id": "CN_VISA",
+      "label": "China Visa",
+      "category": "visa",
+      "unlocksCountries": [
+        "CN"
+      ],
+      "eGateTags": [],
+      "borderBoost": 0,
+      "notes": "Not required for GB/EU/AU/NZ/SG/JP/KR under 30d visa-free policy."
+    },
+    {
+      "id": "HK_ECHANNEL",
+      "label": "HKG Frequent Visitor e-Channel",
+      "category": "trusted_traveler",
+      "unlocksCountries": [],
+      "eGateTags": [
+        "HK_ECHANNEL"
+      ],
+      "borderBoost": 1.5,
+      "notes": "Fast automated e-Channel clearance at Hong Kong (HKG)."
+    },
+    {
+      "id": "APEC_CARD",
+      "label": "APEC Business Travel Card",
+      "category": "trusted_traveler",
+      "unlocksCountries": [],
+      "eGateTags": [
+        "TTP",
+        "SES"
+      ],
+      "borderBoost": 1.5,
+      "notes": "Fast-track diplomatic/ABTC lanes across major Asia-Pacific hubs."
+    }
+  ],
+  "countryMeta": {
+    "AE": {
+      "name": "United Arab Emirates",
+      "bloc": "GCC",
+      "digitalArrivalCard": null
+    },
+    "AR": {
+      "name": "Argentina",
+      "bloc": "LATAM",
+      "digitalArrivalCard": null
+    },
+    "AT": {
+      "name": "Austria",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "AU": {
+      "name": "Australia",
+      "bloc": "OCEANIA",
+      "digitalArrivalCard": "IPC / Digital Passenger Card"
+    },
+    "BD": {
+      "name": "Bangladesh",
+      "bloc": "SOUTH_ASIA",
+      "digitalArrivalCard": null
+    },
+    "BE": {
+      "name": "Belgium",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "BH": {
+      "name": "Bahrain",
+      "bloc": "GCC",
+      "digitalArrivalCard": null
+    },
+    "BR": {
+      "name": "Brazil",
+      "bloc": "LATAM",
+      "digitalArrivalCard": null
+    },
+    "CA": {
+      "name": "Canada",
+      "bloc": "NORTH_AMERICA",
+      "digitalArrivalCard": "ArriveCAN Advance Declaration (optional)"
+    },
+    "CH": {
+      "name": "Switzerland",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "CL": {
+      "name": "Chile",
+      "bloc": "LATAM",
+      "digitalArrivalCard": "SAG Customs Declaration"
+    },
+    "CN": {
+      "name": "China",
+      "bloc": "EAST_ASIA",
+      "digitalArrivalCard": "Arrival Card"
+    },
+    "CO": {
+      "name": "Colombia",
+      "bloc": "LATAM",
+      "digitalArrivalCard": "Check-MIG (within 72h)"
+    },
+    "DE": {
+      "name": "Germany",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "DK": {
+      "name": "Denmark",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "EG": {
+      "name": "Egypt",
+      "bloc": "AFRICA",
+      "digitalArrivalCard": null
+    },
+    "ES": {
+      "name": "Spain",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "ET": {
+      "name": "Ethiopia",
+      "bloc": "AFRICA",
+      "digitalArrivalCard": null
+    },
+    "FI": {
+      "name": "Finland",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "FR": {
+      "name": "France",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "bloc": "CTA",
+      "digitalArrivalCard": "UK ETA (non-GB/IE)"
+    },
+    "GR": {
+      "name": "Greece",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "HK": {
+      "name": "Hong Kong SAR",
+      "bloc": "EAST_ASIA",
+      "digitalArrivalCard": null
+    },
+    "ID": {
+      "name": "Indonesia",
+      "bloc": "ASEAN",
+      "digitalArrivalCard": "SATUSEHAT + Electronic Customs (e-CD)"
+    },
+    "IE": {
+      "name": "Ireland",
+      "bloc": "CTA",
+      "digitalArrivalCard": null
+    },
+    "IL": {
+      "name": "Israel",
+      "bloc": "MIDDLE_EAST",
+      "digitalArrivalCard": "ETA-IL"
+    },
+    "IN": {
+      "name": "India",
+      "bloc": "SOUTH_ASIA",
+      "digitalArrivalCard": "India e-Arrival Card (within 72h)"
+    },
+    "IS": {
+      "name": "Iceland",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "IT": {
+      "name": "Italy",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "JO": {
+      "name": "Jordan",
+      "bloc": "MIDDLE_EAST",
+      "digitalArrivalCard": null
+    },
+    "JP": {
+      "name": "Japan",
+      "bloc": "EAST_ASIA",
+      "digitalArrivalCard": "Visit Japan Web (QR)"
+    },
+    "KE": {
+      "name": "Kenya",
+      "bloc": "AFRICA",
+      "digitalArrivalCard": "Kenya eTA"
+    },
+    "KR": {
+      "name": "South Korea",
+      "bloc": "EAST_ASIA",
+      "digitalArrivalCard": "Q-CODE / e-Arrival Card"
+    },
+    "KW": {
+      "name": "Kuwait",
+      "bloc": "GCC",
+      "digitalArrivalCard": null
+    },
+    "LK": {
+      "name": "Sri Lanka",
+      "bloc": "SOUTH_ASIA",
+      "digitalArrivalCard": "Online Arrival Card"
+    },
+    "MA": {
+      "name": "Morocco",
+      "bloc": "AFRICA",
+      "digitalArrivalCard": null
+    },
+    "MV": {
+      "name": "Maldives",
+      "bloc": "SOUTH_ASIA",
+      "digitalArrivalCard": "IMUGA Traveller Declaration (within 96h)"
+    },
+    "MX": {
+      "name": "Mexico",
+      "bloc": "NORTH_AMERICA",
+      "digitalArrivalCard": null
+    },
+    "MY": {
+      "name": "Malaysia",
+      "bloc": "ASEAN",
+      "digitalArrivalCard": "MDAC (within 3 days)"
+    },
+    "NG": {
+      "name": "Nigeria",
+      "bloc": "AFRICA",
+      "digitalArrivalCard": "Landing/Exit Card"
+    },
+    "NL": {
+      "name": "Netherlands",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "NO": {
+      "name": "Norway",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "bloc": "OCEANIA",
+      "digitalArrivalCard": "NZTD (New Zealand Traveller Declaration)"
+    },
+    "OM": {
+      "name": "Oman",
+      "bloc": "GCC",
+      "digitalArrivalCard": null
+    },
+    "PA": {
+      "name": "Panama",
+      "bloc": "LATAM",
+      "digitalArrivalCard": null
+    },
+    "PE": {
+      "name": "Peru",
+      "bloc": "LATAM",
+      "digitalArrivalCard": null
+    },
+    "PH": {
+      "name": "Philippines",
+      "bloc": "ASEAN",
+      "digitalArrivalCard": "eTravel QR (within 72h)"
+    },
+    "PK": {
+      "name": "Pakistan",
+      "bloc": "SOUTH_ASIA",
+      "digitalArrivalCard": null
+    },
+    "PL": {
+      "name": "Poland",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "PT": {
+      "name": "Portugal",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "QA": {
+      "name": "Qatar",
+      "bloc": "GCC",
+      "digitalArrivalCard": null
+    },
+    "SA": {
+      "name": "Saudi Arabia",
+      "bloc": "GCC",
+      "digitalArrivalCard": null
+    },
+    "SE": {
+      "name": "Sweden",
+      "bloc": "SCHENGEN",
+      "digitalArrivalCard": "EU EES biometric check (non-EU)"
+    },
+    "SG": {
+      "name": "Singapore",
+      "bloc": "ASEAN",
+      "digitalArrivalCard": "SG Arrival Card (SGAC, within 3 days)"
+    },
+    "TH": {
+      "name": "Thailand",
+      "bloc": "ASEAN",
+      "digitalArrivalCard": "TDAC Digital Arrival Card (within 3 days)"
+    },
+    "TR": {
+      "name": "Türkiye",
+      "bloc": "MIDDLE_EAST",
+      "digitalArrivalCard": null
+    },
+    "TW": {
+      "name": "Taiwan",
+      "bloc": "EAST_ASIA",
+      "digitalArrivalCard": "Taiwan Online Arrival Card"
+    },
+    "US": {
+      "name": "United States",
+      "bloc": "NORTH_AMERICA",
+      "digitalArrivalCard": null
+    },
+    "VN": {
+      "name": "Vietnam",
+      "bloc": "ASEAN",
+      "digitalArrivalCard": null
+    },
+    "ZA": {
+      "name": "South Africa",
+      "bloc": "AFRICA",
+      "digitalArrivalCard": null
+    }
+  },
+  "statusDefinitions": {
+    "home": {
+      "label": "Home / CTA",
+      "frictionPoints": 10,
+      "hardGate": false
+    },
+    "visa_free": {
+      "label": "Visa-Free",
+      "frictionPoints": 10,
+      "hardGate": false
+    },
+    "eta": {
+      "label": "ETA Required",
+      "frictionPoints": 5,
+      "hardGate": false
+    },
+    "voa": {
+      "label": "Visa on Arrival",
+      "frictionPoints": 5,
+      "hardGate": false
+    },
+    "evisa": {
+      "label": "e-Visa Required",
+      "frictionPoints": 5,
+      "hardGate": false
+    },
+    "visa_required": {
+      "label": "Embassy Visa Required",
+      "frictionPoints": 0,
+      "hardGate": true
+    },
+    "unknown": {
+      "label": "Verify Visa",
+      "frictionPoints": 5,
+      "hardGate": false
+    }
+  },
+  "resolverOrder": [
+    "1. If user profile has NO passport selected -> return status 'unknown' (no hard gate, neutral 7/10 friction pts, prompt user to set passport in Profile Drawer).",
+    "2. Check if hub.country matches user's primaryPassport or dualPassport -> 'home' (10 pts).",
+    "3. Check if any toggled activeCredentials unlocks hub.country -> treat as 'visa_free' (10 pts, tag 'Visa/Res Held').",
+    "4. Look up visaRulesByPassport[passport][hub.country]; if passport is an EU/EEA/CH member without an explicit matrix, fall back to visaRulesByPassport['EU_COMMON'][hub.country].",
+    "5. If dualPassport is set, pick the MORE permissive status between primary and dual passport.",
+    "6. In Protected/Single-Ticket mode when hub.forcesImmigration === false and hub.airsideSeparateTicketFriendly === true, airside transit bypasses landside visa (10 pts, tag 'Airside Transit') EXCEPT NZ (NZeTA required for transit) and US/CA (forcesImmigration === true)."
+  ],
+  "visaRulesByPassport": {
+    "GB": {
+      "GB": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "IE": {
+        "status": "home",
+        "note": "Common Travel Area — unrestricted entry"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ESTA required before travel ($21, valid 2 yrs)"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required before flying (CAD 7)"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa (e-Tourist / e-Transit) required in advance + e-Arrival card; exempt with OCI"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Free 30d Tourist ETA / <48h Transit ETA online (from May 2026) or VOA at CMB"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (since Sep 2026); submit TDAC online within 3 days"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "visa_free",
+        "maxDays": 45,
+        "note": "45d visa-free entry"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (policy in effect through 31 Dec 2028)"
+      },
+      "AU": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Free eVisitor (subclass 651) online before travel; SmartGate eligible"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "NZeTA required before travel (even for airside transit)"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "US": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "CA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free (no eTA needed for US citizens)"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Brazil eVisa required for US passport"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa (e-Tourist / e-Transit) required in advance + e-Arrival card; exempt with OCI"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Sri Lanka ETA online or VOA"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (since Sep 2026); submit TDAC online within 3 days"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa required in advance"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Visa required (or 240h TWOV with confirmed 3rd-country onward ticket)"
+      },
+      "AU": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Australia ETA app required"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "NZeTA required before travel (even for airside transit)"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "CA": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free (no ESTA needed for Canadian citizens)"
+      },
+      "CA": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Brazil eVisa required for CA passport"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa (e-Tourist / e-Transit) required in advance + e-Arrival card; exempt with OCI"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Free 30d Tourist ETA / <48h Transit ETA online (from May 2026) or VOA at CMB"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (since Sep 2026); submit TDAC online within 3 days"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa required in advance"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (policy in effect through 31 Dec 2028)"
+      },
+      "AU": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Australia ETA app required"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "NZeTA required before travel (even for airside transit)"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "EU_COMMON": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "home",
+        "note": "EU freedom of movement"
+      },
+      "AT": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "BE": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "CH": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "DE": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "DK": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "ES": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "FI": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "FR": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "GR": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "IS": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "IT": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "NL": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "NO": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "PL": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "PT": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "SE": {
+        "status": "home",
+        "note": "EU/Schengen freedom of movement"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ESTA required before travel ($21, valid 2 yrs)"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required before flying (CAD 7)"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa (e-Tourist / e-Transit) required in advance + e-Arrival card; exempt with OCI"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Sri Lanka ETA online or VOA"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (since Sep 2026); submit TDAC online within 3 days"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "visa_free",
+        "maxDays": 45,
+        "note": "45d visa-free entry"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (policy in effect through 31 Dec 2028)"
+      },
+      "AU": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Free eVisitor (subclass 651) online before travel; SmartGate eligible"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "NZeTA required before travel (even for airside transit)"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "AU": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ESTA required before travel ($21, valid 2 yrs)"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required before flying (CAD 7)"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Brazil eVisa required for AU passport"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa (e-Tourist / e-Transit) required in advance + e-Arrival card; exempt with OCI"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Free 30d Tourist ETA / <48h Transit ETA online (from May 2026) or VOA at CMB"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (since Sep 2026); submit TDAC online within 3 days"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa required in advance"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (policy in effect through 31 Dec 2028)"
+      },
+      "AU": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "NZ": {
+        "status": "home",
+        "note": "Trans-Tasman Travel Arrangement — no NZeTA needed"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "NZ": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ESTA required before travel ($21, valid 2 yrs)"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required before flying (CAD 7)"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa (e-Tourist / e-Transit) required in advance + e-Arrival card; exempt with OCI"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Free 30d Tourist ETA / <48h Transit ETA online (from May 2026) or VOA at CMB"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (since Sep 2026); submit TDAC online within 3 days"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa required in advance"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (policy in effect through 31 Dec 2028)"
+      },
+      "AU": {
+        "status": "home",
+        "note": "Special Category Visa on arrival — no ETA needed"
+      },
+      "NZ": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "QA": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "BE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "CH": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "DE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "DK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "ES": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "FI": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "FR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "GR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "IS": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "IT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "NL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "NO": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "PL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "PT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "SE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen Visa required unless held"
+      },
+      "QA": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "AE": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "OM": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "BH": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "KW": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "SA": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "US ESTA (Visa Waiver Program)"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa required in advance"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Sri Lanka ETA online"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 60,
+        "note": "Visa-free + TDAC"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa required"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa waiver (passport pre-registration)"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free"
+      },
+      "AU": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Australia Visitor Visa (subclass 600) online"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "NZeTA required"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "AE": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d Schengen visa-free"
+      },
+      "QA": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "AE": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "OM": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "BH": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "KW": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "SA": {
+        "status": "home",
+        "note": "GCC freedom of movement"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "US B1/B2 visa required unless held"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa required in advance"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Sri Lanka ETA online"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 60,
+        "note": "Visa-free + TDAC"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + automated e-Gates; submit SGAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free + KLIA Autogates; submit MDAC"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "e-VOA / VOA (IDR 500k); e-VOA unlocks autogates at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa required"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free; submit eTravel QR"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa waiver (passport pre-registration)"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free"
+      },
+      "AU": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Australia Visitor Visa online"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "NZeTA required"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "SG": {
+      "GB": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "UK ETA required before travel"
+      },
+      "IE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "BE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "CH": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "DK": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "ES": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FI": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "FR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "GR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IS": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "IT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "NO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "PT": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "SE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free; EU EES biometric check on entry"
+      },
+      "QA": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free waiver on arrival (extendable)"
+      },
+      "AE": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free / VOA at DXB & AUH; SmartGate eligible"
+      },
+      "OM": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (eVisa for longer stays)"
+      },
+      "BH": {
+        "status": "voa",
+        "maxDays": 14,
+        "note": "VOA or eVisa (~5 BHD); fast border"
+      },
+      "KW": {
+        "status": "voa",
+        "maxDays": 90,
+        "note": "VOA or eVisa available"
+      },
+      "SA": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Saudi eVisa / VOA required (or free 96h Stopover Visa on SV/XY)"
+      },
+      "TR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90/180d visa-free"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM (40 JOD; waived with Jordan Pass)"
+      },
+      "IL": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ETA-IL required before boarding"
+      },
+      "US": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "ESTA required before travel ($21, valid 2 yrs)"
+      },
+      "CA": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "Canada eTA required before flying (CAD 7)"
+      },
+      "MX": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Up to 180d visa-free"
+      },
+      "PA": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "Visa-free; PTY also offers zero-immigration airside transit"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; complete Check-MIG online"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa required"
+      },
+      "LK": {
+        "status": "eta",
+        "maxDays": 30,
+        "note": "Free 30d Tourist ETA / <48h Transit ETA online (from May 2026) or VOA at CMB"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free 30d VOA; submit IMUGA online"
+      },
+      "BD": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA available at DAC (USD 51) or advance visa"
+      },
+      "PK": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Free Visa Prior to Arrival (online e-Visa)"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 60,
+        "note": "ASEAN visa-free + TDAC"
+      },
+      "SG": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN visa-free + Autogates"
+      },
+      "ID": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN 30d visa-free"
+      },
+      "VN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN 30d visa-free"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN 30d visa-free"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 180,
+        "note": "180d visa-free"
+      },
+      "JP": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free; Visit Japan Web speeds arrival"
+      },
+      "KR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free (K-ETA exempt)"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CN": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free (policy in effect through 31 Dec 2028)"
+      },
+      "AU": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Australia ETA required"
+      },
+      "NZ": {
+        "status": "eta",
+        "maxDays": 180,
+        "note": "NZeTA required before travel (even for airside transit)"
+      },
+      "ZA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA ($25 USD cash) or eVisa"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online before travel"
+      },
+      "ET": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "eVisa or VOA at ADD (not needed for airside transit)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Advance eVisa/visa required"
+      }
+    },
+    "IN": {
+      "IN": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "AT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "BE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "CH": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "DE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "DK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "ES": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "FI": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "FR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "GR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "IS": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "IT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "NL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "NO": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "PL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "PT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "SE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "GB": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "UK Visitor/DATV visa required unless held (exemptions apply with US/CA/AU/NZ visas for airside)"
+      },
+      "IE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Ireland visa required unless held"
+      },
+      "US": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "US B1/B2 or C1 transit visa required"
+      },
+      "CA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Canada visa required"
+      },
+      "MX": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Mexico visa required (exempt with valid US/UK/CA/Schengen/JP visa)"
+      },
+      "QA": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Visa-free waiver / VOA with Hayya or hotel booking"
+      },
+      "AE": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "UAE eVisa required (14d VOA if holding valid US/UK/EU visa or residency)"
+      },
+      "OM": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Oman eVisa (VOA/visa-free with US/UK/CA/Schengen/GCC res)"
+      },
+      "BH": {
+        "status": "evisa",
+        "maxDays": 14,
+        "note": "Bahrain eVisa"
+      },
+      "KW": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Kuwait visa required (eVisa for GCC residents)"
+      },
+      "SA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Saudi visa required (VOA/eVisa with used US/UK/Schengen visa or GCC res)"
+      },
+      "TR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Turkey visa required (eVisa if holding valid US/UK/IE/Schengen visa)"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM"
+      },
+      "IL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Israel visa required"
+      },
+      "LK": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "Visa-free / Free ETA for Indian passport"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 60,
+        "note": "Visa-free + TDAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "Visa-free + MDAC"
+      },
+      "SG": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Singapore visa required (96h VFTF possible with US/UK/AU/CA/JP/DE/CH visa)"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA / e-VOA at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (or 30d with US/UK/Schengen/AU/JP/SG visa)"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free VOA + IMUGA"
+      },
+      "BD": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Bangladesh visa required"
+      },
+      "PK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Pakistan visa required"
+      },
+      "HK": {
+        "status": "eta",
+        "maxDays": 14,
+        "note": "Free PAR (Pre-Arrival Registration) online"
+      },
+      "JP": {
+        "status": "evisa",
+        "maxDays": 15,
+        "note": "Japan eVisa / visa required"
+      },
+      "KR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "South Korea visa required"
+      },
+      "TW": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Taiwan visa required (TAC online with valid US/UK/Schengen/AU/JP visa)"
+      },
+      "CN": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "China visa required (24h direct airside transit allowed)"
+      },
+      "AU": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Australia Visitor Visa (subclass 600)"
+      },
+      "NZ": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "New Zealand Visitor Visa"
+      },
+      "PA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Panama visa required (exempt with used US/UK/CA/EU/AU visa; airside PTY transit visa-free)"
+      },
+      "CO": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Colombia visa required (exempt with valid US/Schengen visa)"
+      },
+      "BR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Brazil visa required"
+      },
+      "CL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Chile visa required (exempt with 6m+ US visa)"
+      },
+      "PE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Peru visa required (exempt with US/UK/CA/Schengen/AU visa)"
+      },
+      "AR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Argentina visa required (AVE e-auth with US visa)"
+      },
+      "ZA": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "South Africa eVisa / visa required"
+      },
+      "MA": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Morocco eVisa (with US/UK/Schengen/AU/CA visa)"
+      },
+      "EG": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Egypt visa required (VOA with used US/UK/Schengen/JP/AU/NZ visa)"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online"
+      },
+      "ET": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Ethiopia VOA / eVisa (airside ADD transit visa-free)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Nigeria eVisa/visa required"
+      }
+    },
+    "PH": {
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa required"
+      },
+      "AT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "BE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "CH": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "DE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "DK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "ES": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "FI": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "FR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "GR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "IS": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "IT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "NL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "NO": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "PL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "PT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "SE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "GB": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "UK Visitor/DATV visa required unless held (exemptions apply with US/CA/AU/NZ visas for airside)"
+      },
+      "IE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Ireland visa required unless held"
+      },
+      "US": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "US B1/B2 or C1 transit visa required"
+      },
+      "CA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Canada visa required"
+      },
+      "MX": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Mexico visa required (exempt with valid US/UK/CA/Schengen/JP visa)"
+      },
+      "QA": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Visa-free waiver / VOA with Hayya or hotel booking"
+      },
+      "AE": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "UAE eVisa required (14d VOA if holding valid US/UK/EU visa or residency)"
+      },
+      "OM": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Oman eVisa (VOA/visa-free with US/UK/CA/Schengen/GCC res)"
+      },
+      "BH": {
+        "status": "evisa",
+        "maxDays": 14,
+        "note": "Bahrain eVisa"
+      },
+      "KW": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Kuwait visa required (eVisa for GCC residents)"
+      },
+      "SA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Saudi visa required (VOA/eVisa with used US/UK/Schengen visa or GCC res)"
+      },
+      "TR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Turkey visa required (eVisa if holding valid US/UK/IE/Schengen visa)"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM"
+      },
+      "IL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Israel visa required"
+      },
+      "LK": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "Visa-free / Free ETA for Indian passport"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 60,
+        "note": "ASEAN visa-free + TDAC"
+      },
+      "MY": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN 30d visa-free"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN 30d visa-free"
+      },
+      "ID": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "ASEAN 30d visa-free"
+      },
+      "VN": {
+        "status": "visa_free",
+        "maxDays": 21,
+        "note": "ASEAN 21d visa-free"
+      },
+      "PH": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free VOA + IMUGA"
+      },
+      "BD": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Bangladesh visa required"
+      },
+      "PK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Pakistan visa required"
+      },
+      "HK": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free"
+      },
+      "JP": {
+        "status": "evisa",
+        "maxDays": 15,
+        "note": "Japan eVisa / visa required"
+      },
+      "KR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "South Korea visa required"
+      },
+      "TW": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free"
+      },
+      "CN": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "China visa required (24h direct airside transit allowed)"
+      },
+      "AU": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Australia Visitor Visa (subclass 600)"
+      },
+      "NZ": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "New Zealand Visitor Visa"
+      },
+      "PA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Panama visa required (exempt with used US/UK/CA/EU/AU visa; airside PTY transit visa-free)"
+      },
+      "CO": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "BR": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "CL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Chile visa required (exempt with 6m+ US visa)"
+      },
+      "PE": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "AR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Argentina visa required (AVE e-auth with US visa)"
+      },
+      "ZA": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "South Africa eVisa / visa required"
+      },
+      "MA": {
+        "status": "visa_free",
+        "maxDays": 90,
+        "note": "90d visa-free"
+      },
+      "EG": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Egypt visa required (VOA with used US/UK/Schengen/JP/AU/NZ visa)"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online"
+      },
+      "ET": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Ethiopia VOA / eVisa (airside ADD transit visa-free)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Nigeria eVisa/visa required"
+      }
+    },
+    "LK": {
+      "IN": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "India e-Visa required"
+      },
+      "AT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "BE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "CH": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "DE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "DK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "ES": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "FI": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "FR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "GR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "IS": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "IT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "NL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "NO": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "PL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "PT": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "SE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Schengen visa required unless held"
+      },
+      "GB": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "UK Visitor/DATV visa required unless held (exemptions apply with US/CA/AU/NZ visas for airside)"
+      },
+      "IE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Ireland visa required unless held"
+      },
+      "US": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "US B1/B2 or C1 transit visa required"
+      },
+      "CA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Canada visa required"
+      },
+      "MX": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Mexico visa required (exempt with valid US/UK/CA/Schengen/JP visa)"
+      },
+      "QA": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Visa-free waiver / VOA with Hayya or hotel booking"
+      },
+      "AE": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "UAE eVisa required (14d VOA if holding valid US/UK/EU visa or residency)"
+      },
+      "OM": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Oman eVisa (VOA/visa-free with US/UK/CA/Schengen/GCC res)"
+      },
+      "BH": {
+        "status": "evisa",
+        "maxDays": 14,
+        "note": "Bahrain eVisa"
+      },
+      "KW": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Kuwait visa required (eVisa for GCC residents)"
+      },
+      "SA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Saudi visa required (VOA/eVisa with used US/UK/Schengen visa or GCC res)"
+      },
+      "TR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Turkey visa required (eVisa if holding valid US/UK/IE/Schengen visa)"
+      },
+      "JO": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA at AMM"
+      },
+      "IL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Israel visa required"
+      },
+      "LK": {
+        "status": "home",
+        "note": "Home passport"
+      },
+      "TH": {
+        "status": "visa_free",
+        "maxDays": 60,
+        "note": "60d visa-free + TDAC"
+      },
+      "MY": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Malaysia eVisa"
+      },
+      "SG": {
+        "status": "visa_free",
+        "maxDays": 30,
+        "note": "30d visa-free"
+      },
+      "ID": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "VOA / e-VOA at CGK/DPS"
+      },
+      "VN": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Vietnam e-Visa"
+      },
+      "PH": {
+        "status": "visa_free",
+        "maxDays": 14,
+        "note": "14d visa-free (or 30d with US/UK/Schengen/AU/JP/SG visa)"
+      },
+      "MV": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Free VOA + IMUGA"
+      },
+      "BD": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Bangladesh visa required"
+      },
+      "PK": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Pakistan visa required"
+      },
+      "HK": {
+        "status": "eta",
+        "maxDays": 14,
+        "note": "Free PAR (Pre-Arrival Registration) online"
+      },
+      "JP": {
+        "status": "evisa",
+        "maxDays": 15,
+        "note": "Japan eVisa / visa required"
+      },
+      "KR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "South Korea visa required"
+      },
+      "TW": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Taiwan visa required (TAC online with valid US/UK/Schengen/AU/JP visa)"
+      },
+      "CN": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "China visa required (24h direct airside transit allowed)"
+      },
+      "AU": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "Australia Visitor Visa (subclass 600)"
+      },
+      "NZ": {
+        "status": "evisa",
+        "maxDays": 90,
+        "note": "New Zealand Visitor Visa"
+      },
+      "PA": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Panama visa required (exempt with used US/UK/CA/EU/AU visa; airside PTY transit visa-free)"
+      },
+      "CO": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Colombia visa required (exempt with valid US/Schengen visa)"
+      },
+      "BR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Brazil visa required"
+      },
+      "CL": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Chile visa required (exempt with 6m+ US visa)"
+      },
+      "PE": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Peru visa required (exempt with US/UK/CA/Schengen/AU visa)"
+      },
+      "AR": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Argentina visa required (AVE e-auth with US visa)"
+      },
+      "ZA": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "South Africa eVisa / visa required"
+      },
+      "MA": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Morocco eVisa (with US/UK/Schengen/AU/CA visa)"
+      },
+      "EG": {
+        "status": "visa_required",
+        "maxDays": 0,
+        "note": "Egypt visa required (VOA with used US/UK/Schengen/JP/AU/NZ visa)"
+      },
+      "KE": {
+        "status": "eta",
+        "maxDays": 90,
+        "note": "Kenya eTA online"
+      },
+      "ET": {
+        "status": "voa",
+        "maxDays": 30,
+        "note": "Ethiopia VOA / eVisa (airside ADD transit visa-free)"
+      },
+      "NG": {
+        "status": "evisa",
+        "maxDays": 30,
+        "note": "Nigeria eVisa/visa required"
+      }
+    }
+  }
+}

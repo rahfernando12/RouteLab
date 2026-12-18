@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "name": "RouteLab v3 Staff/Non-Rev Scoring Configuration",
+    "version": "3.1.0",
+    "updatedAt": "2026-12-18",
+    "weightsTotal": 100
+  },
+  "weights": {
+    "recoverySafetyNet": 35,
+    "connectionBuffer": 25,
+    "transferFriction": 25,
+    "timePenalty": 15
+  },
+  "recoverySafetyNet": {
+    "maxPoints": 35,
+    "laterSameDayFlightPoints": {
+      "0": 0,
+      "1": 14,
+      "2": 24,
+      "3": 31,
+      "4_plus": 35
+    },
+    "carrierDiversityOrZedBonus": 3,
+    "bonusCondition": "Add +3 (capped at 35) if later same-day backup flights include 2+ distinct airlines OR at least 1 carrier in effectivePreferredCarriers (resolved from profile.preferredAlliances + profile.preferredZedCarriers)."
+  },
+  "connectionBuffer": {
+    "maxPoints": 25,
+    "formula": "effectiveMct = hub.mctMin + (nonRevMode ? hub.nonRevAddMin : 0) + (terminalChanged ? hub.terminalChangePenaltyMin : 0); margin = actualLayoverMin - effectiveMct",
+    "brackets": [
+      {
+        "minMargin": 45,
+        "maxMargin": 180,
+        "points": 25,
+        "label": "Sweet Spot"
+      },
+      {
+        "minMargin": 181,
+        "maxMargin": 300,
+        "points": 19,
+        "label": "Comfortable Wait"
+      },
+      {
+        "minMargin": 15,
+        "maxMargin": 44,
+        "points": 16,
+        "label": "Snug"
+      },
+      {
+        "minMargin": 301,
+        "maxMargin": 480,
+        "points": 11,
+        "label": "Long Sit"
+      },
+      {
+        "minMargin": 0,
+        "maxMargin": 14,
+        "points": 6,
+        "label": "Razor Thin"
+      },
+      {
+        "minMargin": 481,
+        "maxMargin": 9999,
+        "points": 5,
+        "label": "Overnight / Marathon"
+      },
+      {
+        "minMargin": -9999,
+        "maxMargin": -1,
+        "points": 0,
+        "label": "Sub-MCT Risk"
+      }
+    ]
+  },
+  "transferFriction": {
+    "maxPoints": 25,
+    "entryVisa": {
+      "maxPoints": 10,
+      "byStatus": {
+        "home": 10,
+        "visa_free": 10,
+        "airside_exempt": 10,
+        "unknown": 7,
+        "eta": 5,
+        "voa": 5,
+        "evisa": 5,
+        "visa_required": 0
+      }
+    },
+    "borderSpeed": {
+      "maxPoints": 8,
+      "eGateBoost": 1.5,
+      "usPreclearanceBoost": 1.0,
+      "maxTier": 5,
+      "protectedAirsideFullScore": true,
+      "formula": "round((min(5, hub.borderSpeedTier + boosts) / 5) * 8)"
+    },
+    "terminalContinuity": {
+      "maxPoints": 7,
+      "sameTerminal": 7,
+      "unknownTerminal": 5,
+      "differentTerminal": 2,
+      "hardTerminalSwap": 0
+    }
+  },
+  "timePenalty": {
+    "maxPoints": 15,
+    "extraHoursBrackets": [
+      {
+        "maxExtraHrs": 2.5,
+        "points": 15
+      },
+      {
+        "maxExtraHrs": 4.5,
+        "points": 11
+      },
+      {
+        "maxExtraHrs": 7.0,
+        "points": 7
+      },
+      {
+        "maxExtraHrs": 10.0,
+        "points": 3
+      },
+      {
+        "maxExtraHrs": 999,
+        "points": 0
+      }
+    ],
+    "noDirectFallback": "Compare against fastest available 1-stop connection total duration."
+  },
+  "hardGates": {
+    "visaBlock": {
+      "condition": "entryStatus === 'visa_required' && !airsideExempt",
+      "maxScoreCap": 25,
+      "badge": "VISA BLOCK",
+      "severity": "danger"
+    },
+    "subMct": {
+      "condition": "margin < 0",
+      "maxScoreCap": 30,
+      "badge": "SUB-MCT",
+      "severity": "danger"
+    },
+    "lastFlight": {
+      "condition": "laterSameDayBackups === 0",
+      "maxScoreCap": 64,
+      "badge": "LAST FLIGHT",
+      "severity": "warning"
+    }
+  },
+  "scoreTiers": [
+    {
+      "min": 82,
+      "max": 100,
+      "label": "Bulletproof",
+      "color": "#059669",
+      "bg": "#ECFDF5"
+    },
+    {
+      "min": 65,
+      "max": 81,
+      "label": "Strong",
+      "color": "#0D9488",
+      "bg": "#F0FDFA"
+    },
+    {
+      "min": 45,
+      "max": 64,
+      "label": "Viable",
+      "color": "#D97706",
+      "bg": "#FFFBEB"
+    },
+    {
+      "min": 0,
+      "max": 44,
+      "label": "High Risk",
+      "color": "#DC2626",
+      "bg": "#FEF2F2"
+    }
+  ],
+  "nearbyEscape": {
+    "sameCountryOnly": true,
+    "directFlightsToDestinationOnly": true,
+    "radiusOptionsKm": [
+      150,
+      350,
+      800
+    ],
+    "defaultRadiusKm": 350,
+    "groundEstimateSpeedKmh": 75,
+    "groundTransferOverheadMin": 25,
+    "maxApiUnitsPerSearch": 4,
+    "backendQueryPattern": "?airport={DEST}&date={DATE}&direction=Arrival"
+  },
+  "preferences": {
+    "preferredAlliancesDefault": [],
+    "preferredZedCarriersDefault": [],
+    "resolutionRule": "effectivePreferredCarriers = unique(union(profile.preferredZedCarriers, ...profile.preferredAlliances.flatMap(id => alliances.byId[id].memberIatas)))",
+    "matchBehavior": {
+      "recoverySafetyNetBonus": "Awards +3 bonus (capped at 35) when later same-day backup flights include 2+ distinct airlines OR at least 1 flight operated by a carrier in effectivePreferredCarriers.",
+      "uiBadges": "Highlight matching flights and connections with an alliance pill (e.g. 'oneworld') or 'Preferred ZED' badge; if both Leg 1 and Leg 2 match a selected preferred alliance, display a 'Full Alliance Match' tag.",
+      "optionalFilter": "Provide a quick filter chip in results ('Preferred Alliance / ZED Only') when the user has selected at least one preferred alliance or ZED carrier."
+    }
+  }
+}

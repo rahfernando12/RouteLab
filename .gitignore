@@ -1,0 +1,10 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Local design reference mocks (not deployed to GitHub Pages)
+assets/REFF*

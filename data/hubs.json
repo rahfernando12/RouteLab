@@ -1,0 +1,3236 @@
+{
+  "meta": {
+    "name": "RouteLab Global Aviation Hub Profiles",
+    "version": "3.1.0",
+    "updatedAt": "2026-12-18",
+    "count": 105,
+    "usage": "Index by hubs.byIata[iata]. If an airport is not present, fall back to hubs.defaults and flag as unprofiledHub: true."
+  },
+  "defaults": {
+    "mctMin": 90,
+    "nonRevAddMin": 45,
+    "terminalChangePenaltyMin": 25,
+    "hardTerminalSwap": false,
+    "forcesImmigration": true,
+    "airsideSeparateTicketFriendly": false,
+    "borderSpeedTier": 3,
+    "eGatePassports": [],
+    "usPreclearance": false,
+    "unprofiledHub": true,
+    "notes": "Unprofiled airport — using conservative non-rev defaults.",
+    "alliances": []
+  },
+  "byIata": {
+    "ADD": {
+      "iata": "ADD",
+      "name": "Addis Ababa Bole International Airport",
+      "city": "Addis Ababa",
+      "country": "ET",
+      "region": "Africa",
+      "lat": 8.9779,
+      "lon": 38.7993,
+      "mctMin": 65,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "ET"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "ET"
+      ],
+      "notes": "Africa's #1 transit mega-hub (Ethiopian); clean T2 airside transit.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "AKL": {
+      "iata": "AKL",
+      "name": "Auckland Airport",
+      "city": "Auckland",
+      "country": "NZ",
+      "region": "Oceania",
+      "lat": -37.0082,
+      "lon": 174.785,
+      "mctMin": 85,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "NZ",
+        "AU",
+        "GB",
+        "US",
+        "CA",
+        "EU",
+        "SG",
+        "JP",
+        "KR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "NZ"
+      ],
+      "notes": "eGate fast; NZeTA required even for airside transit for most non-AU/NZ nationals.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "AMM": {
+      "iata": "AMM",
+      "name": "Queen Alia International Airport",
+      "city": "Amman",
+      "country": "JO",
+      "region": "Middle East",
+      "lat": 31.7226,
+      "lon": 35.9932,
+      "mctMin": 60,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "JO"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "RJ"
+      ],
+      "notes": "Compact single-terminal oneworld (RJ) hub.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "AMS": {
+      "iata": "AMS",
+      "name": "Amsterdam Airport Schiphol",
+      "city": "Amsterdam",
+      "country": "NL",
+      "region": "Europe",
+      "lat": 52.3105,
+      "lon": 4.7683,
+      "mctMin": 60,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "KL",
+        "HV"
+      ],
+      "notes": "Single-roof terminal; very non-rev friendly airside connections.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "ARN": {
+      "iata": "ARN",
+      "name": "Stockholm Arlanda Airport",
+      "city": "Stockholm",
+      "country": "SE",
+      "region": "Europe",
+      "lat": 59.6519,
+      "lon": 17.9186,
+      "mctMin": 60,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SK",
+        "DY"
+      ],
+      "notes": "T5 handles nearly all international/long-haul departures.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "ATH": {
+      "iata": "ATH",
+      "name": "Athens International Airport",
+      "city": "Athens",
+      "country": "GR",
+      "region": "Europe",
+      "lat": 37.9364,
+      "lon": 23.9445,
+      "mctMin": 65,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "A3"
+      ],
+      "notes": "Compact main terminal; busy summer leisure waves.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "ATL": {
+      "iata": "ATL",
+      "name": "Hartsfield-Jackson Atlanta International Airport",
+      "city": "Atlanta",
+      "country": "US",
+      "region": "North America",
+      "lat": 33.6407,
+      "lon": -84.4277,
+      "mctMin": 105,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "DL"
+      ],
+      "notes": "Plane Train is ultra-fast once past CBP; unmatched Delta backup frequency.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "AUH": {
+      "iata": "AUH",
+      "name": "Zayed International Airport",
+      "city": "Abu Dhabi",
+      "country": "AE",
+      "region": "Middle East",
+      "lat": 24.433,
+      "lon": 54.6511,
+      "mctMin": 60,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "AE",
+        "GCC",
+        "AE_RES",
+        "GB",
+        "US",
+        "EU",
+        "AU",
+        "CA"
+      ],
+      "usPreclearance": true,
+      "majorCarriers": [
+        "EY",
+        "G9"
+      ],
+      "notes": "Single Terminal A; US Preclearance available for Etihad US-bound flights.",
+      "alliances": []
+    },
+    "BAH": {
+      "iata": "BAH",
+      "name": "Bahrain International Airport",
+      "city": "Manama",
+      "country": "BH",
+      "region": "Middle East",
+      "lat": 26.2708,
+      "lon": 50.6336,
+      "mctMin": 45,
+      "nonRevAddMin": 25,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "BH",
+        "GCC"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "GF"
+      ],
+      "notes": "Modern compact single terminal; very easy backup hop near DOH.",
+      "alliances": []
+    },
+    "BCN": {
+      "iata": "BCN",
+      "name": "Josep Tarradellas Barcelona-El Prat Airport",
+      "city": "Barcelona",
+      "country": "ES",
+      "region": "Europe",
+      "lat": 41.2974,
+      "lon": 2.0833,
+      "mctMin": 60,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "VY",
+        "IB"
+      ],
+      "notes": "Clean T1 layout for full-service; T1<->T2 shuttle needed for LCCs; EU EES biometric check on entry.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "BKK": {
+      "iata": "BKK",
+      "name": "Suvarnabhumi Airport",
+      "city": "Bangkok",
+      "country": "TH",
+      "region": "Southeast Asia",
+      "lat": 13.69,
+      "lon": 100.7501,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "TH",
+        "SG",
+        "HK"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "TG",
+        "PG"
+      ],
+      "notes": "KEY HUB: Massive Europe/Gulf/Asia backup frequency; SAT-1 train adds ~10m; UK passport 30d visa-free + TDAC digital arrival card.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "BLR": {
+      "iata": "BLR",
+      "name": "Kempegowda International Airport",
+      "city": "Bengaluru",
+      "country": "IN",
+      "region": "South Asia",
+      "lat": 13.1986,
+      "lon": 77.7066,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "IN",
+        "OCI_FTI"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AI",
+        "6E",
+        "QP"
+      ],
+      "notes": "Modern T2 handles international + AI; India e-Visa required for landside transfers.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "BNE": {
+      "iata": "BNE",
+      "name": "Brisbane Airport",
+      "city": "Brisbane",
+      "country": "AU",
+      "region": "Oceania",
+      "lat": -27.3842,
+      "lon": 153.1175,
+      "mctMin": 80,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "AU",
+        "NZ",
+        "GB",
+        "US",
+        "CA",
+        "EU",
+        "SG",
+        "JP",
+        "KR",
+        "HK"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "QF",
+        "VA",
+        "JQ"
+      ],
+      "notes": "Clean international terminal; Airtrain/bus connects to Domestic.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "BOG": {
+      "iata": "BOG",
+      "name": "El Dorado International Airport",
+      "city": "Bogotá",
+      "country": "CO",
+      "region": "Latin America",
+      "lat": 4.7016,
+      "lon": -74.1469,
+      "mctMin": 75,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "CO"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AV",
+        "LA"
+      ],
+      "notes": "Strong Avianca/LATAM connector; clean int'l airside in T1.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "BOM": {
+      "iata": "BOM",
+      "name": "Chhatrapati Shivaji Maharaj International Airport",
+      "city": "Mumbai",
+      "country": "IN",
+      "region": "South Asia",
+      "lat": 19.0896,
+      "lon": 72.8656,
+      "mctMin": 90,
+      "nonRevAddMin": 55,
+      "terminalChangePenaltyMin": 45,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "IN",
+        "OCI_FTI"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AI",
+        "6E",
+        "QP"
+      ],
+      "notes": "KEY HUB: T2 handles all int'l + full-service; T1<->T2 swap is 20-35m road transfer. Separate non-rev tickets require India e-Visa + e-Arrival card.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "BOS": {
+      "iata": "BOS",
+      "name": "Boston Logan International Airport",
+      "city": "Boston",
+      "country": "US",
+      "region": "North America",
+      "lat": 42.3656,
+      "lon": -71.0096,
+      "mctMin": 95,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "DL",
+        "B6"
+      ],
+      "notes": "Cleaner than JFK; Terminal E connects via walkway to C and shuttle to A/B.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "BRU": {
+      "iata": "BRU",
+      "name": "Brussels Airport",
+      "city": "Brussels",
+      "country": "BE",
+      "region": "Europe",
+      "lat": 50.9014,
+      "lon": 4.4844,
+      "mctMin": 60,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SN"
+      ],
+      "notes": "Single terminal with Pier A/B; strong West/Central Africa & US links.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "CAI": {
+      "iata": "CAI",
+      "name": "Cairo International Airport",
+      "city": "Cairo",
+      "country": "EG",
+      "region": "Africa",
+      "lat": 30.1219,
+      "lon": 31.4056,
+      "mctMin": 90,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "EG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "MS"
+      ],
+      "notes": "T2 vs T3 transfers can be chaotic; Egypt VOA ($25 USD) easy if forced landside.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "CAN": {
+      "iata": "CAN",
+      "name": "Guangzhou Baiyun International Airport",
+      "city": "Guangzhou",
+      "country": "CN",
+      "region": "East Asia",
+      "lat": 23.3924,
+      "lon": 113.2988,
+      "mctMin": 85,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "CN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "CZ"
+      ],
+      "notes": "China Southern mega-hub with strong Australia/SE Asia/Gulf links.",
+      "alliances": []
+    },
+    "CDG": {
+      "iata": "CDG",
+      "name": "Paris Charles de Gaulle Airport",
+      "city": "Paris",
+      "country": "FR",
+      "region": "Europe",
+      "lat": 49.0097,
+      "lon": 2.5479,
+      "mctMin": 90,
+      "nonRevAddMin": 55,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AF"
+      ],
+      "notes": "T1<->T2 terminal swaps are slow; PARAFE e-Gates help eligible passports.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "CGK": {
+      "iata": "CGK",
+      "name": "Soekarno-Hatta International Airport",
+      "city": "Jakarta",
+      "country": "ID",
+      "region": "Southeast Asia",
+      "lat": -6.1256,
+      "lon": 106.6559,
+      "mctMin": 90,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "ID",
+        "GB",
+        "US",
+        "EU",
+        "AU",
+        "SG",
+        "MY",
+        "JP",
+        "KR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "GA",
+        "JT",
+        "ID"
+      ],
+      "notes": "T3 handles most int'l + Garuda; autogates available with e-VOA; T2<->T3 Skytrain is landside.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "CLT": {
+      "iata": "CLT",
+      "name": "Charlotte Douglas International Airport",
+      "city": "Charlotte",
+      "country": "US",
+      "region": "North America",
+      "lat": 35.214,
+      "lon": -80.9431,
+      "mctMin": 90,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AA"
+      ],
+      "notes": "Massive AA domestic frequency; single terminal with connected concourses.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "CMB": {
+      "iata": "CMB",
+      "name": "Bandaranaike International Airport",
+      "city": "Colombo",
+      "country": "LK",
+      "region": "South Asia",
+      "lat": 7.1808,
+      "lon": 79.8841,
+      "mctMin": 60,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "LK"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UL"
+      ],
+      "notes": "KEY HUB: Compact single terminal, oneworld (UL) hub; UK passport gets free 30d Tourist/Transit ETA online if going landside.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "CMN": {
+      "iata": "CMN",
+      "name": "Mohammed V International Airport",
+      "city": "Casablanca",
+      "country": "MA",
+      "region": "Africa",
+      "lat": 33.3675,
+      "lon": -7.5899,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "MA"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AT"
+      ],
+      "notes": "oneworld (Royal Air Maroc) West Africa / Europe / North America hub.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "CPH": {
+      "iata": "CPH",
+      "name": "Copenhagen Airport",
+      "city": "Copenhagen",
+      "country": "DK",
+      "region": "Europe",
+      "lat": 55.618,
+      "lon": 12.656,
+      "mctMin": 50,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SK"
+      ],
+      "notes": "Unified terminal complex; fast Nordic transfer hub.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "CPT": {
+      "iata": "CPT",
+      "name": "Cape Town International Airport",
+      "city": "Cape Town",
+      "country": "ZA",
+      "region": "Africa",
+      "lat": -33.9715,
+      "lon": 18.6021,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "ZA"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "4Z",
+        "FA"
+      ],
+      "notes": "Single modern terminal; heavy seasonal Europe/Gulf nonstop escapes.",
+      "alliances": []
+    },
+    "CUN": {
+      "iata": "CUN",
+      "name": "Cancún International Airport",
+      "city": "Cancún",
+      "country": "MX",
+      "region": "Latin America",
+      "lat": 21.0365,
+      "lon": -86.8771,
+      "mctMin": 95,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "MX",
+        "US",
+        "CA",
+        "GB",
+        "EU"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "Y4",
+        "VB"
+      ],
+      "notes": "T2/T3/T4 have no airside link; always forces landside transfer between terminals.",
+      "alliances": []
+    },
+    "DAC": {
+      "iata": "DAC",
+      "name": "Hazrat Shahjalal International Airport",
+      "city": "Dhaka",
+      "country": "BD",
+      "region": "South Asia",
+      "lat": 23.8433,
+      "lon": 90.3978,
+      "mctMin": 90,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "BD"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "BG",
+        "BS"
+      ],
+      "notes": "Strong Gulf/SE Asia frequency; watch visa rules if exiting airside.",
+      "alliances": []
+    },
+    "DEL": {
+      "iata": "DEL",
+      "name": "Indira Gandhi International Airport",
+      "city": "New Delhi",
+      "country": "IN",
+      "region": "South Asia",
+      "lat": 28.5562,
+      "lon": 77.1,
+      "mctMin": 90,
+      "nonRevAddMin": 55,
+      "terminalChangePenaltyMin": 40,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "IN",
+        "OCI_FTI"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AI",
+        "6E"
+      ],
+      "notes": "T3 handles int'l + AI; T1/T2 domestic LCCs require landside shuttle & India e-Visa.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "DEN": {
+      "iata": "DEN",
+      "name": "Denver International Airport",
+      "city": "Denver",
+      "country": "US",
+      "region": "North America",
+      "lat": 39.8561,
+      "lon": -104.6737,
+      "mctMin": 95,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UA",
+        "WN"
+      ],
+      "notes": "Fast underground train between Concourses A/B/C; strong central US escape.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "DFW": {
+      "iata": "DFW",
+      "name": "Dallas/Fort Worth International Airport",
+      "city": "Dallas",
+      "country": "US",
+      "region": "North America",
+      "lat": 32.8998,
+      "lon": -97.0403,
+      "mctMin": 100,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AA"
+      ],
+      "notes": "AA oneworld fortress; Skylink train connects all terminals fast post-CBP.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "DMK": {
+      "iata": "DMK",
+      "name": "Don Mueang International Airport",
+      "city": "Bangkok",
+      "country": "TH",
+      "region": "Southeast Asia",
+      "lat": 13.9126,
+      "lon": 100.6067,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "TH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "FD",
+        "SL",
+        "DD"
+      ],
+      "notes": "Bangkok's LCC hub; BKK<->DMK requires 60-90m road transfer.",
+      "alliances": []
+    },
+    "DOH": {
+      "iata": "DOH",
+      "name": "Hamad International Airport",
+      "city": "Doha",
+      "country": "QA",
+      "region": "Middle East",
+      "lat": 25.2731,
+      "lon": 51.6081,
+      "mctMin": 45,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "QA",
+        "GCC",
+        "QA_RES"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "QR"
+      ],
+      "notes": "Single-terminal airside; elite transfer speed. Qatar ID / GCC unlock e-Gates.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "DPS": {
+      "iata": "DPS",
+      "name": "I Gusti Ngurah Rai International Airport",
+      "city": "Bali (Denpasar)",
+      "country": "ID",
+      "region": "Southeast Asia",
+      "lat": -8.7482,
+      "lon": 115.1672,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "ID",
+        "GB",
+        "US",
+        "EU",
+        "AU",
+        "SG",
+        "MY",
+        "JP",
+        "KR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "GA",
+        "JQ",
+        "ID"
+      ],
+      "notes": "Huge Australia/Gulf/SE Asia frequency; e-VOA unlocks fast autogates.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "DTW": {
+      "iata": "DTW",
+      "name": "Detroit Metropolitan Wayne County Airport",
+      "city": "Detroit",
+      "country": "US",
+      "region": "North America",
+      "lat": 42.2162,
+      "lon": -83.3554,
+      "mctMin": 90,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "DL"
+      ],
+      "notes": "McNamara Terminal is one of the fastest US int'l->domestic hubs.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "DUB": {
+      "iata": "DUB",
+      "name": "Dublin Airport",
+      "city": "Dublin",
+      "country": "IE",
+      "region": "Europe",
+      "lat": 53.4264,
+      "lon": -6.2499,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "IE",
+        "GB",
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": true,
+      "majorCarriers": [
+        "EI",
+        "FR"
+      ],
+      "notes": "US Preclearance in T2; Common Travel Area gives GB/IE frictionless entry.",
+      "alliances": []
+    },
+    "DXB": {
+      "iata": "DXB",
+      "name": "Dubai International Airport",
+      "city": "Dubai",
+      "country": "AE",
+      "region": "Middle East",
+      "lat": 25.2532,
+      "lon": 55.3657,
+      "mctMin": 75,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "AE",
+        "GCC",
+        "AE_RES",
+        "GB",
+        "US",
+        "EU",
+        "AU",
+        "NZ",
+        "CA",
+        "SG",
+        "JP",
+        "KR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "EK",
+        "FZ"
+      ],
+      "notes": "T1<->T3 transfer adds time; ultra-fast Smart Gates for eligible biometric passports.",
+      "alliances": []
+    },
+    "EDI": {
+      "iata": "EDI",
+      "name": "Edinburgh Airport",
+      "city": "Edinburgh",
+      "country": "GB",
+      "region": "Europe",
+      "lat": 55.9508,
+      "lon": -3.3725,
+      "mctMin": 65,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "GB",
+        "IE",
+        "EU",
+        "EEA",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "BA",
+        "U2"
+      ],
+      "notes": "Compact single terminal; strong Doha/US/Europe direct escape option.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "EWR": {
+      "iata": "EWR",
+      "name": "Newark Liberty International Airport",
+      "city": "Newark",
+      "country": "US",
+      "region": "North America",
+      "lat": 40.6895,
+      "lon": -74.1745,
+      "mctMin": 110,
+      "nonRevAddMin": 55,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UA"
+      ],
+      "notes": "United mega-hub; T-B arrivals -> AirTrain to T-A/T-C; prone to NYC weather delays.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "EZE": {
+      "iata": "EZE",
+      "name": "Ministro Pistarini International Airport",
+      "city": "Buenos Aires",
+      "country": "AR",
+      "region": "Latin America",
+      "lat": -34.8222,
+      "lon": -58.5358,
+      "mctMin": 90,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "AR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AR"
+      ],
+      "notes": "Main long-haul hub; domestic flights mostly depart across town from AEP.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "FCO": {
+      "iata": "FCO",
+      "name": "Leonardo da Vinci–Fiumicino Airport",
+      "city": "Rome",
+      "country": "IT",
+      "region": "Europe",
+      "lat": 41.8003,
+      "lon": 12.2389,
+      "mctMin": 65,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AZ"
+      ],
+      "notes": "Modernized T3 e-Gates; solid transatlantic & Middle East backup.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "FRA": {
+      "iata": "FRA",
+      "name": "Frankfurt Airport",
+      "city": "Frankfurt",
+      "country": "DE",
+      "region": "Europe",
+      "lat": 50.0379,
+      "lon": 8.5622,
+      "mctMin": 75,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "KR",
+        "HK",
+        "TW"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LH",
+        "DE",
+        "4Y"
+      ],
+      "notes": "Massive Star Alliance hub; T1<->T2 SkyLine train + long concourse walks.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "GRU": {
+      "iata": "GRU",
+      "name": "São Paulo/Guarulhos International Airport",
+      "city": "São Paulo",
+      "country": "BR",
+      "region": "Latin America",
+      "lat": -23.4356,
+      "lon": -46.4731,
+      "mctMin": 90,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "BR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LA",
+        "G3",
+        "AD"
+      ],
+      "notes": "T3 int'l hub; T2<->T3 walk if switching to domestic or some regional carriers.",
+      "alliances": []
+    },
+    "GVA": {
+      "iata": "GVA",
+      "name": "Geneva Airport",
+      "city": "Geneva",
+      "country": "CH",
+      "region": "Europe",
+      "lat": 46.2381,
+      "lon": 6.109,
+      "mctMin": 55,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LX",
+        "U2"
+      ],
+      "notes": "Compact single-terminal hub with easy non-Schengen gates.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "HAN": {
+      "iata": "HAN",
+      "name": "Noi Bai International Airport",
+      "city": "Hanoi",
+      "country": "VN",
+      "region": "Southeast Asia",
+      "lat": 21.2212,
+      "lon": 105.8072,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "VN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "VN",
+        "VJ"
+      ],
+      "notes": "Clean T2 international; T1 domestic requires shuttle bus.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "HEL": {
+      "iata": "HEL",
+      "name": "Helsinki Airport",
+      "city": "Helsinki",
+      "country": "FI",
+      "region": "Europe",
+      "lat": 60.3172,
+      "lon": 24.9633,
+      "mctMin": 45,
+      "nonRevAddMin": 25,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AY"
+      ],
+      "notes": "Single-terminal oneworld (AY) gem; elite North Asia & US links.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "HKG": {
+      "iata": "HKG",
+      "name": "Hong Kong International Airport",
+      "city": "Hong Kong",
+      "country": "HK",
+      "region": "East Asia",
+      "lat": 22.308,
+      "lon": 113.9185,
+      "mctMin": 60,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "HK",
+        "HK_ECHANNEL"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "CX",
+        "UO"
+      ],
+      "notes": "Ultra-clean single-terminal oneworld (CX) fortress; elite reliability.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "HND": {
+      "iata": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP",
+      "region": "East Asia",
+      "lat": 35.5494,
+      "lon": 139.7798,
+      "mctMin": 75,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "JP",
+        "TTP"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "JL",
+        "NH"
+      ],
+      "notes": "T3 international is spotless and punctual; T2 also has select ANA int'l flights.",
+      "alliances": [
+        "oneworld",
+        "Star Alliance"
+      ]
+    },
+    "HYD": {
+      "iata": "HYD",
+      "name": "Rajiv Gandhi International Airport",
+      "city": "Hyderabad",
+      "country": "IN",
+      "region": "South Asia",
+      "lat": 17.2403,
+      "lon": 78.4294,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "IN",
+        "OCI_FTI"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "6E",
+        "AI"
+      ],
+      "notes": "Single integrated terminal; cleaner than DEL/BOM but still requires India e-Visa landside.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "IAD": {
+      "iata": "IAD",
+      "name": "Washington Dulles International Airport",
+      "city": "Washington D.C.",
+      "country": "US",
+      "region": "North America",
+      "lat": 38.9531,
+      "lon": -77.4565,
+      "mctMin": 100,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UA"
+      ],
+      "notes": "Solid East Coast escape valve; mobile lounges add transfer minutes.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "IAH": {
+      "iata": "IAH",
+      "name": "George Bush Intercontinental Airport",
+      "city": "Houston",
+      "country": "US",
+      "region": "North America",
+      "lat": 29.9902,
+      "lon": -95.3368,
+      "mctMin": 100,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UA"
+      ],
+      "notes": "Strong United LatAm/Gulf hub; Skyway connects terminals post-CBP.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "ICN": {
+      "iata": "ICN",
+      "name": "Incheon International Airport",
+      "city": "Seoul",
+      "country": "KR",
+      "region": "East Asia",
+      "lat": 37.4602,
+      "lon": 126.4407,
+      "mctMin": 70,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "KR",
+        "SES"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "KE",
+        "OZ",
+        "7C"
+      ],
+      "notes": "T1/T2 fast airside train; top-tier on-time performance and backup frequency.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "ISB": {
+      "iata": "ISB",
+      "name": "Islamabad International Airport",
+      "city": "Islamabad",
+      "country": "PK",
+      "region": "South Asia",
+      "lat": 33.549,
+      "lon": 72.8257,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "PK"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "PK",
+        "PA"
+      ],
+      "notes": "Modern single terminal; strong Gulf/UK connections.",
+      "alliances": []
+    },
+    "IST": {
+      "iata": "IST",
+      "name": "Istanbul Airport",
+      "city": "Istanbul",
+      "country": "TR",
+      "region": "Middle East",
+      "lat": 41.2753,
+      "lon": 28.7519,
+      "mctMin": 75,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "TR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "TK"
+      ],
+      "notes": "Huge single terminal with long walks; massive global backup frequency.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "JED": {
+      "iata": "JED",
+      "name": "King Abdulaziz International Airport",
+      "city": "Jeddah",
+      "country": "SA",
+      "region": "Middle East",
+      "lat": 21.6796,
+      "lon": 39.1565,
+      "mctMin": 75,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "SA",
+        "GCC"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SV",
+        "XY"
+      ],
+      "notes": "T1 is modern; North Terminal <-> T1 swap requires landside shuttle & Saudi entry.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "JFK": {
+      "iata": "JFK",
+      "name": "John F. Kennedy International Airport",
+      "city": "New York",
+      "country": "US",
+      "region": "North America",
+      "lat": 40.6413,
+      "lon": -73.7781,
+      "mctMin": 120,
+      "nonRevAddMin": 60,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AA",
+        "DL",
+        "B6"
+      ],
+      "notes": "All US int'l transfers force CBP + AirTrain between T1/T4/T5/T8.",
+      "alliances": [
+        "oneworld",
+        "SkyTeam"
+      ]
+    },
+    "JNB": {
+      "iata": "JNB",
+      "name": "O. R. Tambo International Airport",
+      "city": "Johannesburg",
+      "country": "ZA",
+      "region": "Africa",
+      "lat": -26.1367,
+      "lon": 28.2411,
+      "mctMin": 85,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "ZA"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SA",
+        "4Z",
+        "FA"
+      ],
+      "notes": "Int'l airside transit available; domestic flights require immigration + short walk.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "KEF": {
+      "iata": "KEF",
+      "name": "Keflavík International Airport",
+      "city": "Reykjavík",
+      "country": "IS",
+      "region": "Europe",
+      "lat": 63.985,
+      "lon": -22.6056,
+      "mctMin": 50,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "FI"
+      ],
+      "notes": "Compact transatlantic bridge; narrowbanked departure waves.",
+      "alliances": []
+    },
+    "KIX": {
+      "iata": "KIX",
+      "name": "Kansai International Airport",
+      "city": "Osaka",
+      "country": "JP",
+      "region": "East Asia",
+      "lat": 34.4347,
+      "lon": 135.2441,
+      "mctMin": 70,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "JP",
+        "TTP"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "MM",
+        "JL",
+        "NH"
+      ],
+      "notes": "Main T1 handles nearly all long-haul; T2 is Peach LCC only.",
+      "alliances": [
+        "oneworld",
+        "Star Alliance"
+      ]
+    },
+    "KUL": {
+      "iata": "KUL",
+      "name": "Kuala Lumpur International Airport",
+      "city": "Kuala Lumpur",
+      "country": "MY",
+      "region": "Southeast Asia",
+      "lat": 2.7456,
+      "lon": 101.7072,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 40,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "MY",
+        "GB",
+        "US",
+        "CA",
+        "EU",
+        "AU",
+        "NZ",
+        "SG",
+        "JP",
+        "KR",
+        "GCC"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "MH",
+        "AK",
+        "D7"
+      ],
+      "notes": "Autogates open to 60+ passports (submit MDAC); avoid KLIA1<->KLIA2 terminal swap (separate train + landside).",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "KWI": {
+      "iata": "KWI",
+      "name": "Kuwait International Airport",
+      "city": "Kuwait City",
+      "country": "KW",
+      "region": "Middle East",
+      "lat": 29.2266,
+      "lon": 47.9689,
+      "mctMin": 60,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "KW",
+        "GCC"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "KU",
+        "J9"
+      ],
+      "notes": "T1/T4/T5 separated terminals; check carrier terminal carefully.",
+      "alliances": []
+    },
+    "LAX": {
+      "iata": "LAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles",
+      "country": "US",
+      "region": "North America",
+      "lat": 33.9416,
+      "lon": -118.4085,
+      "mctMin": 120,
+      "nonRevAddMin": 55,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AA",
+        "DL",
+        "UA",
+        "AS"
+      ],
+      "notes": "All terminals linked airside post-CBP, but long walks between TBIT and T4-T8.",
+      "alliances": [
+        "oneworld",
+        "SkyTeam",
+        "Star Alliance"
+      ]
+    },
+    "LGW": {
+      "iata": "LGW",
+      "name": "London Gatwick Airport",
+      "city": "London",
+      "country": "GB",
+      "region": "Europe",
+      "lat": 51.1537,
+      "lon": -0.1821,
+      "mctMin": 90,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "GB",
+        "IE",
+        "EU",
+        "EEA",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "BA",
+        "U2"
+      ],
+      "notes": "North<->South shuttle; separate tickets almost always require landside immigration.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "LHR": {
+      "iata": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB",
+      "region": "Europe",
+      "lat": 51.47,
+      "lon": -0.4543,
+      "mctMin": 90,
+      "nonRevAddMin": 60,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "GB",
+        "IE",
+        "EU",
+        "EEA",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "BA",
+        "VS"
+      ],
+      "notes": "T4<->T5/T3 transfer is slow; UK e-Gates speed entry for eligible passports; UK ETA required if entering landside.",
+      "alliances": [
+        "oneworld",
+        "SkyTeam"
+      ]
+    },
+    "LIM": {
+      "iata": "LIM",
+      "name": "Jorge Chávez International Airport",
+      "city": "Lima",
+      "country": "PE",
+      "region": "Latin America",
+      "lat": -12.0219,
+      "lon": -77.1143,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "PE"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LA",
+        "H2"
+      ],
+      "notes": "Key South America mid-continent hub; watch peak midnight bank congestion.",
+      "alliances": []
+    },
+    "LIS": {
+      "iata": "LIS",
+      "name": "Humberto Delgado Airport",
+      "city": "Lisbon",
+      "country": "PT",
+      "region": "Europe",
+      "lat": 38.7742,
+      "lon": -9.1342,
+      "mctMin": 65,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "TP"
+      ],
+      "notes": "Great LatAm/US gateway; non-EU border queues can spike heavily.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "LOS": {
+      "iata": "LOS",
+      "name": "Murtala Muhammed International Airport",
+      "city": "Lagos",
+      "country": "NG",
+      "region": "Africa",
+      "lat": 6.5774,
+      "lon": 3.3212,
+      "mctMin": 110,
+      "nonRevAddMin": 60,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "NG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "P4"
+      ],
+      "notes": "Requires advance visa/eVisa for most passports; avoid for unscheduled separate-ticket transit.",
+      "alliances": []
+    },
+    "MAA": {
+      "iata": "MAA",
+      "name": "Chennai International Airport",
+      "city": "Chennai",
+      "country": "IN",
+      "region": "South Asia",
+      "lat": 12.9941,
+      "lon": 80.1709,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "IN",
+        "OCI_FTI"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "6E",
+        "AI"
+      ],
+      "notes": "Walkable int'l<->domestic terminals; strong Gulf/SE Asia/Sri Lanka links.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "MAD": {
+      "iata": "MAD",
+      "name": "Adolfo Suárez Madrid-Barajas Airport",
+      "city": "Madrid",
+      "country": "ES",
+      "region": "Europe",
+      "lat": 40.4983,
+      "lon": -3.5676,
+      "mctMin": 65,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "IB",
+        "UX"
+      ],
+      "notes": "oneworld stronghold (IB/QR/AA); T4<->T4S train; T1-3 <-> T4 bus takes ~20m.",
+      "alliances": [
+        "oneworld",
+        "SkyTeam"
+      ]
+    },
+    "MAN": {
+      "iata": "MAN",
+      "name": "Manchester Airport",
+      "city": "Manchester",
+      "country": "GB",
+      "region": "Europe",
+      "lat": 53.3537,
+      "lon": -2.275,
+      "mctMin": 75,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "GB",
+        "IE",
+        "EU",
+        "EEA",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "VS",
+        "LS",
+        "U2"
+      ],
+      "notes": "Key UK North escape gateway (QR/EK/EY/VS); separate tickets usually landside.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "MCT": {
+      "iata": "MCT",
+      "name": "Muscat International Airport",
+      "city": "Muscat",
+      "country": "OM",
+      "region": "Middle East",
+      "lat": 23.5933,
+      "lon": 58.2844,
+      "mctMin": 45,
+      "nonRevAddMin": 25,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "OM",
+        "GCC"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "WY"
+      ],
+      "notes": "Clean single terminal, low border friction, oneworld (WY) hub.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "MEL": {
+      "iata": "MEL",
+      "name": "Melbourne Airport",
+      "city": "Melbourne",
+      "country": "AU",
+      "region": "Oceania",
+      "lat": -37.669,
+      "lon": 144.841,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "AU",
+        "NZ",
+        "GB",
+        "US",
+        "CA",
+        "EU",
+        "SG",
+        "JP",
+        "KR",
+        "HK"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "QF",
+        "VA",
+        "JQ"
+      ],
+      "notes": "All terminals walkable under one roof (much easier domestic transfer than SYD).",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "MEX": {
+      "iata": "MEX",
+      "name": "Mexico City International Airport",
+      "city": "Mexico City",
+      "country": "MX",
+      "region": "North America",
+      "lat": 19.4361,
+      "lon": -99.0719,
+      "mctMin": 95,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "MX",
+        "US",
+        "CA",
+        "GB",
+        "EU"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AM",
+        "Y4",
+        "VB"
+      ],
+      "notes": "T1<->T2 Aerotrén transfer can be slow; separate tickets require immigration.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "MIA": {
+      "iata": "MIA",
+      "name": "Miami International Airport",
+      "city": "Miami",
+      "country": "US",
+      "region": "North America",
+      "lat": 25.7959,
+      "lon": -80.287,
+      "mctMin": 110,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AA"
+      ],
+      "notes": "Massive AA/LatAm hub; CBP queues heavy afternoon/evening.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "MLE": {
+      "iata": "MLE",
+      "name": "Velana International Airport",
+      "city": "Malé",
+      "country": "MV",
+      "region": "South Asia",
+      "lat": 4.1918,
+      "lon": 73.5291,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "MV"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "Q2"
+      ],
+      "notes": "Free 30d VOA for almost all passports + IMUGA online declaration; heavy Gulf/Europe winter flights.",
+      "alliances": []
+    },
+    "MNL": {
+      "iata": "MNL",
+      "name": "Ninoy Aquino International Airport",
+      "city": "Manila",
+      "country": "PH",
+      "region": "Southeast Asia",
+      "lat": 14.5086,
+      "lon": 121.0194,
+      "mctMin": 110,
+      "nonRevAddMin": 60,
+      "terminalChangePenaltyMin": 45,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "PH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "PR",
+        "5J"
+      ],
+      "notes": "T1/T2/T3/T4 are completely separate road transfers in heavy traffic; avoid cross-terminal non-rev.",
+      "alliances": []
+    },
+    "MUC": {
+      "iata": "MUC",
+      "name": "Munich Airport",
+      "city": "Munich",
+      "country": "DE",
+      "region": "Europe",
+      "lat": 48.3537,
+      "lon": 11.775,
+      "mctMin": 50,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LH",
+        "4Y"
+      ],
+      "notes": "One of Europe's cleanest, fastest transfer hubs; T2 Star Alliance fortress.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "MXP": {
+      "iata": "MXP",
+      "name": "Milan Malpensa Airport",
+      "city": "Milan",
+      "country": "IT",
+      "region": "Europe",
+      "lat": 45.6306,
+      "lon": 8.7231,
+      "mctMin": 70,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "U2",
+        "NO"
+      ],
+      "notes": "T1 handles long-haul; T2 is easyJet only (bus transfer required).",
+      "alliances": []
+    },
+    "NBO": {
+      "iata": "NBO",
+      "name": "Jomo Kenyatta International Airport",
+      "city": "Nairobi",
+      "country": "KE",
+      "region": "Africa",
+      "lat": -1.3192,
+      "lon": 36.9278,
+      "mctMin": 80,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "KE"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "KQ"
+      ],
+      "notes": "Kenya eTA required if entering landside; solid East Africa/Gulf links.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "NRT": {
+      "iata": "NRT",
+      "name": "Narita International Airport",
+      "city": "Tokyo",
+      "country": "JP",
+      "region": "East Asia",
+      "lat": 35.772,
+      "lon": 140.3929,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "JP",
+        "TTP"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "JL",
+        "NH",
+        "ZIP"
+      ],
+      "notes": "T1 (Star/SkyTeam) vs T2 (oneworld); cross-terminal transfers take shuttle.",
+      "alliances": [
+        "oneworld",
+        "Star Alliance"
+      ]
+    },
+    "ORD": {
+      "iata": "ORD",
+      "name": "O'Hare International Airport",
+      "city": "Chicago",
+      "country": "US",
+      "region": "North America",
+      "lat": 41.9742,
+      "lon": -87.9073,
+      "mctMin": 110,
+      "nonRevAddMin": 55,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UA",
+        "AA"
+      ],
+      "notes": "T5 int'l arrivals -> ATS train to T1/T2/T3 for domestic/AA/UA.",
+      "alliances": [
+        "Star Alliance",
+        "oneworld"
+      ]
+    },
+    "ORY": {
+      "iata": "ORY",
+      "name": "Paris Orly Airport",
+      "city": "Paris",
+      "country": "FR",
+      "region": "Europe",
+      "lat": 48.7262,
+      "lon": 2.3652,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AF",
+        "TO",
+        "VY"
+      ],
+      "notes": "Connected Orly 1-4; good secondary Paris gateway for Iberia/Transavia/French bee.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "OSL": {
+      "iata": "OSL",
+      "name": "Oslo Airport Gardermoen",
+      "city": "Oslo",
+      "country": "NO",
+      "region": "Europe",
+      "lat": 60.1976,
+      "lon": 11.1004,
+      "mctMin": 55,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SK",
+        "DY"
+      ],
+      "notes": "Clean single terminal; fast e-Gates.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "PEK": {
+      "iata": "PEK",
+      "name": "Beijing Capital International Airport",
+      "city": "Beijing",
+      "country": "CN",
+      "region": "East Asia",
+      "lat": 40.0799,
+      "lon": 116.6031,
+      "mctMin": 90,
+      "nonRevAddMin": 50,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "CN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "CA",
+        "HU"
+      ],
+      "notes": "T3 is Star Alliance/int'l powerhouse; UK passport 30d visa-free through 2028.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "PHL": {
+      "iata": "PHL",
+      "name": "Philadelphia International Airport",
+      "city": "Philadelphia",
+      "country": "US",
+      "region": "North America",
+      "lat": 39.8744,
+      "lon": -75.2424,
+      "mctMin": 95,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AA"
+      ],
+      "notes": "Key AA transatlantic hub; connected airside concourses A-F post-CBP.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "PKX": {
+      "iata": "PKX",
+      "name": "Beijing Daxing International Airport",
+      "city": "Beijing",
+      "country": "CN",
+      "region": "East Asia",
+      "lat": 39.5098,
+      "lon": 116.4105,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "CN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "CZ",
+        "MU",
+        "QR"
+      ],
+      "notes": "Ultra-modern single starburst terminal; QR/BA/oneworld friendly.",
+      "alliances": [
+        "SkyTeam",
+        "oneworld"
+      ]
+    },
+    "PTY": {
+      "iata": "PTY",
+      "name": "Tocumen International Airport",
+      "city": "Panama City",
+      "country": "PA",
+      "region": "Latin America",
+      "lat": 9.0714,
+      "lon": -79.3835,
+      "mctMin": 50,
+      "nonRevAddMin": 25,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "PA"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "CM"
+      ],
+      "notes": "Copa's 'Hub of the Americas' — zero-immigration airside transit between T1 & T2.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "PVG": {
+      "iata": "PVG",
+      "name": "Shanghai Pudong International Airport",
+      "city": "Shanghai",
+      "country": "CN",
+      "region": "East Asia",
+      "lat": 31.1443,
+      "lon": 121.8083,
+      "mctMin": 90,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "CN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "MU",
+        "CA",
+        "FM"
+      ],
+      "notes": "Massive global frequency; T1<->T2 walkway/satellite train; UK passport 30d visa-free.",
+      "alliances": [
+        "SkyTeam",
+        "Star Alliance"
+      ]
+    },
+    "RUH": {
+      "iata": "RUH",
+      "name": "King Khalid International Airport",
+      "city": "Riyadh",
+      "country": "SA",
+      "region": "Middle East",
+      "lat": 24.9576,
+      "lon": 46.6988,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "SA",
+        "GCC"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SV",
+        "XY",
+        "RX"
+      ],
+      "notes": "Growing hub (SV/RX); Saudi eVisa or Transit Visa needed if entering landside.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "SAW": {
+      "iata": "SAW",
+      "name": "Sabiha Gökçen International Airport",
+      "city": "Istanbul",
+      "country": "TR",
+      "region": "Middle East",
+      "lat": 40.8986,
+      "lon": 29.3092,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "TR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "PC",
+        "VF"
+      ],
+      "notes": "LCC-heavy Istanbul hub; separate tickets often require landside re-check.",
+      "alliances": []
+    },
+    "SCL": {
+      "iata": "SCL",
+      "name": "Arturo Merino Benítez International Airport",
+      "city": "Santiago",
+      "country": "CL",
+      "region": "Latin America",
+      "lat": -33.393,
+      "lon": -70.7858,
+      "mctMin": 80,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "CL"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LA",
+        "H2",
+        "JA"
+      ],
+      "notes": "New T2 international terminal; T1 domestic requires landside transfer.",
+      "alliances": []
+    },
+    "SEA": {
+      "iata": "SEA",
+      "name": "Seattle-Tacoma International Airport",
+      "city": "Seattle",
+      "country": "US",
+      "region": "North America",
+      "lat": 47.4502,
+      "lon": -122.3088,
+      "mctMin": 100,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "AS",
+        "DL"
+      ],
+      "notes": "Major oneworld (AS) & DL Pacific hub; new International Arrivals Facility.",
+      "alliances": [
+        "oneworld",
+        "SkyTeam"
+      ]
+    },
+    "SFO": {
+      "iata": "SFO",
+      "name": "San Francisco International Airport",
+      "city": "San Francisco",
+      "country": "US",
+      "region": "North America",
+      "lat": 37.6213,
+      "lon": -122.379,
+      "mctMin": 105,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "US",
+        "CA",
+        "GLOBAL_ENTRY"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "UA",
+        "AS"
+      ],
+      "notes": "Modern Int'l Terminal; AirTrain/walkways link domestic terminals post-CBP.",
+      "alliances": [
+        "Star Alliance",
+        "oneworld"
+      ]
+    },
+    "SGN": {
+      "iata": "SGN",
+      "name": "Tan Son Nhat International Airport",
+      "city": "Ho Chi Minh City",
+      "country": "VN",
+      "region": "Southeast Asia",
+      "lat": 10.8188,
+      "lon": 106.6519,
+      "mctMin": 85,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "VN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "VN",
+        "VJ"
+      ],
+      "notes": "Int'l T2 -> Domestic T1/T3 requires landside exit; border queues can be long.",
+      "alliances": [
+        "SkyTeam"
+      ]
+    },
+    "SIN": {
+      "iata": "SIN",
+      "name": "Singapore Changi Airport",
+      "city": "Singapore",
+      "country": "SG",
+      "region": "Southeast Asia",
+      "lat": 1.3644,
+      "lon": 103.9915,
+      "mctMin": 60,
+      "nonRevAddMin": 25,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "ALL_ELIGIBLE"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "SQ",
+        "TR"
+      ],
+      "notes": "Gold-standard hub: automated passport-less/e-Gate clearance for almost all passports + Skytrain between T1-T3 (bus to T4).",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "SYD": {
+      "iata": "SYD",
+      "name": "Sydney Kingsford Smith Airport",
+      "city": "Sydney",
+      "country": "AU",
+      "region": "Oceania",
+      "lat": -33.9399,
+      "lon": 151.1753,
+      "mctMin": 90,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 35,
+      "hardTerminalSwap": true,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "AU",
+        "NZ",
+        "GB",
+        "US",
+        "CA",
+        "EU",
+        "SG",
+        "JP",
+        "KR",
+        "HK"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "QF",
+        "VA",
+        "JQ"
+      ],
+      "notes": "SmartGate e-Gates fast for eligible passports; T1 Int'l <-> T2/T3 Domestic is landside train/bus; AU eVisitor/ETA needed if entering.",
+      "alliances": [
+        "oneworld"
+      ]
+    },
+    "TFU": {
+      "iata": "TFU",
+      "name": "Chengdu Tianfu International Airport",
+      "city": "Chengdu",
+      "country": "CN",
+      "region": "East Asia",
+      "lat": 30.3125,
+      "lon": 104.4413,
+      "mctMin": 75,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "CN"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "CA",
+        "3U"
+      ],
+      "notes": "New Western China international gateway with direct QR/Europe routes.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "TLV": {
+      "iata": "TLV",
+      "name": "Ben Gurion Airport",
+      "city": "Tel Aviv",
+      "country": "IL",
+      "region": "Middle East",
+      "lat": 32.0114,
+      "lon": 34.8867,
+      "mctMin": 90,
+      "nonRevAddMin": 60,
+      "terminalChangePenaltyMin": 25,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 2,
+      "eGatePassports": [
+        "IL"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LY"
+      ],
+      "notes": "Enhanced security screening adds significant departure buffer.",
+      "alliances": []
+    },
+    "TPE": {
+      "iata": "TPE",
+      "name": "Taiwan Taoyuan International Airport",
+      "city": "Taipei",
+      "country": "TW",
+      "region": "East Asia",
+      "lat": 25.0797,
+      "lon": 121.2342,
+      "mctMin": 65,
+      "nonRevAddMin": 35,
+      "terminalChangePenaltyMin": 20,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "TW",
+        "US",
+        "GB",
+        "EU",
+        "AU",
+        "KR",
+        "JP",
+        "SG"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "BR",
+        "CI",
+        "JX"
+      ],
+      "notes": "Fast airside Skytrain between T1 and T2; strong transpacific backup hub.",
+      "alliances": [
+        "Star Alliance",
+        "SkyTeam"
+      ]
+    },
+    "VIE": {
+      "iata": "VIE",
+      "name": "Vienna International Airport",
+      "city": "Vienna",
+      "country": "AT",
+      "region": "Europe",
+      "lat": 48.1103,
+      "lon": 16.5697,
+      "mctMin": 50,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH",
+        "GB",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "JP",
+        "KR"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "OS"
+      ],
+      "notes": "Fast minimum connection time; strong Central/Eastern Europe & Asia links.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "WAW": {
+      "iata": "WAW",
+      "name": "Warsaw Chopin Airport",
+      "city": "Warsaw",
+      "country": "PL",
+      "region": "Europe",
+      "lat": 52.1657,
+      "lon": 20.9671,
+      "mctMin": 50,
+      "nonRevAddMin": 30,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LO"
+      ],
+      "notes": "Single terminal Star Alliance (LO) hub; fast airside transfers.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "YUL": {
+      "iata": "YUL",
+      "name": "Montréal-Trudeau International Airport",
+      "city": "Montreal",
+      "country": "CA",
+      "region": "North America",
+      "lat": 45.4706,
+      "lon": -73.7408,
+      "mctMin": 80,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 10,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "CA",
+        "US",
+        "NEXUS"
+      ],
+      "usPreclearance": true,
+      "majorCarriers": [
+        "AC",
+        "TS"
+      ],
+      "notes": "Single terminal with US Preclearance; faster and easier than YYZ.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "YVR": {
+      "iata": "YVR",
+      "name": "Vancouver International Airport",
+      "city": "Vancouver",
+      "country": "CA",
+      "region": "North America",
+      "lat": 49.1967,
+      "lon": -123.1815,
+      "mctMin": 80,
+      "nonRevAddMin": 40,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 4,
+      "eGatePassports": [
+        "CA",
+        "US",
+        "NEXUS"
+      ],
+      "usPreclearance": true,
+      "majorCarriers": [
+        "AC",
+        "WS"
+      ],
+      "notes": "US Preclearance; top Pacific gateway into Canada & US West Coast.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "YYZ": {
+      "iata": "YYZ",
+      "name": "Toronto Pearson International Airport",
+      "city": "Toronto",
+      "country": "CA",
+      "region": "North America",
+      "lat": 43.6777,
+      "lon": -79.6248,
+      "mctMin": 90,
+      "nonRevAddMin": 45,
+      "terminalChangePenaltyMin": 30,
+      "hardTerminalSwap": true,
+      "forcesImmigration": true,
+      "airsideSeparateTicketFriendly": false,
+      "borderSpeedTier": 3,
+      "eGatePassports": [
+        "CA",
+        "US",
+        "NEXUS"
+      ],
+      "usPreclearance": true,
+      "majorCarriers": [
+        "AC",
+        "WS"
+      ],
+      "notes": "US Preclearance; CA eTA required if non-US/CA; T1<->T3 LINK train.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    },
+    "ZRH": {
+      "iata": "ZRH",
+      "name": "Zurich Airport",
+      "city": "Zurich",
+      "country": "CH",
+      "region": "Europe",
+      "lat": 47.4582,
+      "lon": 8.5555,
+      "mctMin": 50,
+      "nonRevAddMin": 25,
+      "terminalChangePenaltyMin": 15,
+      "hardTerminalSwap": false,
+      "forcesImmigration": false,
+      "airsideSeparateTicketFriendly": true,
+      "borderSpeedTier": 5,
+      "eGatePassports": [
+        "EU",
+        "EEA",
+        "CH"
+      ],
+      "usPreclearance": false,
+      "majorCarriers": [
+        "LX"
+      ],
+      "notes": "Clockwork Swiss efficiency; fast Skymetro to Dock E.",
+      "alliances": [
+        "Star Alliance"
+      ]
+    }
+  }
+}

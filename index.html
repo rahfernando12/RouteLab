@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="RouteLab" />
   <title>RouteLab — Multi-Hub Flight Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230077C2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-dasharray='3 3' opacity='0.7'/%3E%3Cpath d='M7 22C11 13 18 10 25 11' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='21' r='3' fill='%23FA4747'/%3E%3C/svg%3E" />
 
   <!-- Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -870,10 +871,10 @@
       gap: 10px;
     }
 
-    @media (min-width: 640px) {
-      .ribbon-leg.right .ribbon-leg-body {
-        flex-direction: row-reverse;
-      }
+    .airline-logo-box.clean-logo {
+      border: none;
+      background-color: transparent;
+      border-radius: 6px;
     }
 
     .compare-airline-inline {
@@ -1093,8 +1094,8 @@
 
     @media (min-width: 860px) {
       .two-stage-grid {
-        grid-template-columns: 38% 1fr;
-        gap: 24px;
+        grid-template-columns: 34% 1fr;
+        gap: 22px;
       }
 
       .stage1-sticky {
@@ -1232,55 +1233,150 @@
     }
 
     .onward-card {
-      padding: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .onward-card.is-saved {
-      border-color: var(--action-primary);
+      border-color: #02678A;
+      box-shadow: 0 4px 18px rgba(2, 103, 138, 0.12);
     }
 
     .onward-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .total-duration-big {
-      font-size: 22px;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: #0F172A;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      white-space: nowrap;
     }
 
     .delta-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
       border-radius: var(--radius-pill);
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-secondary);
+      background-color: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #475569;
+      white-space: nowrap;
     }
 
-    /* Proportional 26px Stacked Journey Bar + Direct Benchmark Line */
+    /* Soft-tinted Layover Comfort Pill (REFF41D006) */
+    .layover-soft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .layover-soft-pill.tier-low {
+      background-color: #ECFDF5;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .layover-soft-pill.tier-mid {
+      background-color: #FEFCE8;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+
+    .layover-soft-pill.tier-high {
+      background-color: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FED7AA;
+    }
+
+    .layover-soft-pill.tier-peak {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+    }
+
+    /* Slim 16px Proportional Stacked Journey Bar + Direct Benchmark Anchor */
     .journey-bar-box {
       position: relative;
-      padding-top: 20px;
-      padding-bottom: 2px;
+      padding-top: 2px;
+      padding-bottom: 22px;
     }
 
     .journey-bar-box.no-direct {
       padding-top: 2px;
+      padding-bottom: 2px;
+    }
+
+    .stacked-bar-wrap {
+      position: relative;
+    }
+
+    .stacked-bar-26 {
+      height: 16px;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background-color: #F1F5F9;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 5px;
+      transition: width 260ms var(--ease);
+    }
+
+    .seg-leg1 {
+      background-color: #2D7FB8;
+      color: #FFFFFF;
+      border-radius: var(--radius-pill) 2px 2px var(--radius-pill);
+    }
+
+    .seg-layover {
+      border-radius: 2px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.24),
+        rgba(255, 255, 255, 0.24) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+    }
+
+    .seg-leg2 {
+      background-color: #1D8A8A;
+      color: #FFFFFF;
+      border-radius: 2px var(--radius-pill) var(--radius-pill) 2px;
     }
 
     .direct-bench-line {
       position: absolute;
       top: 0;
-      bottom: 0;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
@@ -1289,81 +1385,37 @@
       z-index: 3;
     }
 
-    .direct-bench-tag {
-      font-size: 10px;
-      font-weight: 800;
-      color: #FFFFFF;
-      background-color: var(--ink-primary);
-      padding: 2px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-
     .direct-bench-dash {
       width: 0;
-      flex: 1;
-      border-left: 2px dashed var(--ink-primary);
-      opacity: 0.7;
-      margin-top: 2px;
+      height: 21px;
+      border-left: 1.5px dashed #64748B;
     }
 
-    .stacked-bar-26 {
-      height: 26px;
-      width: 100%;
-      border-radius: var(--radius-xs);
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border-hairline);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .bar-seg {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
+    .direct-bench-tag {
+      font-size: 10.5px;
       font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
+      color: #475569;
+      background-color: rgba(255, 255, 255, 0.94);
       padding: 0 4px;
-      transition: width 260ms var(--ease);
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.25;
+      margin-top: 1px;
     }
 
-    .seg-leg1 {
-      background-color: var(--action-primary);
-      color: #FFFFFF;
-    }
-
-    .seg-layover {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.22),
-        rgba(255, 255, 255, 0.22) 5px,
-        transparent 5px,
-        transparent 10px
-      );
-    }
-
-    .seg-leg2 {
-      background-color: var(--hero-surface);
-      color: #FFFFFF;
-    }
-
-    /* 3-Stage Ribbon */
+    /* 3-Column Flight Details Row (REFF41D006) */
     .ribbon-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-hairline);
+      padding-top: 2px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .ribbon-grid {
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
+        gap: 14px;
       }
     }
 
@@ -1371,38 +1423,41 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .ribbon-leg.right {
-        text-align: right;
+        text-align: left;
+        justify-self: end;
       }
     }
 
     .ribbon-times {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--ink-primary);
+      color: #0F172A;
     }
 
     .ribbon-meta {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
+      font-weight: 500;
+      color: #64748B;
     }
 
     .ribbon-hub-node {
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 8px 14px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
+      gap: 2px;
+      min-width: 175px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .ribbon-hub-node {
         align-items: center;
         text-align: center;
@@ -1410,28 +1465,111 @@
     }
 
     .save-compare-btn {
-      min-height: 40px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--action-primary);
-      background-color: var(--surface-canvas);
-      color: var(--action-primary);
+      min-height: 31px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1.5px solid #02678A;
+      background-color: #FFFFFF;
+      color: #02678A;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 150ms var(--ease);
     }
 
     .save-compare-btn:hover {
-      background-color: var(--action-primary-range);
+      background-color: #EDF7FE;
     }
 
     .save-compare-btn.saved {
-      background-color: var(--action-primary);
+      background-color: #02678A;
       color: #FFFFFF;
+    }
+
+    /* Full-width Clickable Score Breakdown Strip (REFF41D006) */
+    .score-strip-btn {
+      width: 100%;
+      border-radius: 8px;
+      padding: 6px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: filter 140ms var(--ease);
+    }
+
+    .score-strip-btn:hover {
+      filter: brightness(0.97);
+    }
+
+    .score-strip-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 6px;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .score-strip-dot {
+      color: #94A3B8;
+    }
+
+    /* Bottom Low-Contrast Metadata Pill Row (REFF41D006) */
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 9px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .meta-tag.good {
+      background-color: #ECFDF5;
+      border-color: #BBF7D0;
+      color: #047857;
+    }
+
+    .meta-tag.warn {
+      background-color: #FFFBEB;
+      border-color: #FDE68A;
+      color: #B45309;
+    }
+
+    .meta-tag.bad {
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+      color: #DC2626;
+    }
+
+    .meta-tag.pref {
+      background-color: #F5F3FF;
+      border-color: #DDD6FE;
+      color: #5C2D91;
     }
 
     /* Unavailable Drawer */
@@ -1581,6 +1719,633 @@
     .switch-btn[aria-checked="true"] .switch-thumb {
       transform: translateX(20px);
     }
+
+    /* =========================================================================
+       10. v3.1 STAFF / NON-REV UI — PROFILE DRAWER, SCORE PILLS & NEARBY ESCAPE
+       ========================================================================= */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .profile-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 140ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .profile-btn:hover {
+      border-color: var(--action-primary);
+      color: var(--action-primary);
+    }
+
+    .profile-btn.configured {
+      background-color: var(--surface-info);
+      border-color: var(--action-primary);
+      color: var(--action-primary);
+    }
+
+    /* Slide-over Traveler Profile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(22, 32, 46, 0.45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .profile-drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background-color: var(--surface-canvas);
+      box-shadow: -8px 0 32px rgba(22, 32, 46, 0.18);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 240ms var(--ease);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .drawer-backdrop.open .profile-drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .drawer-section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rl-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .rl-select:focus {
+      outline: none;
+      border-color: var(--action-primary);
+    }
+
+    .ticket-mode-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .ticket-mode-btn {
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-xs);
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms var(--ease);
+      text-align: center;
+    }
+
+    .ticket-mode-btn.active {
+      background-color: var(--surface-canvas);
+      color: var(--action-primary);
+      box-shadow: 0 1px 4px rgba(22, 32, 46, 0.1);
+    }
+
+    .toggle-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .profile-chip {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-subtle);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 140ms var(--ease);
+    }
+
+    .profile-chip:hover {
+      border-color: var(--action-primary);
+    }
+
+    .profile-chip.active {
+      background-color: var(--action-primary);
+      border-color: var(--action-primary);
+      color: #FFFFFF;
+    }
+
+    .alliance-chip {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 140ms var(--ease);
+    }
+
+    .alliance-chip img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .alliance-chip.active {
+      border-width: 2px;
+      box-shadow: 0 2px 8px rgba(22, 32, 46, 0.08);
+    }
+
+    /* Passport Prompt Strip */
+    .passport-prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-info);
+      border: 1px solid #C5E4FA;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Connection Score Pill & Badges (REFF41D006 Solid High-Contrast Style) */
+    .score-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 120ms var(--ease), transform 120ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .score-pill-btn:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .score-pill-btn:focus-visible {
+      outline: 2px solid var(--action-primary);
+      outline-offset: 2px;
+    }
+
+    .score-num {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .gate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .gate-pill.danger {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+    }
+
+    .gate-pill.warning {
+      background-color: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+
+    .backup-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .backup-pill.safe {
+      background-color: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .backup-pill.last {
+      background-color: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+
+    .alliance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid rgba(22, 32, 46, 0.12);
+      white-space: nowrap;
+    }
+
+    .alliance-pill img {
+      width: 11px;
+      height: 11px;
+      object-fit: contain;
+    }
+
+    .pref-match-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      background-color: #F5F3FF;
+      color: #5C2D91;
+      border: 1px solid #DDD6FE;
+      white-space: nowrap;
+    }
+
+    .pref-match-pill.partial {
+      background-color: var(--surface-info);
+      color: var(--action-primary);
+      border-color: #BAE6FD;
+    }
+
+    /* Expandable 5-Bar Score Breakdown Panel */
+    .score-breakdown-panel {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .score-summary-strip {
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 10px;
+    }
+
+    .score-summary-strip .score-strip-dot {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .score-summary-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 7px;
+      }
+
+      .score-summary-strip .score-strip-dot {
+        display: inline;
+        color: #94A3B8;
+      }
+    }
+
+    .breakdown-bars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .breakdown-bars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .b-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .b-metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .b-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .b-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 220ms var(--ease);
+    }
+
+    .b-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .context-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctx-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+    }
+
+    .ctx-tag.good {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #047857;
+    }
+
+    .ctx-tag.warn {
+      background-color: #FFFBEB;
+      border-color: #FDE68A;
+      color: #B45309;
+    }
+
+    .ctx-tag.bad {
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+      color: #DC2626;
+    }
+
+    .backups-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .backup-flight-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    /* Nearby Escape Mode Card */
+    .nearby-escape-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1.5px solid var(--border-hairline);
+    }
+
+    .nearby-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .radius-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      gap: 2px;
+    }
+
+    .radius-btn {
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .radius-btn.active {
+      background-color: var(--surface-canvas);
+      color: var(--action-primary);
+      box-shadow: 0 1px 4px rgba(22, 32, 46, 0.08);
+    }
+
+    .escape-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .escape-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .escape-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .escape-airport-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 13px;
+      background-color: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .escape-nonstop-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .escape-flight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      min-width: 0;
+    }
+
+    .escape-flight-row.preferred-highlight {
+      border-color: #C4B5FD;
+      background-color: #FAF8FF;
+    }
+
+    .escape-sched-col {
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+
+    .escape-sched-times {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+
+    .escape-sched-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -1614,11 +2379,17 @@
         <button type="button" class="desktop-nav-btn" data-nav-tab="backend">Backend</button>
       </nav>
 
-      <!-- Right Status Pill -->
-      <button type="button" class="status-pill" id="btnStatusPill" aria-label="Open Backend Settings">
-        <span id="statusDot" class="status-dot"></span>
-        <span id="statusText">Demo Mode</span>
-      </button>
+      <!-- Right Actions: Profile Drawer Button + Status Pill -->
+      <div class="header-actions">
+        <button type="button" class="profile-btn" id="btnOpenProfile" aria-label="Open Traveler Profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="profileBtnLabel">Profile</span>
+        </button>
+        <button type="button" class="status-pill" id="btnStatusPill" aria-label="Open Backend Settings">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Demo Mode</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1781,8 +2552,17 @@
         <!-- Data Provenance Strip -->
         <div id="provenanceStrip" class="provenance-strip tabular"></div>
 
+        <!-- Non-blocking Passport Prompt (shown when profile has no passport set) -->
+        <div id="passportPromptBar" class="passport-prompt-bar hidden">
+          <span>Set passport in Profile for visa &amp; e-Gate checks (currently scored neutrally at 7/10).</span>
+          <button type="button" class="mini-pill-btn" id="btnPromptOpenProfile" style="background:var(--surface-canvas); border-color:var(--action-primary); color:var(--action-primary);">Open Profile</button>
+        </div>
+
         <!-- SECTION A: DIRECT BASELINE HERO CARD -->
         <section aria-label="Direct Baseline" id="sectionDirect"></section>
+
+        <!-- SECTION A2: NEARBY ESCAPE MODE (OPT-IN, ZERO AUTO-FETCH) -->
+        <section aria-label="Nearby Escape Mode" id="sectionNearbyEscape" class="card nearby-escape-card"></section>
 
         <!-- SECTION B: 1-STOP HUB EXPLORER -->
         <section id="sectionHubs" aria-label="1-Stop Hub Explorer" style="display:flex; flex-direction:column; gap:16px;">
@@ -1822,9 +2602,11 @@
                 <label class="sort-select-wrap">
                   <span>Sort:</span>
                   <select id="selectSort" class="sort-select">
-                    <option value="fastest">Fastest total</option>
-                    <option value="layover">Shortest layover</option>
-                    <option value="arrival">Earliest arrival</option>
+                    <option value="score">Highest Score</option>
+                    <option value="fastest">Fastest</option>
+                    <option value="backups">Most Backups</option>
+                    <option value="layover">Shortest Layover</option>
+                    <option value="arrival">Earliest Arrival</option>
                   </select>
                 </label>
               </div>
@@ -1862,7 +2644,7 @@
     <div id="view-backend" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
       <div>
         <h2 class="section-title" style="font-size:20px;">Backend &amp; Cache Settings</h2>
-        <p style="margin:2px 0 0; font-size:13px; color:var(--ink-secondary);">Connect your Google Apps Script AeroDataBox v2 proxy and manage browser caching.</p>
+        <p style="margin:2px 0 0; font-size:13px; color:var(--ink-secondary);">Connect your Google Apps Script AeroDataBox v3 proxy (Departure &amp; Arrival support) and manage browser caching.</p>
       </div>
 
       <div class="backend-grid">
@@ -1920,6 +2702,83 @@
 
   </main>
 
+  <!-- ==================== TRAVELER PROFILE SLIDE-OVER DRAWER ==================== -->
+  <div id="profileBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle">
+    <div class="profile-drawer" id="profileDrawer">
+      <div class="drawer-header">
+        <div>
+          <h2 id="profileDrawerTitle" style="margin:0; font-size:17px; font-weight:800;">Traveler Profile</h2>
+          <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;">Stored locally in browser &middot; 0 API calls on change</div>
+        </div>
+        <button type="button" id="btnCloseProfile" class="mini-pill-btn" aria-label="Close Profile Drawer">&times; Close</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Ticket Mode -->
+        <div>
+          <div class="drawer-section-label"><span>Ticket Mode</span></div>
+          <div class="ticket-mode-seg" role="radiogroup" aria-label="Ticket Mode">
+            <button type="button" class="ticket-mode-btn active" data-ticket-mode="nonrev" aria-pressed="true">Separate / Non-Rev</button>
+            <button type="button" class="ticket-mode-btn" data-ticket-mode="protected" aria-pressed="false">Protected / Single Ticket</button>
+          </div>
+          <div style="font-size:11px; color:var(--ink-secondary); margin-top:6px;">
+            Non-Rev mode adds hub standby buffer and checks landside visa entry even at airside hubs.
+          </div>
+        </div>
+
+        <!-- Primary & Dual Passport -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label class="drawer-section-label" for="selectPrimaryPassport"><span>Primary Passport</span></label>
+            <select id="selectPrimaryPassport" class="rl-select">
+              <option value="">— Not set (neutral checks) —</option>
+            </select>
+          </div>
+          <div>
+            <label class="drawer-section-label" for="selectDualPassport"><span>Optional Dual Passport</span></label>
+            <select id="selectDualPassport" class="rl-select">
+              <option value="">— None —</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Visas / ETAs / Residencies -->
+        <div>
+          <div class="drawer-section-label">
+            <span>Active Visas / ETAs / Residencies</span>
+            <span id="credCountLabel" class="tabular" style="font-weight:700; color:var(--action-primary);"></span>
+          </div>
+          <div id="profileCredentialsGrid" class="toggle-chip-grid"></div>
+        </div>
+
+        <!-- Preferred Alliances -->
+        <div>
+          <div class="drawer-section-label">
+            <span>Preferred Alliances (Optional)</span>
+          </div>
+          <div id="profileAlliancesGrid" class="toggle-chip-grid"></div>
+        </div>
+
+        <!-- Preferred / ZED Airlines -->
+        <div>
+          <label class="drawer-section-label" for="inputPreferredZed">
+            <span>Preferred / ZED Airlines (Optional)</span>
+            <span id="effectiveCarriersCount" class="tabular" style="color:var(--action-primary);"></span>
+          </label>
+          <input id="inputPreferredZed" type="text" class="rl-input" placeholder="e.g. QR, BA, IB, AA, UL, TG" autocomplete="off" spellcheck="false" />
+          <div style="font-size:11px; color:var(--ink-secondary); margin-top:5px;">
+            Comma-separated 2-letter IATA codes. Combined automatically with any selected Preferred Alliances.
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" id="btnResetProfile" class="mini-pill-btn" style="color:var(--brand-accent-text); border-color:#F5C2C2; background:#FFFFFF;">Reset to Blank</button>
+        <button type="button" id="btnDoneProfile" class="cta-btn" style="min-height:38px; padding:0 18px; font-size:13px;">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MOBILE STICKY BOTTOM NAV ==================== -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-tab-btn active" data-nav-tab="explore">
@@ -1959,6 +2818,7 @@
       const STORAGE_URL_KEY = "routelab_script_url_v3";
       const STORAGE_CACHE_KEY = "routelab_local_cache_v3";
       const STORAGE_SAVED_KEY = "routelab_saved_routes_v3";
+      const STORAGE_PROFILE_KEY = "routelab_profile_v3";
       const BROWSER_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
       const AIRPORT_NAMES = {
@@ -1973,8 +2833,89 @@
         JFK: 90, MIA: 90, LAX: 90, ORD: 90, DEFAULT: 60
       };
 
+      function getHubProfile(code) {
+        if (HUBS_DB && HUBS_DB.byIata && HUBS_DB.byIata[code]) {
+          return { ...HUBS_DB.byIata[code], unprofiledHub: false };
+        }
+        const defs = (HUBS_DB && HUBS_DB.defaults) || {
+          mctMin: AIRPORT_MCT[code] || 90,
+          nonRevAddMin: 45,
+          terminalChangePenaltyMin: 25,
+          hardTerminalSwap: false,
+          forcesImmigration: true,
+          airsideSeparateTicketFriendly: false,
+          borderSpeedTier: 3,
+          eGatePassports: [],
+          usPreclearance: false,
+          unprofiledHub: true,
+          notes: 'Unprofiled airport — using conservative non-rev defaults.',
+          alliances: []
+        };
+        const ap = getAirportMeta(code);
+        return {
+          ...defs,
+          iata: code,
+          name: ap ? ap.name : code,
+          city: ap ? ap.city : (AIRPORT_NAMES[code] || code),
+          country: ap ? ap.country : '',
+          unprofiledHub: true
+        };
+      }
+
       function getHubMct(code) {
-        return AIRPORT_MCT[code] || AIRPORT_MCT.DEFAULT;
+        return getHubProfile(code).mctMin || AIRPORT_MCT[code] || AIRPORT_MCT.DEFAULT;
+      }
+
+      function getAirportMeta(code) {
+        if (!code) return null;
+        const c = String(code).toUpperCase();
+        if (AIRPORTS_DB && AIRPORTS_DB.byIata && AIRPORTS_DB.byIata[c]) {
+          return AIRPORTS_DB.byIata[c];
+        }
+        if (HUBS_DB && HUBS_DB.byIata && HUBS_DB.byIata[c]) {
+          return HUBS_DB.byIata[c];
+        }
+        return null;
+      }
+
+      function getAirportCity(code) {
+        const m = getAirportMeta(code);
+        return (m && m.city) || AIRPORT_NAMES[code] || '';
+      }
+
+      function defaultBlankProfile() {
+        return {
+          primaryPassport: '',
+          dualPassport: '',
+          activeCredentials: [],
+          ticketMode: 'nonrev',
+          preferredAlliances: [],
+          preferredZedCarriers: []
+        };
+      }
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PROFILE_KEY);
+          if (!raw) return defaultBlankProfile();
+          const parsed = JSON.parse(raw);
+          return {
+            primaryPassport: typeof parsed.primaryPassport === 'string' ? parsed.primaryPassport : '',
+            dualPassport: typeof parsed.dualPassport === 'string' ? parsed.dualPassport : '',
+            activeCredentials: Array.isArray(parsed.activeCredentials) ? parsed.activeCredentials : [],
+            ticketMode: parsed.ticketMode === 'protected' ? 'protected' : 'nonrev',
+            preferredAlliances: Array.isArray(parsed.preferredAlliances) ? parsed.preferredAlliances : [],
+            preferredZedCarriers: Array.isArray(parsed.preferredZedCarriers) ? parsed.preferredZedCarriers : []
+          };
+        } catch {
+          return defaultBlankProfile();
+        }
+      }
+
+      function saveProfile(p) {
+        try {
+          localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(p));
+        } catch {}
       }
 
       // =========================================================================
@@ -2002,13 +2943,29 @@
         selectedDirectId: null,
         activeHub: null,
         selectedLeg1ByHub: {},
-        sortBy: 'fastest',
+        sortBy: 'score', // 'score' | 'fastest' | 'backups' | 'layover' | 'arrival'
         missedOpen: false,
+        expandedScoreIds: new Set(),
 
         // Section B 1-Stop Airline Filter
         selectedAirline: 'ALL',
         legMatch: 'any', // 'any' | 'leg1' | 'leg2' | 'both'
         sameAirlineOnly: false,
+        preferredOnly: false,
+
+        // Traveler Profile (blank by default)
+        profile: loadProfile(),
+
+        // Nearby Escape Mode state (strictly opt-in)
+        nearbyEscape: {
+          radiusKm: 350,
+          loadedKey: null,
+          isLoading: false,
+          error: '',
+          arrivals: [],
+          cacheNote: '',
+          sampleOverride: null
+        },
 
         // Saved routes persisted per route pair: { "DOH-MIA": [ { id, ...snapshot } ] }
         savedMap: loadSavedMap()
@@ -2019,6 +2976,8 @@
       // =========================================================================
       const el = {
         btnBrandHome: document.getElementById('btnBrandHome'),
+        btnOpenProfile: document.getElementById('btnOpenProfile'),
+        profileBtnLabel: document.getElementById('profileBtnLabel'),
         btnStatusPill: document.getElementById('btnStatusPill'),
         statusDot: document.getElementById('statusDot'),
         statusText: document.getElementById('statusText'),
@@ -2045,6 +3004,7 @@
         searchOptionsDrawer: document.getElementById('searchOptionsDrawer'),
         checkNextDay: document.getElementById('checkNextDay'),
         btnResetRoute: document.getElementById('btnResetRoute'),
+        airportList: document.getElementById('airportList'),
 
         errorBanner: document.getElementById('errorBanner'),
         errorText: document.getElementById('errorText'),
@@ -2054,7 +3014,10 @@
         btnLoadSample: document.getElementById('btnLoadSample'),
         resultsWorkspace: document.getElementById('resultsWorkspace'),
         provenanceStrip: document.getElementById('provenanceStrip'),
+        passportPromptBar: document.getElementById('passportPromptBar'),
+        btnPromptOpenProfile: document.getElementById('btnPromptOpenProfile'),
         sectionDirect: document.getElementById('sectionDirect'),
+        sectionNearbyEscape: document.getElementById('sectionNearbyEscape'),
         sectionHubs: document.getElementById('sectionHubs'),
         hubPillsRow: document.getElementById('hubPillsRow'),
         airlineFilterBar: document.getElementById('airlineFilterBar'),
@@ -2087,7 +3050,19 @@
         switchForceRefresh: document.getElementById('switchForceRefresh'),
         btnClearBrowserCache: document.getElementById('btnClearBrowserCache'),
         browserCacheList: document.getElementById('browserCacheList'),
-        mctRefGrid: document.getElementById('mctRefGrid')
+        mctRefGrid: document.getElementById('mctRefGrid'),
+
+        profileBackdrop: document.getElementById('profileBackdrop'),
+        btnCloseProfile: document.getElementById('btnCloseProfile'),
+        btnDoneProfile: document.getElementById('btnDoneProfile'),
+        btnResetProfile: document.getElementById('btnResetProfile'),
+        selectPrimaryPassport: document.getElementById('selectPrimaryPassport'),
+        selectDualPassport: document.getElementById('selectDualPassport'),
+        profileCredentialsGrid: document.getElementById('profileCredentialsGrid'),
+        credCountLabel: document.getElementById('credCountLabel'),
+        profileAlliancesGrid: document.getElementById('profileAlliancesGrid'),
+        inputPreferredZed: document.getElementById('inputPreferredZed'),
+        effectiveCarriersCount: document.getElementById('effectiveCarriersCount')
       };
 
       // =========================================================================
@@ -2148,9 +3123,310 @@
       }
 
       // =========================================================================
-      // 4B. AIRLINES.JSON LOADER & MULTI-TIER SVG LOGO RENDERER
+      // 4B. STATIC DATA LOADERS (AIRLINES + 5 ./data/ FILES — 0 PAID API CALLS)
       // =========================================================================
       let AIRLINES_DB = {};
+      let ALLIANCES_DB = {
+        order: ['oneworld', 'Star Alliance', 'SkyTeam'],
+        byId: {
+          'oneworld': { id: 'oneworld', name: 'oneworld', shortLabel: 'oneworld', color: '#5C2D91', bg: '#F5F3FF', iconSvg: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/oneworld/icon.svg', memberIatas: ['AA','AS','AT','AY','BA','CX','FJ','HA','IB','JL','MH','QF','QR','RJ','UL','WY'], keyHubs: [] },
+          'Star Alliance': { id: 'Star Alliance', name: 'Star Alliance', shortLabel: 'Star Alliance', color: '#111827', bg: '#F3F4F6', iconSvg: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/star-alliance/icon.svg', memberIatas: ['A3','AC','AI','AV','AZ','BR','CA','CM','ET','LH','LO','LX','MS','NH','NZ','OS','OU','SA','SN','SQ','TG','TK','TP','UA','ZH'], keyHubs: [] },
+          'SkyTeam': { id: 'SkyTeam', name: 'SkyTeam', shortLabel: 'SkyTeam', color: '#003087', bg: '#EFF6FF', iconSvg: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/skyteam/icon.svg', memberIatas: ['AF','AM','AR','CI','DL','GA','KE','KL','KQ','ME','MF','MU','RO','SK','SV','UX','VN','VS'], keyHubs: [] }
+        }
+      };
+      let HUBS_DB = { defaults: null, byIata: {} };
+      let PASSPORTS_DB = { passports: [], activeCredentials: [], countryMeta: {}, statusDefinitions: {}, visaRulesByPassport: {} };
+      let AIRPORTS_DB = { byIata: {} };
+      let SCORING_CONFIG = {
+        weights: { recoverySafetyNet: 35, connectionBuffer: 25, transferFriction: 25, timePenalty: 15 },
+        recoverySafetyNet: {
+          maxPoints: 35,
+          laterSameDayFlightPoints: { '0': 0, '1': 14, '2': 24, '3': 31, '4_plus': 35 },
+          carrierDiversityOrZedBonus: 3
+        },
+        connectionBuffer: {
+          maxPoints: 25,
+          brackets: [
+            { minMargin: 45, maxMargin: 180, points: 25, label: 'Sweet Spot' },
+            { minMargin: 181, maxMargin: 300, points: 19, label: 'Comfortable Wait' },
+            { minMargin: 15, maxMargin: 44, points: 16, label: 'Snug' },
+            { minMargin: 301, maxMargin: 480, points: 11, label: 'Long Sit' },
+            { minMargin: 0, maxMargin: 14, points: 6, label: 'Razor Thin' },
+            { minMargin: 481, maxMargin: 9999, points: 5, label: 'Overnight / Marathon' },
+            { minMargin: -9999, maxMargin: -1, points: 0, label: 'Sub-MCT Risk' }
+          ]
+        },
+        transferFriction: {
+          maxPoints: 25,
+          entryVisa: { maxPoints: 10, byStatus: { home: 10, visa_free: 10, airside_exempt: 10, unknown: 7, eta: 5, voa: 5, evisa: 5, visa_required: 0 } },
+          borderSpeed: { maxPoints: 8, eGateBoost: 1.5, usPreclearanceBoost: 1.0, maxTier: 5, protectedAirsideFullScore: true },
+          terminalContinuity: { maxPoints: 7, sameTerminal: 7, unknownTerminal: 5, differentTerminal: 2, hardTerminalSwap: 0 }
+        },
+        timePenalty: {
+          maxPoints: 15,
+          extraHoursBrackets: [
+            { maxExtraHrs: 2.5, points: 15 },
+            { maxExtraHrs: 4.5, points: 11 },
+            { maxExtraHrs: 7.0, points: 7 },
+            { maxExtraHrs: 10.0, points: 3 },
+            { maxExtraHrs: 999, points: 0 }
+          ]
+        },
+        hardGates: {
+          visaBlock: { maxScoreCap: 25, badge: 'VISA BLOCK', severity: 'danger' },
+          subMct: { maxScoreCap: 30, badge: 'SUB-MCT', severity: 'danger' },
+          lastFlight: { maxScoreCap: 64, badge: 'LAST FLIGHT', severity: 'warning' }
+        },
+        scoreTiers: [
+          { min: 82, max: 100, label: 'Bulletproof', color: '#059669', bg: '#ECFDF5' },
+          { min: 65, max: 81, label: 'Strong', color: '#0D9488', bg: '#F0FDFA' },
+          { min: 45, max: 64, label: 'Viable', color: '#D97706', bg: '#FFFBEB' },
+          { min: 0, max: 44, label: 'High Risk', color: '#DC2626', bg: '#FEF2F2' }
+        ],
+        nearbyEscape: {
+          radiusOptionsKm: [150, 350, 800],
+          defaultRadiusKm: 350,
+          groundEstimateSpeedKmh: 75,
+          groundTransferOverheadMin: 25
+        }
+      };
+
+      const MEMBER_TO_ALLIANCE = {};
+      function rebuildAllianceLookup() {
+        Object.keys(MEMBER_TO_ALLIANCE).forEach(k => delete MEMBER_TO_ALLIANCE[k]);
+        const byId = (ALLIANCES_DB && ALLIANCES_DB.byId) || {};
+        Object.keys(byId).forEach(id => {
+          const al = byId[id];
+          (al.memberIatas || []).forEach(iata => {
+            MEMBER_TO_ALLIANCE[String(iata).toUpperCase()] = id;
+          });
+        });
+      }
+      rebuildAllianceLookup();
+
+      async function fetchJsonSafe(path) {
+        try {
+          const res = await fetch(path, { cache: 'default' });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function populateAirportDatalist() {
+        const byIata = (AIRPORTS_DB && AIRPORTS_DB.byIata) || {};
+        const codes = Object.keys(byIata).sort();
+        if (!codes.length || !el.airportList) return;
+        el.airportList.innerHTML = codes.map(c => {
+          const a = byIata[c];
+          return `<option value="${esc(c)}">${esc(a.city)} — ${esc(a.name)} (${esc(a.country)})</option>`;
+        }).join('');
+      }
+
+      async function loadStaticDatabases() {
+        const [airlines, alliances, hubs, passports, airports, scoring] = await Promise.all([
+          fetchJsonSafe('./data/airlines.json'),
+          fetchJsonSafe('./data/alliances.json'),
+          fetchJsonSafe('./data/hubs.json'),
+          fetchJsonSafe('./data/passports-visas.json'),
+          fetchJsonSafe('./data/airports-lite.json'),
+          fetchJsonSafe('./data/scoring-config.json')
+        ]);
+
+        AIRLINES_DB = (airlines && airlines.byIata) ? airlines.byIata : BUILTIN_AIRLINES;
+        if (alliances && alliances.byId) {
+          ALLIANCES_DB = alliances;
+          rebuildAllianceLookup();
+        }
+        if (hubs && hubs.byIata) HUBS_DB = hubs;
+        if (passports && passports.passports) PASSPORTS_DB = passports;
+        if (airports && airports.byIata) {
+          AIRPORTS_DB = airports;
+          populateAirportDatalist();
+        }
+        if (scoring && scoring.weights) {
+          SCORING_CONFIG = scoring;
+          if (scoring.nearbyEscape && scoring.nearbyEscape.defaultRadiusKm) {
+            state.nearbyEscape.radiusKm = scoring.nearbyEscape.defaultRadiusKm;
+          }
+        }
+
+        populateProfileDrawerControls();
+        syncProfileUI();
+        renderBackendTab();
+        if (state.hasResults) {
+          renderResults();
+          if (state.activeTab === 'compare') renderCompareView();
+        }
+      }
+
+      function getEffectivePreferredCarriers() {
+        const set = new Set();
+        (state.profile.preferredZedCarriers || []).forEach(c => {
+          const clean = String(c).trim().toUpperCase();
+          if (/^[A-Z0-9]{2}$/.test(clean)) set.add(clean);
+        });
+        const byId = (ALLIANCES_DB && ALLIANCES_DB.byId) || {};
+        (state.profile.preferredAlliances || []).forEach(alId => {
+          const al = byId[alId];
+          if (al && Array.isArray(al.memberIatas)) {
+            al.memberIatas.forEach(m => set.add(String(m).toUpperCase()));
+          }
+        });
+        return set;
+      }
+
+      function getCarrierAlliance(flightCode, fallbackName = '') {
+        const iata = extractIata(flightCode);
+        if (iata && MEMBER_TO_ALLIANCE[iata]) return MEMBER_TO_ALLIANCE[iata];
+        const info = getAirlineInfo(flightCode, fallbackName);
+        if (info && info.iata && MEMBER_TO_ALLIANCE[info.iata]) return MEMBER_TO_ALLIANCE[info.iata];
+        if (info && info.alliance && ALLIANCES_DB.byId && ALLIANCES_DB.byId[info.alliance]) {
+          return info.alliance;
+        }
+        return null;
+      }
+
+      function renderAlliancePill(allianceId) {
+        if (!allianceId || !ALLIANCES_DB.byId || !ALLIANCES_DB.byId[allianceId]) return '';
+        const al = ALLIANCES_DB.byId[allianceId];
+        const iconHtml = al.iconSvg
+          ? `<img src="${esc(al.iconSvg)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+          : '';
+        return `<span class="alliance-pill" style="background-color:${esc(al.bg || '#F3F4F6')}; color:${esc(al.color || '#111827')}; border-color:${esc(al.color || '#CBD5E1')}33;">${iconHtml}<span>${esc(al.shortLabel || al.name)}</span></span>`;
+      }
+
+      function populateProfileDrawerControls() {
+        // Group passports by region
+        const passports = (PASSPORTS_DB && PASSPORTS_DB.passports) || [];
+        const byRegion = {};
+        passports.forEach(p => {
+          const reg = p.region || 'Other';
+          if (!byRegion[reg]) byRegion[reg] = [];
+          byRegion[reg].push(p);
+        });
+
+        const buildPassportOptions = (blankLabel) => {
+          let html = `<option value="">${blankLabel}</option>`;
+          Object.keys(byRegion).forEach(reg => {
+            html += `<optgroup label="${esc(reg)}">`;
+            byRegion[reg].forEach(p => {
+              html += `<option value="${esc(p.code)}">${esc(p.name)} (${esc(p.code)})</option>`;
+            });
+            html += `</optgroup>`;
+          });
+          return html;
+        };
+
+        el.selectPrimaryPassport.innerHTML = buildPassportOptions('— Not set (neutral checks) —');
+        el.selectDualPassport.innerHTML = buildPassportOptions('— None —');
+
+        // Active credentials toggle chips
+        const creds = (PASSPORTS_DB && PASSPORTS_DB.activeCredentials) || [];
+        el.profileCredentialsGrid.innerHTML = creds.map(c => `
+          <button type="button" class="profile-chip" data-cred-id="${esc(c.id)}" title="${esc(c.notes || c.label)}">
+            <span>${esc(c.label)}</span>
+          </button>
+        `).join('');
+
+        // Preferred Alliances checkboxes / chips
+        const order = (ALLIANCES_DB && ALLIANCES_DB.order) || Object.keys(ALLIANCES_DB.byId || {});
+        el.profileAlliancesGrid.innerHTML = order.map(id => {
+          const al = ALLIANCES_DB.byId[id];
+          if (!al) return '';
+          return `
+            <button type="button" class="alliance-chip" data-alliance-id="${esc(id)}" data-al-color="${esc(al.color)}" data-al-bg="${esc(al.bg)}" title="${esc(al.notes || al.name)}">
+              <span class="al-check" aria-hidden="true" style="width:15px; height:15px; border-radius:4px; border:1.5px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; flex-shrink:0;"></span>
+              <img src="${esc(al.iconSvg || '')}" alt="" loading="lazy" onerror="this.style.display='none'" />
+              <span>${esc(al.name)}</span>
+              <span class="tabular" style="font-size:11px; opacity:0.7;">${al.memberCount || (al.memberIatas || []).length}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function syncProfileUI() {
+        const p = state.profile;
+        el.selectPrimaryPassport.value = p.primaryPassport || '';
+        el.selectDualPassport.value = p.dualPassport || '';
+
+        document.querySelectorAll('[data-ticket-mode]').forEach(btn => {
+          const active = btn.dataset.ticketMode === p.ticketMode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        const credSet = new Set(p.activeCredentials || []);
+        el.profileCredentialsGrid.querySelectorAll('[data-cred-id]').forEach(btn => {
+          btn.classList.toggle('active', credSet.has(btn.dataset.credId));
+        });
+        el.credCountLabel.textContent = credSet.size ? `${credSet.size} active` : '';
+
+        const alSet = new Set(p.preferredAlliances || []);
+        el.profileAlliancesGrid.querySelectorAll('[data-alliance-id]').forEach(btn => {
+          const isOn = alSet.has(btn.dataset.allianceId);
+          btn.classList.toggle('active', isOn);
+          const chk = btn.querySelector('.al-check');
+          if (chk) chk.textContent = isOn ? '✓' : '';
+          if (isOn) {
+            btn.style.borderColor = btn.dataset.alColor || 'var(--action-primary)';
+            btn.style.backgroundColor = btn.dataset.alBg || 'var(--surface-info)';
+            btn.style.color = btn.dataset.alColor || 'var(--action-primary)';
+          } else {
+            btn.style.borderColor = '';
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+          }
+        });
+
+        if (document.activeElement !== el.inputPreferredZed) {
+          el.inputPreferredZed.value = (p.preferredZedCarriers || []).join(', ');
+        }
+
+        const eff = getEffectivePreferredCarriers();
+        el.effectiveCarriersCount.textContent = eff.size ? `${eff.size} carriers` : '';
+
+        // Header button summary
+        const parts = [];
+        if (p.primaryPassport) parts.push(p.dualPassport ? `${p.primaryPassport}/${p.dualPassport}` : p.primaryPassport);
+        if (p.preferredAlliances.length) parts.push(p.preferredAlliances.length === 1 ? p.preferredAlliances[0] : `${p.preferredAlliances.length} alliances`);
+        if (!parts.length && p.preferredZedCarriers.length) parts.push(`${p.preferredZedCarriers.length} ZED`);
+        if (parts.length) {
+          el.profileBtnLabel.textContent = parts.join(' · ');
+          el.btnOpenProfile.classList.add('configured');
+        } else {
+          el.profileBtnLabel.textContent = p.ticketMode === 'protected' ? 'Profile · Protected' : 'Profile';
+          el.btnOpenProfile.classList.remove('configured');
+        }
+
+        // Non-blocking passport prompt in results area
+        if (el.passportPromptBar) {
+          const noPassport = !p.primaryPassport && !p.dualPassport;
+          el.passportPromptBar.classList.toggle('hidden', !state.hasResults || !noPassport);
+        }
+      }
+
+      function onProfileChanged() {
+        saveProfile(state.profile);
+        if (getEffectivePreferredCarriers().size === 0) {
+          state.preferredOnly = false;
+        }
+        syncProfileUI();
+        if (state.hasResults) {
+          renderResults();
+          if (state.activeTab === 'compare') renderCompareView();
+        }
+      }
+
+      function openProfileDrawer() {
+        syncProfileUI();
+        el.profileBackdrop.classList.add('open');
+      }
+
+      function closeProfileDrawer() {
+        el.profileBackdrop.classList.remove('open');
+      }
 
       function makeInlineSvgBadge(iata, name, bg = '#334155', fg = '#FFFFFF') {
         const code = (iata || '??').slice(0, 2).toUpperCase();
@@ -2203,20 +3479,7 @@
       };
 
       async function loadAirlinesDb() {
-        try {
-          const res = await fetch('./airlines.json', { cache: 'default' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-          if (!json || !json.byIata) throw new Error('Invalid airlines.json format');
-          AIRLINES_DB = json.byIata;
-        } catch {
-          AIRLINES_DB = BUILTIN_AIRLINES;
-        }
-
-        if (state.hasResults) {
-          renderResults();
-          if (state.activeTab === 'compare') renderCompareView();
-        }
+        await loadStaticDatabases();
       }
 
       function extractIata(flightCode) {
@@ -2290,7 +3553,7 @@
         const startStep = iconUrl ? '0' : (cdnUrl ? '1' : (logoUrl ? '2' : '3'));
         const pad = startStep === '3' ? 0 : Math.max(2, Math.round(size * 0.12));
         const extraClass = variant ? ` ${variant}` : '';
-        const accentStyle = variant === 'chip-logo'
+        const accentStyle = (variant === 'chip-logo' || variant === 'clean-logo')
           ? ''
           : `border-bottom:2px solid ${esc(a.primaryColor || '#E3E8EF')};`;
 
@@ -2362,7 +3625,14 @@
       // =========================================================================
       // 6. RICH OFFLINE SAMPLE DATASET (DYNAMICALLY ANCHORED TO TRAVEL DATE)
       // =========================================================================
-      const SAMPLE_OFFSETS = { DOH: 3, LHR: 0, BCN: 1, MIA: -5 };
+      const SAMPLE_OFFSETS = {
+        DOH: 3, LHR: 0, LGW: 0, MAN: 0, BHX: 0, EDI: 0, GLA: 0,
+        BCN: 1, MAD: 1, AGP: 1,
+        MIA: -5, FLL: -5, MCO: -5, TPA: -5, ATL: -5, JFK: -5, EWR: -5, BOS: -5, PHL: -5, IAD: -5,
+        BOM: 5.5, AMD: 5.5, GOX: 5.5, HYD: 5.5, BLR: 5.5, DEL: 5.5, MAA: 5.5,
+        BKK: 7, HKT: 7, CNX: 7, DMK: 7,
+        DXB: 4, AUH: 4, SHJ: 4
+      };
 
       function buildSampleFlight(dateISO, spec) {
         const [from, to, code, airline, depHHMM, durMin, depT, arrT, aircraft] = spec;
@@ -2371,11 +3641,11 @@
         const toOff = SAMPLE_OFFSETS[to] || 0;
         const [yr, mo, dy] = dateISO.split('-').map(Number);
 
-        const depUtcMs = Date.UTC(yr, mo - 1, dy, h - fromOff, m);
+        const depUtcMs = Date.UTC(yr, mo - 1, dy, h, m) - Math.round(fromOff * 3600000);
         const arrUtcMs = depUtcMs + durMin * 60000;
 
         const fmtIso = (ms, offHrs) => {
-          const dt = new Date(ms + (offHrs || 0) * 3600000);
+          const dt = new Date(ms + Math.round((offHrs || 0) * 3600000));
           const yyyy = dt.getUTCFullYear();
           const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
           const dd = String(dt.getUTCDate()).padStart(2, '0');
@@ -2383,8 +3653,9 @@
           const mn = String(dt.getUTCMinutes()).padStart(2, '0');
           if (offHrs === null) return `${yyyy}-${mm}-${dd} ${hh}:${mn}Z`;
           const sign = offHrs >= 0 ? '+' : '-';
-          const abs = String(Math.abs(offHrs)).padStart(2, '0');
-          return `${yyyy}-${mm}-${dd} ${hh}:${mn}${sign}${abs}:00`;
+          const absH = String(Math.floor(Math.abs(offHrs))).padStart(2, '0');
+          const absM = String(Math.round((Math.abs(offHrs) - Math.floor(Math.abs(offHrs))) * 60)).padStart(2, '0');
+          return `${yyyy}-${mm}-${dd} ${hh}:${mn}${sign}${absH}:${absM}`;
         };
 
         const depUtc = fmtIso(depUtcMs, null);
@@ -2442,14 +3713,440 @@
       }
 
       // =========================================================================
-      // 7. CONNECTION MATH & 4-TIER LAYOVER CLASSIFICATION
+      // 7. CONNECTION MATH, 100-PT SCORING ENGINE & ALLIANCE MATCHING
       // =========================================================================
+      const STATUS_RANK = {
+        home: 6,
+        airside_exempt: 6,
+        visa_free: 5,
+        eta: 4,
+        voa: 3,
+        evisa: 2,
+        unknown: 1,
+        visa_required: 0
+      };
+
+      function getPassportRecord(code) {
+        if (!code || !PASSPORTS_DB || !Array.isArray(PASSPORTS_DB.passports)) return null;
+        return PASSPORTS_DB.passports.find(p => p.code === code) || null;
+      }
+
+      function lookupPassportRule(passportCode, countryCode) {
+        const rules = (PASSPORTS_DB && PASSPORTS_DB.visaRulesByPassport) || {};
+        if (rules[passportCode] && rules[passportCode][countryCode]) {
+          return rules[passportCode][countryCode];
+        }
+        const rec = getPassportRecord(passportCode);
+        const blocs = (rec && rec.blocs) || [];
+        if (passportCode === 'CH' || blocs.includes('EU') || blocs.includes('EEA')) {
+          if (rules.EU_COMMON && rules.EU_COMMON[countryCode]) {
+            return rules.EU_COMMON[countryCode];
+          }
+        }
+        return null;
+      }
+
+      function resolveEntryForHub(hub) {
+        const p = state.profile;
+        const hubCountry = hub.country || '';
+        const nonRevMode = p.ticketMode !== 'protected';
+        const byStatusPts = (SCORING_CONFIG.transferFriction && SCORING_CONFIG.transferFriction.entryVisa && SCORING_CONFIG.transferFriction.entryVisa.byStatus) || {
+          home: 10, visa_free: 10, airside_exempt: 10, unknown: 7, eta: 5, voa: 5, evisa: 5, visa_required: 0
+        };
+        const statusDefs = (PASSPORTS_DB && PASSPORTS_DB.statusDefinitions) || {};
+        const cMeta = (PASSPORTS_DB && PASSPORTS_DB.countryMeta && PASSPORTS_DB.countryMeta[hubCountry]) || null;
+        const tags = [];
+
+        // Resolver Step 1: Blank profile -> neutral unknown (7/10, no hard gate)
+        if (!p.primaryPassport && !p.dualPassport) {
+          return {
+            status: 'unknown',
+            points: byStatusPts.unknown != null ? byStatusPts.unknown : 7,
+            airsideExempt: false,
+            note: 'Set passport in Profile for visa & e-Gate checks',
+            tags: cMeta && cMeta.digitalArrivalCard ? [formatArrivalCardTag(hubCountry, cMeta.digitalArrivalCard)] : [],
+            digitalArrivalCard: cMeta ? cMeta.digitalArrivalCard : null
+          };
+        }
+
+        const userPassports = [p.primaryPassport, p.dualPassport].filter(Boolean);
+        let bestStatus = 'unknown';
+        let bestNote = '';
+        let visaHeldTag = false;
+
+        // Resolver Step 2: Home passport match
+        if (hubCountry && userPassports.includes(hubCountry)) {
+          bestStatus = 'home';
+          bestNote = `Home passport (${hubCountry})`;
+        }
+
+        // Resolver Step 3: Active credentials unlocking hubCountry
+        const creds = (PASSPORTS_DB && PASSPORTS_DB.activeCredentials) || [];
+        const activeCredObjs = creds.filter(c => (p.activeCredentials || []).includes(c.id));
+        if (bestStatus !== 'home' && hubCountry) {
+          const directUnlock = activeCredObjs.find(c =>
+            (Array.isArray(c.unlocksCountries) && c.unlocksCountries.includes(hubCountry)) ||
+            (Array.isArray(c.alsoUnlocks) && c.alsoUnlocks.includes(hubCountry))
+          );
+          if (directUnlock) {
+            bestStatus = 'visa_free';
+            bestNote = `Unlocked via ${directUnlock.label}`;
+            visaHeldTag = true;
+          }
+        }
+
+        // Resolver Steps 4 & 5: Passport matrix lookup (+ EU_COMMON fallback + Dual passport best-of)
+        if (bestStatus !== 'home' && !visaHeldTag && hubCountry) {
+          let foundAny = false;
+          userPassports.forEach(pp => {
+            const rule = lookupPassportRule(pp, hubCountry);
+            if (!rule) return;
+            const st = rule.status || 'unknown';
+            if (!foundAny || (STATUS_RANK[st] || 0) > (STATUS_RANK[bestStatus] || 0)) {
+              bestStatus = st;
+              bestNote = rule.note || (statusDefs[st] && statusDefs[st].label) || st;
+              foundAny = true;
+            }
+          });
+          if (!foundAny) {
+            bestStatus = 'unknown';
+            bestNote = `Verify ${hubCountry} entry requirements for ${userPassports.join('/')}`;
+          }
+        }
+
+        // Resolver Step 6: Protected/Single-Ticket airside transit exemption (except NZ & forcesImmigration hubs)
+        let airsideExempt = false;
+        if (!nonRevMode && hub.forcesImmigration === false && hub.airsideSeparateTicketFriendly === true && hubCountry !== 'NZ') {
+          if (bestStatus !== 'home') {
+            airsideExempt = true;
+            bestStatus = 'airside_exempt';
+            bestNote = 'Airside transit (Protected ticket — landside visa bypassed)';
+            tags.push({ label: 'Airside Transit', tone: 'good' });
+          }
+        }
+
+        if (visaHeldTag) tags.push({ label: 'Visa/Res Held', tone: 'good' });
+        if (!airsideExempt) {
+          if (bestStatus === 'evisa') tags.push({ label: 'e-Visa Required', tone: 'warn' });
+          else if (bestStatus === 'eta') tags.push({ label: 'ETA Required', tone: 'warn' });
+          else if (bestStatus === 'voa') tags.push({ label: 'Visa on Arrival', tone: 'warn' });
+          else if (bestStatus === 'visa_required') tags.push({ label: 'Embassy Visa Required', tone: 'bad' });
+        }
+
+        if (!airsideExempt && bestStatus !== 'home' && cMeta && cMeta.digitalArrivalCard) {
+          const isEuUser = userPassports.some(pp => {
+            const rec = getPassportRecord(pp);
+            return rec && Array.isArray(rec.blocs) && (rec.blocs.includes('EU') || rec.blocs.includes('EEA'));
+          });
+          if (!(isEuUser && /non-EU/i.test(cMeta.digitalArrivalCard))) {
+            tags.push({ label: formatArrivalCardTag(hubCountry, cMeta.digitalArrivalCard), tone: 'warn' });
+          }
+        }
+
+        const pts = byStatusPts[bestStatus] != null ? byStatusPts[bestStatus] : 7;
+        return {
+          status: bestStatus,
+          points: pts,
+          airsideExempt,
+          note: bestNote,
+          tags,
+          digitalArrivalCard: cMeta ? cMeta.digitalArrivalCard : null
+        };
+      }
+
+      function formatArrivalCardTag(countryCode, text) {
+        if (countryCode === 'TH' || /TDAC/i.test(text)) return 'TDAC Required';
+        if (text.length > 32) return text.slice(0, 30) + '…';
+        return text;
+      }
+
+      function computeBorderSpeed(hub, entryRes, destCountry) {
+        const cfg = (SCORING_CONFIG.transferFriction && SCORING_CONFIG.transferFriction.borderSpeed) || {
+          maxPoints: 8, eGateBoost: 1.5, usPreclearanceBoost: 1.0, maxTier: 5, protectedAirsideFullScore: true
+        };
+        const tags = [];
+
+        if (entryRes.airsideExempt && cfg.protectedAirsideFullScore) {
+          return { points: cfg.maxPoints, eGateEligible: false, usPreclearance: false, tags };
+        }
+
+        const p = state.profile;
+        const userPassports = [p.primaryPassport, p.dualPassport].filter(Boolean);
+        const userTokens = new Set(userPassports);
+        userPassports.forEach(pp => {
+          const rec = getPassportRecord(pp);
+          if (rec && Array.isArray(rec.blocs)) rec.blocs.forEach(b => userTokens.add(b));
+          if (pp === 'CH') userTokens.add('CH');
+        });
+
+        const creds = (PASSPORTS_DB && PASSPORTS_DB.activeCredentials) || [];
+        const activeCredObjs = creds.filter(c => (p.activeCredentials || []).includes(c.id));
+        activeCredObjs.forEach(c => {
+          (c.eGateTags || []).forEach(t => userTokens.add(t));
+        });
+
+        const hubEGates = Array.isArray(hub.eGatePassports) ? hub.eGatePassports : [];
+        let eGateEligible = false;
+        if (userPassports.length > 0 || activeCredObjs.length > 0) {
+          if (hubEGates.includes('ALL_ELIGIBLE') || hubEGates.some(tok => userTokens.has(tok))) {
+            eGateEligible = true;
+          }
+        }
+
+        let boosts = 0;
+        if (eGateEligible) {
+          boosts += (cfg.eGateBoost != null ? cfg.eGateBoost : 1.5);
+          tags.push({ label: 'e-Gate Eligible', tone: 'good' });
+        }
+
+        // Apply active credential borderBoost when credential specifically applies to this hub
+        activeCredObjs.forEach(c => {
+          if (!c.borderBoost) return;
+          const matchesHubTag = (c.eGateTags || []).some(t => hubEGates.includes(t));
+          const matchesHubCountry = (c.unlocksCountries || []).includes(hub.country);
+          if (matchesHubTag || matchesHubCountry) {
+            boosts = Math.max(boosts, eGateEligible ? Math.max(cfg.eGateBoost, c.borderBoost) : c.borderBoost);
+          }
+        });
+
+        let usPreclear = false;
+        if (hub.usPreclearance === true && destCountry === 'US') {
+          usPreclear = true;
+          boosts += (cfg.usPreclearanceBoost != null ? cfg.usPreclearanceBoost : 1.0);
+          tags.push({ label: 'US Preclearance', tone: 'good' });
+        }
+
+        const baseTier = hub.borderSpeedTier != null ? hub.borderSpeedTier : 3;
+        const maxTier = cfg.maxTier || 5;
+        const pts = Math.round((Math.min(maxTier, baseTier + boosts) / maxTier) * (cfg.maxPoints || 8));
+        return { points: pts, eGateEligible, usPreclearance: usPreclear, tags };
+      }
+
+      function scoreConnection(pair, allLeg2ForHub, baselineMin) {
+        const p = state.profile;
+        const nonRevMode = p.ticketMode !== 'protected';
+        const effPref = getEffectivePreferredCarriers();
+        const hub = getHubProfile(pair.hub);
+        const destMeta = getAirportMeta(pair.dest);
+        const destCountry = destMeta ? destMeta.country : '';
+
+        const iata1 = extractIata(pair.leg1.code);
+        const iata2 = extractIata(pair.leg2.code);
+        const al1 = getCarrierAlliance(pair.leg1.code, pair.leg1.airline);
+        const al2 = getCarrierAlliance(pair.leg2.code, pair.leg2.airline);
+        const sameAirline = Boolean((iata1 && iata2 && iata1 === iata2) || pair.leg1.airline === pair.leg2.airline);
+        const sameAlliance = Boolean(al1 && al2 && al1 === al2);
+
+        // =====================================================================
+        // PILLAR 1: Recovery Safety Net ("Plan B Depth", Max 25 pts)
+        // 0 -> 0, 1 -> 10, 2 -> 17, 3 -> 22, 4+ -> 25 (+3 diversity/preferred bonus, cap 25)
+        // =====================================================================
+        const l2DepMs = parseUtcMs(pair.leg2.depUtc) || 0;
+        const l2Date = extractDatePart(pair.leg2.depLocal);
+        const laterBackups = (allLeg2ForHub || []).filter(f => {
+          if (f.id === pair.leg2.id) return false;
+          const fMs = parseUtcMs(f.depUtc) || 0;
+          return fMs > l2DepMs && extractDatePart(f.depLocal) === l2Date;
+        });
+        const backupCount = laterBackups.length;
+        const safetyTable = [0, 10, 17, 22, 25];
+        let safetyPts = safetyTable[Math.min(4, backupCount)];
+        const backupCarriers = new Set(laterBackups.map(f => extractIata(f.code) || f.airline));
+        const hasPrefBackup = laterBackups.some(f => effPref.has(extractIata(f.code)));
+        let safetyBonusApplied = false;
+        if (backupCount > 0 && (backupCarriers.size >= 2 || hasPrefBackup)) {
+          safetyPts = Math.min(25, safetyPts + 3);
+          safetyBonusApplied = true;
+        }
+
+        // =====================================================================
+        // PILLAR 2: Connection Buffer vs Effective MCT (Max 25 pts)
+        // Contextual scaling favors same-terminal + same-airline; sweet spot up to 195m,
+        // smooth fatigue decay -3 pts/hr past 195m (floor 2 pts).
+        // =====================================================================
+        const arrT = fmtTerm(pair.leg1.arrTerminal);
+        const depT = fmtTerm(pair.leg2.depTerminal);
+        const terminalKnown = Boolean(arrT && depT);
+        const sameTerminal = Boolean(terminalKnown && arrT === depT);
+        const terminalChanged = Boolean(terminalKnown && arrT !== depT);
+
+        let effectiveMct = (hub.mctMin || 90)
+          + (nonRevMode ? (hub.nonRevAddMin || 0) : 0)
+          + (terminalChanged ? (hub.terminalChangePenaltyMin || 0) : 0);
+        // Contextual credit when same terminal + same airline (never below base hub MCT)
+        if (sameTerminal && sameAirline && nonRevMode) {
+          effectiveMct = Math.max(hub.mctMin || 60, effectiveMct - 25);
+        }
+
+        const margin = pair.layoverMin - effectiveMct;
+        let bufferPts = 0;
+        let bufferLabel = 'Sub-MCT Risk';
+        if (margin < 0) {
+          bufferPts = 0;
+          bufferLabel = 'Sub-MCT Risk';
+        } else {
+          const sweetStart = effectiveMct + 35;
+          const fatigueStart = 195; // 3h 15m
+          if (pair.layoverMin < sweetStart) {
+            // Smooth ramp 12 -> 24 pts as margin rises from 0m to 35m
+            bufferPts = Math.round(12 + (margin / 35) * 12);
+            bufferLabel = margin < 15 ? 'Tight Cushion' : 'Snug Buffer';
+          } else if (pair.layoverMin <= fatigueStart) {
+            bufferPts = 25;
+            bufferLabel = 'Sweet Spot';
+          } else {
+            const extraWaitHrs = (pair.layoverMin - fatigueStart) / 60;
+            bufferPts = Math.max(2, Math.round(25 - extraWaitHrs * 3));
+            bufferLabel = extraWaitHrs <= 2 ? 'Comfortable Wait' : (extraWaitHrs <= 5 ? 'Long Sit' : 'Marathon Wait');
+          }
+        }
+
+        // =====================================================================
+        // PILLAR 3: Border & Entry Ease (Max 25 pts = Entry 15 + Border Speed 10)
+        // =====================================================================
+        const entryRes = resolveEntryForHub(hub);
+        const entryPtsMap = {
+          home: 15,
+          visa_free: 15,
+          airside_exempt: 15,
+          unknown: 11,
+          eta: 8,
+          voa: 8,
+          evisa: 8,
+          visa_required: 0
+        };
+        const entryPts = entryPtsMap[entryRes.status] != null ? entryPtsMap[entryRes.status] : 11;
+
+        const borderRes = computeBorderSpeed(hub, entryRes, destCountry);
+        // Scale 0..8 borderRes cleanly to 0..10 using exact (EffectiveBorder / 5) * 10
+        const borderPts = Math.min(10, Math.round((borderRes.points / 8) * 10));
+        const borderTotalPts = entryPts + borderPts;
+
+        // =====================================================================
+        // PILLAR 4: Terminal & Carrier Seamlessness (Max 10 pts = Term 6 + Carrier 4)
+        // =====================================================================
+        let termPts = 4; // unknown terminal
+        if (terminalKnown) {
+          if (sameTerminal) termPts = 6;
+          else termPts = hub.hardTerminalSwap ? 0 : 1;
+        }
+        let carrierPts = 1;
+        if (sameAirline) carrierPts = 4;
+        else if (sameAlliance) carrierPts = 3;
+        const terminalTotalPts = termPts + carrierPts;
+
+        // =====================================================================
+        // PILLAR 5: Time Penalty vs Direct (Max 15 pts)
+        // <= +2h: 15 pts, linear decay to 0 pts at >= +11h
+        // =====================================================================
+        const extraHrs = baselineMin != null ? Math.max(0, (pair.totalMin - baselineMin) / 60) : 0;
+        let speedPts = 15;
+        if (extraHrs <= 2) speedPts = 15;
+        else if (extraHrs >= 11) speedPts = 0;
+        else speedPts = Math.round(15 * (1 - (extraHrs - 2) / 9));
+
+        // =====================================================================
+        // TOTAL SCORE, HARD-GATE CAPS & TRAVEL-NATIVE TIERS
+        // =====================================================================
+        let total = Math.max(0, Math.min(100, safetyPts + bufferPts + borderTotalPts + terminalTotalPts + speedPts));
+        const hardGates = [];
+
+        if (entryRes.status === 'visa_required' && !entryRes.airsideExempt) {
+          total = Math.min(total, 25);
+          hardGates.push({ key: 'visaBlock', maxScoreCap: 25, badge: 'Visa Required', severity: 'danger' });
+        }
+        if (margin < 0) {
+          total = Math.min(total, 30);
+          hardGates.push({ key: 'subMct', maxScoreCap: 30, badge: 'Tight / Sub-MCT', severity: 'danger' });
+        }
+        if (backupCount === 0) {
+          total = Math.min(total, 64);
+          hardGates.push({ key: 'lastFlight', maxScoreCap: 64, badge: 'Last Flight Today', severity: 'warning' });
+        }
+
+        const calibratedTiers = [
+          { min: 82, max: 100, label: 'Seamless',     pillBg: '#25A568', stripBg: '#EFFAF4', stripBorder: '#D1FAE5', color: '#059669', bg: '#ECFDF5', icon: 'check' },
+          { min: 65, max: 81,  label: 'Smooth',       pillBg: '#1D9A93', stripBg: '#EEFAF8', stripBorder: '#CCFBF1', color: '#0D9488', bg: '#F0FDFA', icon: 'clock' },
+          { min: 45, max: 64,  label: 'Moderate',     pillBg: '#E5940A', stripBg: '#FFFBEB', stripBorder: '#FDE68A', color: '#D97706', bg: '#FFFBEB', icon: 'warn'  },
+          { min: 0,  max: 44,  label: 'Inconvenient', pillBg: '#E55353', stripBg: '#FEF2F2', stripBorder: '#FECACA', color: '#DC2626', bg: '#FEF2F2', icon: 'alert' }
+        ];
+        const scoreTier = calibratedTiers.find(t => total >= t.min && total <= t.max) || calibratedTiers[3];
+
+        // Preferred matching
+        const leg1Pref = effPref.has(iata1);
+        const leg2Pref = effPref.has(iata2);
+        const prefAlSet = new Set(p.preferredAlliances || []);
+        const bothSelectedAlliance = Boolean(al1 && al2 && prefAlSet.has(al1) && prefAlSet.has(al2));
+
+        let preferredMatchType = 'none';
+        let preferredMatchLabel = '';
+        if (effPref.size > 0) {
+          if (leg1Pref && leg2Pref) {
+            preferredMatchType = 'full';
+            preferredMatchLabel = bothSelectedAlliance ? `${al1} Alliance Match` : 'Full Preferred Match';
+          } else if (leg1Pref || leg2Pref) {
+            preferredMatchType = 'partial';
+            preferredMatchLabel = 'Partial Preferred';
+          }
+        }
+
+        // Contextual Tags
+        const contextTags = [
+          ...entryRes.tags,
+          ...borderRes.tags
+        ];
+        if (hub.unprofiledHub) contextTags.push({ label: 'Unprofiled Hub', tone: 'warn' });
+        if (terminalChanged && hub.hardTerminalSwap) contextTags.push({ label: 'Hard Terminal Swap', tone: 'bad' });
+        if (pair.layoverMin > 360) contextTags.push({ label: 'Long layover wait', tone: 'warn' });
+        if (Array.isArray(hub.alliances)) {
+          hub.alliances.forEach(ha => {
+            if (prefAlSet.has(ha)) contextTags.push({ label: `${ha} Hub`, tone: 'good' });
+          });
+        }
+
+        return {
+          total,
+          tier: scoreTier,
+          hardGates,
+          safetyPts,
+          safetyBonusApplied,
+          laterBackups,
+          backupCount,
+          bufferPts,
+          bufferLabel,
+          effectiveMct,
+          margin,
+          borderTotalPts,
+          entryPts,
+          borderPts,
+          entryRes,
+          borderRes,
+          terminalTotalPts,
+          termPts,
+          carrierPts,
+          sameAirline,
+          sameAlliance,
+          speedPts,
+          extraHrs,
+          hub,
+          contextTags,
+          al1,
+          al2,
+          leg1Pref,
+          leg2Pref,
+          preferredMatchType,
+          preferredMatchLabel
+        };
+      }
+
       function classifyLayover(layoverMin, hubMct) {
         if (layoverMin < 0) {
           return { valid: false, reason: 'Departs before arrival' };
         }
-        if (layoverMin < hubMct) {
-          return { valid: false, reason: `Below ${hubMct}m MCT (${fmtDur(layoverMin)})` };
+        // Keep tight/sub-MCT connections (>= 40m) visible so the SUB-MCT hard gate & Non-Rev vs Protected toggle show live impact
+        const hardFloor = Math.min(40, hubMct);
+        if (layoverMin < hardFloor) {
+          return { valid: false, reason: `Below ${hardFloor}m floor (${fmtDur(layoverMin)})` };
         }
         if (layoverMin <= 90) {
           return { valid: true, tier: 'high', label: 'Tight', colorVar: 'var(--tier-high)', inkVar: 'var(--tier-high-ink)' };
@@ -2552,10 +4249,27 @@
           });
         });
 
-        return { leg1Flights, viable, unavailableByLeg1 };
+        // Baseline for Time Penalty: fastest Direct flight, else fastest 1-stop in this hub
+        const direct = getActiveDirect();
+        const fastestDirectMin = state.directFlights.length
+          ? Math.min(...state.directFlights.map(d => d.durationMin || 99999))
+          : (direct ? direct.durationMin : null);
+        const fastest1StopMin = viable.length ? Math.min(...viable.map(v => v.totalMin)) : null;
+        const baselineMin = fastestDirectMin != null ? fastestDirectMin : fastest1StopMin;
+
+        viable.forEach(pair => {
+          pair.scoreData = scoreConnection(pair, leg2Flights, baselineMin);
+        });
+
+        return { leg1Flights, leg2Flights, viable, unavailableByLeg1 };
       }
 
       function matchesAirlineFilter(pair) {
+        if (state.preferredOnly && getEffectivePreferredCarriers().size > 0) {
+          if (!pair.scoreData || pair.scoreData.preferredMatchType !== 'full') {
+            return false;
+          }
+        }
         if (state.sameAirlineOnly && pair.leg1.airline !== pair.leg2.airline) {
           return false;
         }
@@ -2567,6 +4281,339 @@
           if (state.legMatch === 'both') return pair.leg1.airline === a && pair.leg2.airline === a;
         }
         return true;
+      }
+
+      // =========================================================================
+      // 7B. NEARBY ESCAPE MODE (SAME-COUNTRY DIRECT FLIGHTS ONLY — OPT-IN)
+      // =========================================================================
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const toRad = d => (d * Math.PI) / 180;
+        const R = 6371;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      }
+
+      function findSameCountryNearbyAirports(originIata, maxRadiusKm) {
+        const orig = getAirportMeta(originIata);
+        if (!orig || !orig.country || orig.lat == null || orig.lon == null) {
+          return { origin: orig, nearby: [] };
+        }
+        const byIata = (AIRPORTS_DB && AIRPORTS_DB.byIata) || {};
+        const matches = [];
+        Object.keys(byIata).forEach(code => {
+          if (code === originIata) return;
+          const ap = byIata[code];
+          if (ap.country !== orig.country || ap.lat == null || ap.lon == null) return;
+          const distKm = haversineKm(orig.lat, orig.lon, ap.lat, ap.lon);
+          if (distKm <= maxRadiusKm) {
+            matches.push({ ...ap, distKm });
+          }
+        });
+        matches.sort((a, b) => a.distKm - b.distKm);
+        return { origin: orig, nearby: matches };
+      }
+
+      function generateSampleArrivalsForEscape(originIata, destIata, dateISO) {
+        const orig = getAirportMeta(originIata);
+        const country = orig ? orig.country : '';
+        const makeF = (from, code, airline, depTime, durMin, arrTerm = '') =>
+          buildSampleFlight(dateISO, [from, destIata, code, airline, depTime, durMin, '', arrTerm, 'Widebody']);
+
+        if (country === 'GB') {
+          return [
+            makeF('LGW', 'BA 2273', 'British Airways', '11:40', 575, destIata === 'MIA' ? 'S' : ''),
+            makeF('LGW', 'VS 135', 'Virgin Atlantic', '13:15', 580, ''),
+            makeF('MAN', 'VS 75', 'Virgin Atlantic', '10:35', 565, ''),
+            makeF('MAN', 'QR 28', 'Qatar Airways', '14:50', 420, ''),
+            makeF('BHX', 'EK 38', 'Emirates', '14:25', 415, ''),
+            makeF('EDI', 'QR 30', 'Qatar Airways', '08:50', 435, ''),
+            makeF('EDI', 'UA 37', 'United Airlines', '11:20', 470, ''),
+            makeF('GLA', 'EK 28', 'Emirates', '14:35', 430, '')
+          ];
+        }
+        if (country === 'US') {
+          return [
+            makeF('FLL', 'B6 120', 'JetBlue', '18:10', 515, ''),
+            makeF('MCO', 'BA 2036', 'British Airways', '17:55', 510, destIata === 'LHR' ? 'T5' : ''),
+            makeF('MCO', 'VS 136', 'Virgin Atlantic', '19:45', 515, destIata === 'LHR' ? 'T3' : ''),
+            makeF('TPA', 'BA 2166', 'British Airways', '18:30', 525, destIata === 'LHR' ? 'T5' : ''),
+            makeF('ATL', 'DL 30', 'Delta Air Lines', '18:45', 505, destIata === 'LHR' ? 'T3' : ''),
+            makeF('ATL', 'BA 226', 'British Airways', '20:15', 500, destIata === 'LHR' ? 'T5' : ''),
+            makeF('JFK', 'AA 100', 'American Airlines', '18:15', 425, destIata === 'LHR' ? 'T3' : ''),
+            makeF('EWR', 'UA 14', 'United Airlines', '19:00', 430, destIata === 'LHR' ? 'T2' : ''),
+            makeF('BOS', 'BA 212', 'British Airways', '19:30', 405, destIata === 'LHR' ? 'T5' : ''),
+            makeF('PHL', 'AA 728', 'American Airlines', '21:10', 435, destIata === 'LHR' ? 'T3' : ''),
+            makeF('IAD', 'UA 918', 'United Airlines', '18:20', 445, destIata === 'LHR' ? 'T2' : '')
+          ];
+        }
+        if (country === 'IN') {
+          return [
+            makeF('AMD', 'AI 171', 'Air India', '13:10', 575, destIata === 'LHR' ? 'T2' : ''),
+            makeF('GOX', 'AI 145', 'Air India', '14:25', 605, ''),
+            makeF('HYD', 'BA 276', 'British Airways', '07:20', 610, destIata === 'LHR' ? 'T5' : ''),
+            makeF('BLR', 'BA 118', 'British Airways', '07:05', 630, destIata === 'LHR' ? 'T5' : ''),
+            makeF('BLR', 'VS 317', 'Virgin Atlantic', '03:55', 625, destIata === 'LHR' ? 'T3' : ''),
+            makeF('DEL', 'BA 142', 'British Airways', '02:05', 575, destIata === 'LHR' ? 'T5' : ''),
+            makeF('DEL', 'AI 161', 'Air India', '02:45', 580, destIata === 'LHR' ? 'T2' : ''),
+            makeF('DEL', 'VS 301', 'Virgin Atlantic', '03:20', 585, destIata === 'LHR' ? 'T3' : ''),
+            makeF('MAA', 'BA 36', 'British Airways', '05:35', 640, destIata === 'LHR' ? 'T5' : '')
+          ];
+        }
+        if (country === 'TH') {
+          return [
+            makeF('HKT', 'TG 916', 'Thai Airways', '00:55', 755, destIata === 'LHR' ? 'T2' : ''),
+            makeF('HKT', 'QR 843', 'Qatar Airways', '08:15', 415, ''),
+            makeF('CNX', 'TG 105', 'Thai Airways', '11:30', 740, ''),
+            makeF('DMK', 'FD 512', 'AirAsia', '09:40', 760, '')
+          ];
+        }
+        if (country === 'ES') {
+          return [
+            makeF('MAD', 'IB 6123', 'Iberia', '12:05', 595, ''),
+            makeF('MAD', 'AA 69', 'American Airlines', '12:35', 590, ''),
+            makeF('MAD', 'UX 97', 'Air Europa', '15:25', 600, ''),
+            makeF('AGP', 'UA 351', 'United Airlines', '10:50', 570, '')
+          ];
+        }
+        if (country === 'AE') {
+          return [
+            makeF('AUH', 'EY 19', 'Etihad Airways', '08:25', 450, destIata === 'LHR' ? 'T4' : ''),
+            makeF('AUH', 'EY 25', 'Etihad Airways', '14:05', 455, destIata === 'LHR' ? 'T4' : ''),
+            makeF('SHJ', 'G9 301', 'Air Arabia', '09:10', 460, '')
+          ];
+        }
+        return [];
+      }
+
+      async function fetchNearbyEscapes() {
+        const ne = state.nearbyEscape;
+        const activeOrig = (ne.sampleOverride && ne.sampleOverride.origin) || state.origin;
+        const activeDest = (ne.sampleOverride && ne.sampleOverride.dest) || state.dest;
+        const date = state.date;
+        const key = `ARR_${activeDest}_${date}`;
+
+        // Check in-memory first (0 API units)
+        if (ne.loadedKey === key && Array.isArray(ne.arrivals) && ne.arrivals.length && !state.forceRefresh) {
+          renderNearbyEscapeSection();
+          return;
+        }
+
+        // Demo / Offline sample mode (or explicit sample override)
+        if (!state.scriptUrl || state.dataSource === 'sample' || ne.sampleOverride) {
+          ne.arrivals = generateSampleArrivalsForEscape(activeOrig, activeDest, date);
+          ne.loadedKey = key;
+          ne.error = '';
+          ne.cacheNote = 'Offline sample arrivals · 0 units';
+          renderNearbyEscapeSection();
+          return;
+        }
+
+        // Check browser localStorage cache (0 API units)
+        if (!state.forceRefresh) {
+          const cached = getBrowserCache(key);
+          if (cached) {
+            ne.arrivals = cached;
+            ne.loadedKey = key;
+            ne.error = '';
+            ne.cacheNote = 'Browser cache · 0 units';
+            renderNearbyEscapeSection();
+            return;
+          }
+        }
+
+        ne.isLoading = true;
+        ne.error = '';
+        renderNearbyEscapeSection();
+
+        try {
+          const refreshParam = state.forceRefresh ? '&refresh=1' : '';
+          const url = `${state.scriptUrl}?airport=${encodeURIComponent(activeDest)}&date=${encodeURIComponent(date)}&direction=Arrival${refreshParam}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status} from proxy`);
+          const json = await res.json();
+          if (json.status === 'error') throw new Error(json.message || 'Proxy error');
+
+          const flights = Array.isArray(json.flights) ? json.flights : [];
+          setBrowserCache(key, flights);
+          const units = Number(json.unitsSpent || 0);
+          state.sessionUnits += units;
+          ne.arrivals = flights;
+          ne.loadedKey = key;
+          ne.cacheNote = `${json.cacheSource || (json.cached ? 'sheet' : 'live')} · ${units} units (${flights.length} arrivals cached)`;
+          renderBackendTab();
+        } catch (err) {
+          ne.error = `Could not fetch ${activeDest} arrivals: ${err.message}`;
+        } finally {
+          ne.isLoading = false;
+          renderNearbyEscapeSection();
+        }
+      }
+
+      function renderNearbyEscapeSection() {
+        if (!el.sectionNearbyEscape || !state.hasResults) return;
+        const ne = state.nearbyEscape;
+        const activeOrig = (ne.sampleOverride && ne.sampleOverride.origin) || state.origin;
+        const activeDest = (ne.sampleOverride && ne.sampleOverride.dest) || state.dest;
+        const key = `ARR_${activeDest}_${state.date}`;
+        const isLoaded = ne.loadedKey === key;
+        const radii = (SCORING_CONFIG.nearbyEscape && SCORING_CONFIG.nearbyEscape.radiusOptionsKm) || [150, 350, 800];
+        const speedKmh = (SCORING_CONFIG.nearbyEscape && SCORING_CONFIG.nearbyEscape.groundEstimateSpeedKmh) || 75;
+        const overheadMin = (SCORING_CONFIG.nearbyEscape && SCORING_CONFIG.nearbyEscape.groundTransferOverheadMin) || 25;
+        const effPref = getEffectivePreferredCarriers();
+
+        const radiusHtml = `
+          <div class="radius-seg" role="radiogroup" aria-label="Nearby Escape Radius">
+            ${radii.map(r => `
+              <button type="button" class="radius-btn tabular ${ne.radiusKm === r ? 'active' : ''}" data-escape-radius="${r}">${r} km</button>
+            `).join('')}
+            ${ne.radiusKm === 1200 ? `<button type="button" class="radius-btn tabular active" data-escape-radius="1200">1,200 km</button>` : ''}
+          </div>
+        `;
+
+        let bodyHtml = '';
+
+        if (ne.isLoading) {
+          bodyHtml = `<div style="font-size:13px; font-weight:600; color:var(--ink-secondary);">Fetching ${esc(activeDest)} arrival board for ${esc(state.date)}…</div>`;
+        } else if (ne.error) {
+          bodyHtml = `<div style="font-size:13px; font-weight:700; color:var(--brand-accent-text);">${esc(ne.error)}</div>`;
+        } else if (isLoaded) {
+          const { origin: origMeta, nearby } = findSameCountryNearbyAirports(activeOrig, ne.radiusKm);
+          const byFrom = {};
+          (ne.arrivals || []).forEach(f => {
+            if (!f.from) return;
+            const code = String(f.from).toUpperCase();
+            if (!byFrom[code]) byFrom[code] = [];
+            byFrom[code].push(f);
+          });
+
+          const escapeAirports = nearby
+            .filter(ap => byFrom[ap.iata] && byFrom[ap.iata].length > 0)
+            .map(ap => ({
+              ...ap,
+              groundMin: Math.round((ap.distKm / speedKmh) * 60) + overheadMin,
+              flights: byFrom[ap.iata].sort((a, b) => (parseUtcMs(a.depUtc) || 0) - (parseUtcMs(b.depUtc) || 0))
+            }));
+
+          if (!origMeta) {
+            bodyHtml = `<div style="font-size:13px; color:var(--ink-secondary);">Airport <strong>${esc(activeOrig)}</strong> is not in <code>airports-lite.json</code>, so same-country Haversine distance cannot be calculated.</div>`;
+          } else if (!escapeAirports.length) {
+            const nextRadius = ne.radiusKm < 350 ? 350 : (ne.radiusKm < 800 ? 800 : (ne.radiusKm < 1200 ? 1200 : null));
+            const totalSameCountry = findSameCountryNearbyAirports(activeOrig, 20000).nearby.length;
+            const sampleSwitchers = (state.dataSource === 'sample' || !state.scriptUrl) ? `
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                <span style="font-size:11px; font-weight:700; color:var(--ink-secondary);">Preview sample escapes:</span>
+                <button type="button" class="mini-pill-btn" data-sample-escape="LHR:MIA">UK (LHR → MIA)</button>
+                <button type="button" class="mini-pill-btn" data-sample-escape="MIA:LHR">US (MIA → LHR)</button>
+                <button type="button" class="mini-pill-btn" data-sample-escape="BOM:LHR">India (BOM → LHR)</button>
+                <button type="button" class="mini-pill-btn" data-sample-escape="BKK:LHR">Thailand (BKK → LHR)</button>
+              </div>
+            ` : '';
+
+            bodyHtml = `
+              <div style="font-size:13px; color:var(--ink-secondary); display:flex; flex-direction:column; gap:8px;">
+                <div>
+                  ${totalSameCountry === 0
+                    ? `No other commercial airports in <strong>${esc(origMeta.country)}</strong> besides <strong>${esc(activeOrig)}</strong>.`
+                    : `No same-country (${esc(origMeta.country)}) airports within <strong>${ne.radiusKm} km</strong> of ${esc(activeOrig)} have a direct flight to ${esc(activeDest)} on ${esc(state.date)}.`}
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  ${nextRadius && totalSameCountry > 0 ? `<button type="button" class="secondary-pill-btn" data-escape-radius="${nextRadius}">Expand to ${nextRadius.toLocaleString()} km (0 extra units)</button>` : ''}
+                  ${ne.sampleOverride ? `<button type="button" class="mini-pill-btn" data-clear-sample-escape="1">Back to ${esc(state.origin)} → ${esc(state.dest)}</button>` : ''}
+                </div>
+                ${sampleSwitchers}
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--ink-secondary);">
+                <span><strong>${escapeAirports.length}</strong> same-country (${esc(origMeta.country)}) escape ${escapeAirports.length === 1 ? 'airport' : 'airports'} within ${ne.radiusKm} km of <strong>${esc(activeOrig)}</strong> with direct flights to <strong>${esc(activeDest)}</strong></span>
+                <span class="tabular" style="font-weight:700;">${esc(ne.cacheNote)}</span>
+              </div>
+              ${ne.sampleOverride ? `
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="ctx-tag good">Demo Preview: ${esc(activeOrig)} → ${esc(activeDest)}</span>
+                  <button type="button" class="mini-pill-btn" data-sample-escape="LHR:MIA">UK</button>
+                  <button type="button" class="mini-pill-btn" data-sample-escape="MIA:LHR">US</button>
+                  <button type="button" class="mini-pill-btn" data-sample-escape="BOM:LHR">India</button>
+                  <button type="button" class="mini-pill-btn" data-sample-escape="BKK:LHR">Thailand</button>
+                  <button type="button" class="mini-pill-btn" data-clear-sample-escape="1">Reset to ${esc(state.origin)} → ${esc(state.dest)}</button>
+                </div>
+              ` : ''}
+              <div class="escape-grid">
+                ${escapeAirports.map(ap => `
+                  <div class="escape-airport-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                      <div style="min-width:0;">
+                        <div style="font-size:15px; font-weight:800; display:flex; align-items:center; gap:5px; flex-wrap:wrap;" class="tabular">
+                          <span style="color:#02678A;">${esc(ap.iata)}</span>
+                          <span style="color:#64748B; font-weight:700;">&rarr;</span>
+                          <span style="color:#0F172A;">${esc(activeDest)}</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--ink-secondary); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(ap.city)} · ${esc(ap.name)}">${esc(ap.city)} &middot; ${esc(ap.name)}</div>
+                      </div>
+                      <span class="escape-nonstop-badge tabular">${ap.flights.length} ${ap.flights.length === 1 ? 'nonstop' : 'nonstops'} &rarr; ${esc(activeDest)}</span>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:11px; font-weight:700; color:var(--ink-secondary);" class="tabular">
+                      <span class="ctx-tag">${ap.distKm} km from ${esc(activeOrig)}</span>
+                      <span class="ctx-tag">~${fmtDur(ap.groundMin)} ground est.</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                      ${ap.flights.map(f => {
+                        const iata = extractIata(f.code);
+                        const isPref = effPref.has(iata);
+                        const alId = getCarrierAlliance(f.code, f.airline);
+                        const nextDay = extractDatePart(f.arrLocal) > extractDatePart(f.depLocal)
+                          ? `<sup style="color:#C2410C; font-weight:800; margin-left:1px;">+1</sup>` : '';
+                        const arrT = fmtTerm(f.arrTerminal);
+                        const subMeta = arrT
+                          ? `${fmtDur(f.durationMin)} &middot; Arr ${esc(arrT)}`
+                          : `${fmtDur(f.durationMin)} &middot; Direct to ${esc(activeDest)}`;
+                        return `
+                          <div class="escape-flight-row ${isPref ? 'preferred-highlight' : ''}">
+                            <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
+                              ${renderAirlineLogo(f.code, f.airline, 24, 'chip-logo')}
+                              <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                                <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                                  <strong class="tabular" style="font-size:12px;">${esc(f.code)}</strong>
+                                  ${renderAlliancePill(alId)}
+                                  ${isPref ? `<span class="pref-match-pill" style="font-size:9.5px; padding:1px 5px;">Preferred</span>` : ''}
+                                </div>
+                                <span style="font-size:10.5px; color:var(--ink-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(f.airline)}</span>
+                              </div>
+                            </div>
+                            <div class="escape-sched-col">
+                              <div class="escape-sched-times">${esc(ap.iata)} ${extractHHMM(f.depLocal)} &rarr; ${esc(activeDest)} ${extractHHMM(f.arrLocal)}${nextDay}</div>
+                              <div class="escape-sched-sub">${subMeta}</div>
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        }
+
+        el.sectionNearbyEscape.innerHTML = `
+          <div class="nearby-header">
+            <div>
+              <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--hero-surface);">Nearby Escape Mode &middot; Same-Country Direct Only</div>
+              <div style="font-size:13px; color:var(--ink-secondary); margin-top:2px;">Check other airports in the same country as ${esc(activeOrig)} flying nonstop to ${esc(activeDest)}.</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              ${radiusHtml}
+              <button type="button" class="secondary-pill-btn" data-trigger-escape="1" ${ne.isLoading ? 'disabled' : ''}>
+                ${isLoaded ? 'Refresh Escapes' : 'Find Same-Country Direct Escapes (≤4 units, 0 if cached)'}
+              </button>
+            </div>
+          </div>
+          ${bodyHtml}
+        `;
       }
 
       function getActiveDirect() {
@@ -2713,8 +4760,14 @@
         state.selectedAirline = 'ALL';
         state.legMatch = 'any';
         state.sameAirlineOnly = false;
+        state.preferredOnly = false;
         state.selectedLeg1ByHub = {};
         state.missedOpen = false;
+        state.expandedScoreIds = new Set();
+        state.nearbyEscape.loadedKey = null;
+        state.nearbyEscape.error = '';
+        state.nearbyEscape.arrivals = [];
+        state.nearbyEscape.sampleOverride = null;
 
         const hubs = [state.hub1, state.hub2].filter(Boolean);
         state.activeHub = hubs[0] || null;
@@ -2805,8 +4858,14 @@
         state.selectedAirline = 'ALL';
         state.legMatch = 'any';
         state.sameAirlineOnly = false;
+        state.preferredOnly = false;
         state.selectedLeg1ByHub = {};
         state.missedOpen = false;
+        state.expandedScoreIds = new Set();
+        state.nearbyEscape.loadedKey = null;
+        state.nearbyEscape.error = '';
+        state.nearbyEscape.arrivals = [];
+        state.nearbyEscape.sampleOverride = null;
         state.dataSource = 'sample';
         state.flights = generateSampleFlights(state.date, false);
         state.telemetryText = `Offline Demo Sample · 0 units · ${state.date}`;
@@ -2831,6 +4890,11 @@
         state.flights = [];
         state.directFlights = [];
         state.activeHub = null;
+        state.expandedScoreIds = new Set();
+        state.nearbyEscape.loadedKey = null;
+        state.nearbyEscape.arrivals = [];
+        state.nearbyEscape.sampleOverride = null;
+        syncProfileUI();
 
         el.resultsWorkspace.classList.add('hidden');
         el.btnResetRoute.classList.add('hidden');
@@ -2862,19 +4926,23 @@
       }
 
       // =========================================================================
-      // 10. RENDER RESULTS (SECTION A + SECTION B)
+      // 10. RENDER RESULTS (SECTION A + NEARBY ESCAPE + SECTION B)
       // =========================================================================
       function renderResults() {
+        const modeLabel = state.profile.ticketMode === 'protected' ? 'Protected Ticket' : 'Non-Rev / Separate';
         el.provenanceStrip.innerHTML = `
-          <span>${esc(state.telemetryText)}</span>
+          <span>${esc(state.telemetryText)} &middot; <strong>${modeLabel}</strong></span>
           <span style="color:var(--action-primary); font-weight:800;">${state.origin} &rarr; ${state.dest}</span>
         `;
+        syncProfileUI();
         renderSectionA();
+        renderNearbyEscapeSection();
         renderSectionB();
       }
 
       function renderSectionA() {
         const direct = getActiveDirect();
+        const effPref = getEffectivePreferredCarriers();
         if (!direct) {
           el.sectionDirect.innerHTML = `
             <div class="card" style="padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
@@ -2890,6 +4958,9 @@
 
         const depT = fmtTerm(direct.depTerminal);
         const arrT = fmtTerm(direct.arrTerminal);
+        const directAl = getCarrierAlliance(direct.code, direct.airline);
+        const directIsPref = effPref.has(extractIata(direct.code));
+
         const switcherHtml = state.directFlights.length > 1
           ? `<div class="direct-switcher-pills">${state.directFlights.map(f => `
               <button type="button" class="mini-pill-btn tabular ${f.id === direct.id ? 'active' : ''}" data-pick-direct="${esc(f.id)}">
@@ -2904,7 +4975,11 @@
               <div class="hero-identity">
                 ${renderAirlineLogo(direct.code, direct.airline, 42, 'hero-logo')}
                 <div>
-                  <div class="hero-eyebrow tabular">Direct Nonstop Baseline &middot; ${esc(direct.code)}</div>
+                  <div class="hero-eyebrow tabular" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span>Direct Nonstop Baseline &middot; ${esc(direct.code)}</span>
+                    ${renderAlliancePill(directAl)}
+                    ${directIsPref ? `<span class="pref-match-pill" style="font-size:10px; padding:2px 7px;">Preferred Carrier</span>` : ''}
+                  </div>
                   <div class="hero-duration tabular">${fmtDur(direct.durationMin)}</div>
                   <div class="hero-flight-meta tabular">
                     ${extractHHMM(direct.depLocal)} ${state.origin}${depT ? ` (${depT})` : ''} &rarr; ${extractHHMM(direct.arrLocal)} ${state.dest}${arrT ? ` (${arrT})` : ''} &middot; ${esc(direct.airline)} &middot; ${esc(direct.aircraft)}
@@ -2925,6 +5000,140 @@
         `;
       }
 
+      function scorePillIconSvg(kind) {
+        if (kind === 'check') {
+          return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+        }
+        if (kind === 'clock') {
+          return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+        }
+        return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      }
+
+      function renderScoreBreakdownHtml(pair) {
+        const sc = pair.scoreData;
+        if (!sc) return '';
+        const pct = (val, max) => Math.max(0, Math.min(100, Math.round((val / max) * 100)));
+        const barColor = (val, max) => {
+          const r = val / max;
+          if (r >= 0.75) return '#10B981';
+          if (r >= 0.5) return '#0D9488';
+          if (r >= 0.25) return '#F59E0B';
+          return '#EF4444';
+        };
+        const modeTxt = state.profile.ticketMode === 'protected' ? 'Protected' : 'Non-Rev';
+        const marginSign = sc.margin >= 0 ? '+' : '';
+        const carrierDetail = sc.sameAirline ? 'Same airline (4/4)' : (sc.sameAlliance ? `Same alliance (${sc.al1}, 3/4)` : 'Unaffiliated carriers (1/4)');
+
+        const backupsHtml = sc.laterBackups.length
+          ? `
+            <div class="backups-list">
+              <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-secondary);">
+                Later same-day ${esc(pair.hub)} &rarr; ${esc(pair.dest)} backup flights (${sc.laterBackups.length})
+              </div>
+              ${sc.laterBackups.map(b => {
+                const bAl = getCarrierAlliance(b.code, b.airline);
+                const bPref = getEffectivePreferredCarriers().has(extractIata(b.code));
+                return `
+                  <div class="backup-flight-item tabular">
+                    <span style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      ${renderAirlineLogo(b.code, b.airline, 20, 'chip-logo')}
+                      <strong>${extractHHMM(b.depLocal)}</strong>
+                      <span>${esc(b.code)} &middot; ${esc(b.airline)}</span>
+                      ${renderAlliancePill(bAl)}
+                      ${bPref ? `<span class="pref-match-pill" style="font-size:10px; padding:1px 6px;">Preferred</span>` : ''}
+                    </span>
+                    <span style="color:var(--ink-secondary); font-weight:600;">Arr ${extractHHMM(b.arrLocal)} (${fmtDur(b.durationMin)})</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `
+          : `
+            <div class="backups-list">
+              <div style="font-size:12px; font-weight:700; color:#B45309;">
+                No later same-day ${esc(pair.hub)} &rarr; ${esc(pair.dest)} flights — missing this leg means an overnight stay (score capped at 64).
+              </div>
+            </div>
+          `;
+
+        return `
+          <div class="score-breakdown-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13px;">RouteLab Connection Score Breakdown (${sc.total}/100 &middot; ${esc(sc.tier.label)})</strong>
+              <span style="font-size:11px; font-weight:700; color:var(--ink-secondary);">${modeTxt} Mode &middot; Eff. MCT ${sc.effectiveMct}m</span>
+            </div>
+
+            <!-- 5-Pillar Summary Header Strip (inside Score Pill dropdown) -->
+            <div class="score-summary-strip tabular" style="background-color:${esc(sc.tier.stripBg)}; border:1px solid ${esc(sc.tier.stripBorder)};">
+              <span>🛡️ Safety Net <strong>${sc.safetyPts}/25</strong></span>
+              <span class="score-strip-dot">&bull;</span>
+              <span>⏳ Buffer <strong>${sc.bufferPts}/25</strong></span>
+              <span class="score-strip-dot">&bull;</span>
+              <span>🛂 Border <strong>${sc.borderTotalPts}/25</strong></span>
+              <span class="score-strip-dot">&bull;</span>
+              <span>🏢 Terminal <strong>${sc.terminalTotalPts}/10</strong></span>
+              <span class="score-strip-dot">&bull;</span>
+              <span>⚡ Speed <strong>${sc.speedPts}/15</strong></span>
+            </div>
+
+            <div class="breakdown-bars">
+              <div class="b-metric">
+                <div class="b-metric-head tabular">
+                  <span>🛡️ 1. Safety Net</span>
+                  <span>${sc.safetyPts} / 25</span>
+                </div>
+                <div class="b-track"><div class="b-fill" style="width:${pct(sc.safetyPts, 25)}%; background:${barColor(sc.safetyPts, 25)};"></div></div>
+                <div class="b-sub">${sc.backupCount} later same-day ${sc.backupCount === 1 ? 'backup' : 'backups'}${sc.safetyBonusApplied ? ' (+3 carrier/preferred bonus)' : ''}</div>
+              </div>
+
+              <div class="b-metric">
+                <div class="b-metric-head tabular">
+                  <span>⏳ 2. Buffer</span>
+                  <span>${sc.bufferPts} / 25</span>
+                </div>
+                <div class="b-track"><div class="b-fill" style="width:${pct(sc.bufferPts, 25)}%; background:${barColor(sc.bufferPts, 25)};"></div></div>
+                <div class="b-sub">${esc(sc.bufferLabel)} &middot; ${marginSign}${sc.margin}m vs ${sc.effectiveMct}m eff. MCT (actual ${fmtDur(pair.layoverMin)})</div>
+              </div>
+
+              <div class="b-metric">
+                <div class="b-metric-head tabular">
+                  <span>🛂 3. Border &amp; Entry</span>
+                  <span>${sc.borderTotalPts} / 25</span>
+                </div>
+                <div class="b-track"><div class="b-fill" style="width:${pct(sc.borderTotalPts, 25)}%; background:${barColor(sc.borderTotalPts, 25)};"></div></div>
+                <div class="b-sub">Entry ${sc.entryPts}/15 &middot; Border/e-Gate Speed ${sc.borderPts}/10</div>
+              </div>
+
+              <div class="b-metric">
+                <div class="b-metric-head tabular">
+                  <span>🏢 4. Terminal &amp; Carrier</span>
+                  <span>${sc.terminalTotalPts} / 10</span>
+                </div>
+                <div class="b-track"><div class="b-fill" style="width:${pct(sc.terminalTotalPts, 10)}%; background:${barColor(sc.terminalTotalPts, 10)};"></div></div>
+                <div class="b-sub">${esc(pair.termNote)} (${sc.termPts}/6) &middot; ${carrierDetail}</div>
+              </div>
+
+              <div class="b-metric">
+                <div class="b-metric-head tabular">
+                  <span>⚡ 5. Speed vs Direct</span>
+                  <span>${sc.speedPts} / 15</span>
+                </div>
+                <div class="b-track"><div class="b-fill" style="width:${pct(sc.speedPts, 15)}%; background:${barColor(sc.speedPts, 15)};"></div></div>
+                <div class="b-sub">+${sc.extraHrs.toFixed(1)}h extra vs baseline</div>
+              </div>
+            </div>
+
+            <div style="font-size:12px; color:var(--ink-secondary); display:flex; flex-direction:column; gap:4px; line-height:1.4;">
+              ${sc.entryRes.note ? `<div><strong>Entry / Visa:</strong> ${esc(sc.entryRes.note)}${sc.entryRes.digitalArrivalCard ? ` &middot; <em>${esc(sc.entryRes.digitalArrivalCard)}</em>` : ''}</div>` : ''}
+              ${sc.hub && sc.hub.notes ? `<div><strong>${esc(pair.hub)} Hub Note:</strong> ${esc(sc.hub.notes)}</div>` : ''}
+            </div>
+
+            ${backupsHtml}
+          </div>
+        `;
+      }
+
       function renderSectionB() {
         const hubs = [state.hub1, state.hub2].filter(Boolean);
         if (!hubs.length) {
@@ -2941,7 +5150,8 @@
 
         el.hubPillsRow.innerHTML = hubs.map(h => {
           const count = hubDataMap[h].viable.length;
-          const city = AIRPORT_NAMES[h] ? ` · ${AIRPORT_NAMES[h]}` : '';
+          const cityName = getAirportCity(h);
+          const city = cityName ? ` · ${cityName}` : '';
           const active = h === state.activeHub;
           return `
             <button type="button" role="tab" aria-selected="${active}" class="hub-pill ${active ? 'active' : ''}" data-hub-pill="${h}">
@@ -2954,14 +5164,19 @@
         const activeData = hubDataMap[state.activeHub];
         renderAirlineFilterBar(activeData.viable);
 
-        // Apply active airline filter
+        // Apply active airline & preferred filters
         const filteredPairs = activeData.viable.filter(matchesAirlineFilter);
-        const filterIsActive = state.selectedAirline !== 'ALL' || state.sameAirlineOnly;
+        const filterIsActive = state.selectedAirline !== 'ALL' || state.sameAirlineOnly || state.preferredOnly;
 
-        // Count matching onward flights per Leg 1
+        // Count matching onward flights & top score per Leg 1
         const matchCountByLeg1 = {};
+        const topScoreByLeg1 = {};
         filteredPairs.forEach(p => {
           matchCountByLeg1[p.leg1.id] = (matchCountByLeg1[p.leg1.id] || 0) + 1;
+          const s = p.scoreData ? p.scoreData.total : 0;
+          if (topScoreByLeg1[p.leg1.id] == null || s > topScoreByLeg1[p.leg1.id]) {
+            topScoreByLeg1[p.leg1.id] = s;
+          }
         });
 
         const visibleLeg1 = filterIsActive
@@ -2991,16 +5206,19 @@
         } else {
           el.leg1List.innerHTML = visibleLeg1.map(l1 => {
             const count = matchCountByLeg1[l1.id] || 0;
+            const topSc = topScoreByLeg1[l1.id];
             const isSel = l1.id === selectedLeg1Id;
             const arrT = fmtTerm(l1.arrTerminal);
+            const al1 = getCarrierAlliance(l1.code, l1.airline);
             return `
               <button type="button" class="leg1-card ${isSel ? 'selected' : ''} ${count === 0 ? 'dimmed' : ''}" data-select-leg1="${esc(l1.id)}" aria-pressed="${isSel}">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                   ${renderAirlineLogo(l1.code, l1.airline, 32)}
                   <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                       <span class="tabular" style="font-size:13px; font-weight:800;">${esc(l1.code)}</span>
                       <span style="font-size:12px; font-weight:600; color:var(--ink-secondary);">${esc(l1.airline)}</span>
+                      ${renderAlliancePill(al1)}
                     </div>
                     <div class="tabular" style="font-size:15px; font-weight:800;">
                       ${extractHHMM(l1.depLocal)} ${state.origin} &rarr; ${extractHHMM(l1.arrLocal)} ${state.activeHub}
@@ -3014,7 +5232,7 @@
                   <span class="radio-dot" aria-hidden="true">
                     ${isSel ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
                   </span>
-                  <span class="match-badge tabular">${count} ${count === 1 ? 'match' : 'matches'}</span>
+                  <span class="match-badge tabular">${count} ${count === 1 ? 'match' : 'matches'}${topSc != null ? ` · ★${topSc}` : ''}</span>
                 </div>
               </button>
             `;
@@ -3028,6 +5246,14 @@
           : [];
 
         onwardPairs.sort((a, b) => {
+          if (state.sortBy === 'score') {
+            const diff = (b.scoreData ? b.scoreData.total : 0) - (a.scoreData ? a.scoreData.total : 0);
+            return diff !== 0 ? diff : (a.totalMin - b.totalMin);
+          }
+          if (state.sortBy === 'backups') {
+            const diff = (b.scoreData ? b.scoreData.backupCount : 0) - (a.scoreData ? a.scoreData.backupCount : 0);
+            return diff !== 0 ? diff : ((b.scoreData ? b.scoreData.total : 0) - (a.scoreData ? a.scoreData.total : 0));
+          }
           if (state.sortBy === 'layover') return a.layoverMin - b.layoverMin;
           if (state.sortBy === 'arrival') return a.arrUtcMs - b.arrUtcMs;
           return a.totalMin - b.totalMin;
@@ -3043,10 +5269,10 @@
               <div style="font-size:15px; font-weight:800;">No matching onward connections</div>
               <p style="margin:0; font-size:13px; color:var(--ink-secondary); max-width:340px;">
                 ${filterIsActive
-                  ? 'Try resetting the airline filter or switching to another departure flight.'
+                  ? 'Try resetting the airline / preferred filter or switching to another departure flight.'
                   : 'No viable onward flights meet the minimum connection time for this arrival.'}
               </p>
-              ${filterIsActive ? `<button type="button" class="secondary-pill-btn" data-reset-airline>Reset airline filter</button>` : ''}
+              ${filterIsActive ? `<button type="button" class="secondary-pill-btn" data-reset-airline>Reset filter</button>` : ''}
             </div>
           `;
         } else {
@@ -3057,7 +5283,9 @@
           const savedIds = new Set(getSavedForCurrentRoute().map(s => s.id));
 
           el.onwardList.innerHTML = onwardPairs.map(p => {
+            const sc = p.scoreData;
             const isSaved = savedIds.has(p.id);
+            const isExpanded = state.expandedScoreIds.has(p.id);
             const l1Pct = (p.leg1.durationMin / maxScale) * 100;
             const layPct = (p.layoverMin / maxScale) * 100;
             const l2Pct = (p.leg2.durationMin / maxScale) * 100;
@@ -3065,81 +5293,139 @@
             const nextDayTag = extractDatePart(p.leg2.depLocal) > extractDatePart(p.leg1.depLocal)
               ? `<sup style="color:var(--tier-high); font-weight:800; margin-left:2px;">+1d</sup>` : '';
 
+            const hubCity = getAirportCity(p.hub);
+            const hubCityLabel = hubCity ? `${hubCity} ${p.hub}` : p.hub;
+            const backupHubText = sc.backupCount > 1
+              ? `+${sc.backupCount} backups today`
+              : (sc.backupCount === 1 ? '1 backup flight today' : 'Last flight today');
+
+            const layBarColor = p.tier === 'low' ? '#3DB47A'
+              : (p.tier === 'mid' ? '#EAB308' : (p.tier === 'high' ? '#F08030' : '#EF4444'));
+            const layBarInk = p.tier === 'mid' ? '#1E293B' : '#FFFFFF';
+
+            const gatesHtml = (sc.hardGates || []).map(g =>
+              `<span class="gate-pill ${esc(g.severity)}">${esc(g.badge)}</span>`
+            ).join('');
+
+            // Build bottom metadata pill row (REFF41D006)
+            const bottomPills = [];
+            bottomPills.push(sc.backupCount > 0
+              ? `<span class="meta-tag good tabular">+${sc.backupCount} ${sc.backupCount === 1 ? 'backup' : 'backups'} today</span>`
+              : `<span class="meta-tag warn">Last flight today</span>`);
+
+            bottomPills.push(`<span class="meta-tag">${esc(p.termNote)}</span>`);
+
+            if (sc.sameAlliance && sc.al1) {
+              const cls = sc.preferredMatchType === 'full' ? 'pref' : '';
+              bottomPills.push(`<span class="meta-tag ${cls}">${esc(sc.al1)} Alliance Match</span>`);
+            } else if (sc.al1 && sc.al2 && sc.al1 !== sc.al2) {
+              bottomPills.push(`<span class="meta-tag">Mixed Alliance (${esc(sc.al1)} &rarr; ${esc(sc.al2)})</span>`);
+            } else if (sc.preferredMatchType === 'full') {
+              bottomPills.push(`<span class="meta-tag pref">${esc(sc.preferredMatchLabel)}</span>`);
+            } else if (sc.preferredMatchType === 'partial') {
+              bottomPills.push(`<span class="meta-tag">${esc(sc.preferredMatchLabel)}</span>`);
+            }
+
+            (sc.contextTags || []).slice(0, 3).forEach(t => {
+              bottomPills.push(`<span class="meta-tag ${esc(t.tone || '')}">${esc(t.label)}</span>`);
+            });
+
             return `
               <article class="card onward-card ${isSaved ? 'is-saved' : ''}">
+                <!-- Top Row: Solid Score Pill + Total Time + Delta + Soft Layover Pill + Save Button -->
                 <div class="onward-top-row">
-                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="score-pill-btn tabular" data-toggle-score="${esc(p.id)}" aria-expanded="${isExpanded}" style="background-color:${esc(sc.tier.pillBg)}; color:#FFFFFF;" title="Click to toggle 5-pillar score breakdown">
+                      ${scorePillIconSvg(sc.tier.icon)}
+                      <span class="score-num">${sc.total}</span>
+                      <span>&middot; ${esc(sc.tier.label)}</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${isExpanded ? 180 : 0}deg); transition:transform 160ms;"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
                     <span class="total-duration-big tabular">${fmtDur(p.totalMin)}</span>
                     ${deltaMin != null
                       ? `<span class="delta-badge tabular">${deltaMin >= 0 ? '+' : '-'}${fmtDur(deltaMin)} vs Direct</span>`
                       : ''}
-                    <span class="tier-pill tier-${p.tier} tabular">
+                    <span class="layover-soft-pill tier-${p.tier} tabular">
                       ${tierIconSvg(p.tier)}
                       <span>${p.tierLabel} &middot; ${fmtDur(p.layoverMin)}</span>
                     </span>
+                    ${gatesHtml}
                   </div>
 
                   <button type="button" class="save-compare-btn ${isSaved ? 'saved' : ''}" data-toggle-save="${esc(p.id)}">
                     ${isSaved
-                      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Saved</span>`
-                      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Save to Compare</span>`}
+                      ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Saved</span>`
+                      : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Save to Compare</span>`}
                   </button>
                 </div>
 
-                <!-- 26px Proportional Stacked Journey Bar + Direct Benchmark Line -->
+                <!-- Expandable 5-Bar Detailed Breakdown Panel (toggled via Score Pill) -->
+                ${isExpanded ? renderScoreBreakdownHtml(p) : ''}
+
+                <!-- Slim 16px Proportional Stacked Progress Bar + Dotted Direct Benchmark Line -->
                 <div class="journey-bar-box ${directPct ? '' : 'no-direct'}">
-                  ${directPct ? `
-                    <div class="direct-bench-line" style="left:${directPct.toFixed(1)}%;">
-                      <span class="direct-bench-tag tabular">Direct ${fmtDur(directMin)}</span>
-                      <span class="direct-bench-dash"></span>
+                  <div class="stacked-bar-wrap">
+                    <div class="stacked-bar-26" aria-label="Journey time breakdown">
+                      <div class="bar-seg seg-leg1 tabular" style="width:${l1Pct.toFixed(1)}%;" title="Leg 1: ${fmtDur(p.leg1.durationMin)}">${l1Pct > 12 ? fmtDur(p.leg1.durationMin) : ''}</div>
+                      <div class="bar-seg seg-layover tabular" style="width:${layPct.toFixed(1)}%; background-color:${layBarColor}; color:${layBarInk};" title="Layover: ${fmtDur(p.layoverMin)}">${layPct > 7 ? fmtDur(p.layoverMin) : ''}</div>
+                      <div class="bar-seg seg-leg2 tabular" style="width:${l2Pct.toFixed(1)}%;" title="Leg 2: ${fmtDur(p.leg2.durationMin)}">${l2Pct > 12 ? fmtDur(p.leg2.durationMin) : ''}</div>
                     </div>
-                  ` : ''}
-                  <div class="stacked-bar-26" aria-label="Journey time breakdown">
-                    <div class="bar-seg seg-leg1 tabular" style="width:${l1Pct.toFixed(1)}%;" title="Leg 1: ${fmtDur(p.leg1.durationMin)}">${fmtDur(p.leg1.durationMin)}</div>
-                    <div class="bar-seg seg-layover tabular" style="width:${layPct.toFixed(1)}%; background-color:${p.tierColor}; color:${p.tierInk};" title="Layover: ${fmtDur(p.layoverMin)}">${layPct > 9 ? fmtDur(p.layoverMin) : ''}</div>
-                    <div class="bar-seg seg-leg2 tabular" style="width:${l2Pct.toFixed(1)}%;" title="Leg 2: ${fmtDur(p.leg2.durationMin)}">${fmtDur(p.leg2.durationMin)}</div>
+                    ${directPct && directPct < 96 ? `
+                      <div class="direct-bench-line" style="left:${directPct.toFixed(1)}%;">
+                        <span class="direct-bench-dash"></span>
+                        <span class="direct-bench-tag tabular">Direct ${fmtDur(directMin)}</span>
+                      </div>
+                    ` : ''}
                   </div>
                 </div>
 
-                <!-- 3-Stage Flight Ribbon -->
+                <!-- 3-Column Flight Details Row -->
                 <div class="ribbon-grid">
                   <div class="ribbon-leg">
                     <div class="ribbon-leg-body">
-                      ${renderAirlineLogo(p.leg1.code, p.leg1.airline, 30)}
-                      <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                      ${renderAirlineLogo(p.leg1.code, p.leg1.airline, 32, 'clean-logo')}
+                      <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
                         <span class="ribbon-times tabular">${p.origin} ${extractHHMM(p.leg1.depLocal)} &rarr; ${p.hub} ${extractHHMM(p.leg1.arrLocal)}</span>
-                        <span class="ribbon-meta tabular">${esc(p.leg1.code)} &middot; ${esc(p.leg1.airline)} &middot; ${fmtDur(p.leg1.durationMin)}</span>
+                        <span class="ribbon-meta tabular">${esc(p.leg1.code)} &middot; ${fmtDur(p.leg1.durationMin)}${p.leg1.aircraft && p.leg1.aircraft !== '—' ? ` &middot; ${esc(p.leg1.aircraft)}` : ''}</span>
+                        ${sc.al1 ? `<div>${renderAlliancePill(sc.al1)}</div>` : ''}
                       </div>
                     </div>
                   </div>
 
                   <div class="ribbon-hub-node">
-                    <span class="tabular" style="font-size:12px; font-weight:800; color:var(--ink-primary);">${fmtDur(p.layoverMin)} in ${p.hub}</span>
-                    <span style="font-size:11px; font-weight:600; color:${p.isTermChange ? 'var(--tier-high)' : 'var(--ink-secondary)'};">${esc(p.termNote)}</span>
+                    <span class="tabular" style="font-size:12.5px; font-weight:800; color:#0F172A;">${fmtDur(p.layoverMin)} in ${esc(hubCityLabel)}</span>
+                    <span style="font-size:11.5px; font-weight:600; color:${p.isTermChange ? '#C2410C' : '#475569'};">${esc(p.termNote)}</span>
+                    <span class="tabular" style="font-size:11.5px; font-weight:700; color:${sc.backupCount > 0 ? '#047857' : '#B45309'};">${esc(backupHubText)}</span>
                   </div>
 
                   <div class="ribbon-leg right">
                     <div class="ribbon-leg-body">
-                      ${renderAirlineLogo(p.leg2.code, p.leg2.airline, 30)}
-                      <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                      ${renderAirlineLogo(p.leg2.code, p.leg2.airline, 32, 'clean-logo')}
+                      <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
                         <span class="ribbon-times tabular">${p.hub} ${extractHHMM(p.leg2.depLocal)}${nextDayTag} &rarr; ${p.dest} ${extractHHMM(p.leg2.arrLocal)}${nextDayTag}</span>
-                        <span class="ribbon-meta tabular">${esc(p.leg2.code)} &middot; ${esc(p.leg2.airline)} &middot; ${fmtDur(p.leg2.durationMin)}</span>
+                        <span class="ribbon-meta tabular">${esc(p.leg2.code)} &middot; ${fmtDur(p.leg2.durationMin)}${p.leg2.aircraft && p.leg2.aircraft !== '—' ? ` &middot; ${esc(p.leg2.aircraft)}` : ''}</span>
+                        ${sc.al2 ? `<div>${renderAlliancePill(sc.al2)}</div>` : ''}
                       </div>
                     </div>
                   </div>
+                </div>
+
+                <!-- Bottom Metadata Pill Row -->
+                <div class="card-meta-row">
+                  ${bottomPills.join('')}
                 </div>
               </article>
             `;
           }).join('');
         }
 
-        // Unavailable / Below-MCT Drawer
+        // Unavailable / Below-Floor Drawer
         const missed = selectedLeg1 ? (activeData.unavailableByLeg1[selectedLeg1.id] || []) : [];
         if (!missed.length) {
           el.missedDrawer.classList.add('hidden');
         } else {
           el.missedDrawer.classList.remove('hidden');
-          el.missedTitle.textContent = `${missed.length} unavailable / below-MCT ${state.activeHub} ${missed.length === 1 ? 'flight' : 'flights'}`;
+          el.missedTitle.textContent = `${missed.length} unavailable / departed ${state.activeHub} ${missed.length === 1 ? 'flight' : 'flights'}`;
           el.missedBody.innerHTML = missed.map(m => `
             <div class="missed-row tabular">
               <span style="display:inline-flex; align-items:center; gap:6px;">
@@ -3161,7 +5447,7 @@
         }
         el.airlineFilterBar.classList.remove('hidden');
 
-        // Count unique pairs per airline (respecting sameAirlineOnly if active? Show base counts so user can explore freely)
+        const effPref = getEffectivePreferredCarriers();
         const airlineCounts = {};
         const airlineSampleCode = {};
         viablePairs.forEach(p => {
@@ -3175,12 +5461,15 @@
 
         const airlines = Object.keys(airlineCounts).sort();
         const sameCount = viablePairs.filter(p => p.leg1.airline === p.leg2.airline).length;
+        const prefFullCount = effPref.size > 0
+          ? viablePairs.filter(p => p.scoreData && p.scoreData.preferredMatchType === 'full').length
+          : 0;
 
         if (state.selectedAirline !== 'ALL' && !airlines.includes(state.selectedAirline)) {
           state.selectedAirline = 'ALL';
         }
 
-        const isFiltered = state.selectedAirline !== 'ALL' || state.sameAirlineOnly;
+        const isFiltered = state.selectedAirline !== 'ALL' || state.sameAirlineOnly || state.preferredOnly;
         el.btnResetAirlineFilter.classList.toggle('hidden', !isFiltered);
 
         let chipsHtml = `
@@ -3189,6 +5478,15 @@
             <span class="chip-count tabular">${viablePairs.length}</span>
           </button>
         `;
+
+        if (effPref.size > 0) {
+          chipsHtml += `
+            <button type="button" class="airline-chip ${state.preferredOnly ? 'active' : ''}" data-toggle-preferred="1" style="${state.preferredOnly ? 'background-color:#5C2D91; border-color:#5C2D91; color:#FFFFFF;' : 'border-color:#C4B5FD; background-color:#FAF8FF; color:#5C2D91;'}">
+              <span>Preferred Alliance / ZED Only</span>
+              <span class="chip-count tabular">${prefFullCount}</span>
+            </button>
+          `;
+        }
 
         airlines.forEach(name => {
           const active = state.selectedAirline === name;
@@ -3288,6 +5586,9 @@
         }
 
         cardsHtml += saved.map(s => {
+          const leg2Pool = state.flights.filter(f => f.from === s.hub && f.to === s.dest);
+          const baselineMin = direct ? direct.durationMin : minTotal;
+          const liveScore = leg2Pool.length ? scoreConnection(s, leg2Pool, baselineMin) : (s.scoreData || scoreConnection(s, [], baselineMin));
           const l1Pct = (s.leg1.durationMin / maxScale) * 100;
           const layPct = (s.layoverMin / maxScale) * 100;
           const l2Pct = (s.leg2.durationMin / maxScale) * 100;
@@ -3298,8 +5599,13 @@
             <article class="card compare-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span class="tier-pill tier-${s.tier} tabular">${s.tierLabel}</span>
+                  <span class="score-pill-btn tabular" style="cursor:default; min-height:26px; padding:2px 9px; background-color:${esc(liveScore.tier.pillBg || liveScore.tier.color)}; color:#FFFFFF;">
+                    ${scorePillIconSvg(liveScore.tier.icon)}
+                    <span class="score-num">${liveScore.total}</span>
+                    <span>&middot; ${esc(liveScore.tier.label)}</span>
+                  </span>
                   ${isFastest ? `<span class="tier-pill tier-low">Fastest 1-Stop</span>` : ''}
+                  ${(liveScore.hardGates || []).map(g => `<span class="gate-pill ${esc(g.severity)}">${esc(g.badge)}</span>`).join('')}
                 </div>
                 <button type="button" class="mini-pill-btn" data-remove-compare="${esc(s.id)}" aria-label="Remove route">&times; Remove</button>
               </div>
@@ -3311,9 +5617,10 @@
               </div>
               <div>
                 <div class="metric-row tabular"><span>Route</span><strong>${s.origin} &rarr; ${s.hub} &rarr; ${s.dest}</strong></div>
-                <div class="metric-row"><span>Airlines</span><strong class="compare-airline-inline" style="text-align:right;">${renderAirlineLogo(s.leg1.code, s.leg1.airline, 20, 'chip-logo')}<span>${esc(s.leg1.airline)}</span><span style="opacity:0.5;">+</span>${renderAirlineLogo(s.leg2.code, s.leg2.airline, 20, 'chip-logo')}<span>${esc(s.leg2.airline)}</span></strong></div>
+                <div class="metric-row"><span>Airlines</span><strong class="compare-airline-inline" style="text-align:right;">${renderAirlineLogo(s.leg1.code, s.leg1.airline, 20, 'chip-logo')}<span>${esc(s.leg1.airline)}</span>${renderAlliancePill(liveScore.al1)}<span style="opacity:0.5;">+</span>${renderAirlineLogo(s.leg2.code, s.leg2.airline, 20, 'chip-logo')}<span>${esc(s.leg2.airline)}</span>${renderAlliancePill(liveScore.al2)}</strong></div>
+                <div class="metric-row tabular"><span>Plan B Backups</span><strong style="color:${liveScore.backupCount > 0 ? '#047857' : '#B45309'};">${liveScore.backupCount > 0 ? `+${liveScore.backupCount} later today` : 'Last flight today'}</strong></div>
                 <div class="metric-row tabular"><span>Flying Time</span><strong>${fmtDur(s.flyingMin)}</strong></div>
-                <div class="metric-row tabular"><span>Layover (${s.hub})</span><strong>${fmtDur(s.layoverMin)}</strong></div>
+                <div class="metric-row tabular"><span>Layover (${s.hub})</span><strong>${fmtDur(s.layoverMin)} (Eff. MCT ${liveScore.effectiveMct}m)</strong></div>
                 <div class="metric-row tabular"><span>Terminal</span><strong>${esc(s.termNote)}</strong></div>
                 <div class="metric-row tabular"><span>Delta vs Direct</span><strong style="color:var(--brand-accent-text);">${delta != null ? `+${fmtDur(delta)}` : 'N/A'}</strong></div>
               </div>
@@ -3346,12 +5653,20 @@
           }).join('');
         }
 
-        el.mctRefGrid.innerHTML = Object.entries(AIRPORT_MCT).map(([code, mins]) => `
-          <div class="mct-chip">
-            <span>${code}</span>
-            <span style="color:var(--action-primary);">${mins}m</span>
-          </div>
-        `).join('');
+        const hubEntries = (HUBS_DB && HUBS_DB.byIata && Object.keys(HUBS_DB.byIata).length)
+          ? Object.values(HUBS_DB.byIata).slice(0, 24).map(h => `
+              <div class="mct-chip" title="${esc(h.notes || h.name)}">
+                <span>${esc(h.iata)}</span>
+                <span style="color:var(--action-primary);">${h.mctMin}m (+${h.nonRevAddMin}m)</span>
+              </div>
+            `).join('')
+          : Object.entries(AIRPORT_MCT).map(([code, mins]) => `
+              <div class="mct-chip">
+                <span>${code}</span>
+                <span style="color:var(--action-primary);">${mins}m</span>
+              </div>
+            `).join('');
+        el.mctRefGrid.innerHTML = hubEntries;
       }
 
       function switchTab(tab) {
@@ -3377,6 +5692,95 @@
 
       el.btnBrandHome.addEventListener('click', () => switchTab('explore'));
       el.btnStatusPill.addEventListener('click', () => switchTab('backend'));
+      el.btnOpenProfile.addEventListener('click', openProfileDrawer);
+      el.btnPromptOpenProfile.addEventListener('click', openProfileDrawer);
+      el.btnCloseProfile.addEventListener('click', closeProfileDrawer);
+      el.btnDoneProfile.addEventListener('click', closeProfileDrawer);
+      el.profileBackdrop.addEventListener('click', (e) => {
+        if (e.target === el.profileBackdrop) closeProfileDrawer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && el.profileBackdrop.classList.contains('open')) closeProfileDrawer();
+      });
+
+      // Profile Drawer Controls (all instant client-side recalculations, 0 API calls)
+      document.querySelectorAll('[data-ticket-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.profile.ticketMode = btn.dataset.ticketMode === 'protected' ? 'protected' : 'nonrev';
+          onProfileChanged();
+        });
+      });
+
+      el.selectPrimaryPassport.addEventListener('change', () => {
+        state.profile.primaryPassport = el.selectPrimaryPassport.value;
+        onProfileChanged();
+      });
+
+      el.selectDualPassport.addEventListener('change', () => {
+        state.profile.dualPassport = el.selectDualPassport.value;
+        onProfileChanged();
+      });
+
+      el.profileCredentialsGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cred-id]');
+        if (!btn) return;
+        const id = btn.dataset.credId;
+        const idx = state.profile.activeCredentials.indexOf(id);
+        if (idx >= 0) state.profile.activeCredentials.splice(idx, 1);
+        else state.profile.activeCredentials.push(id);
+        onProfileChanged();
+      });
+
+      el.profileAlliancesGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-alliance-id]');
+        if (!btn) return;
+        const id = btn.dataset.allianceId;
+        const idx = state.profile.preferredAlliances.indexOf(id);
+        if (idx >= 0) state.profile.preferredAlliances.splice(idx, 1);
+        else state.profile.preferredAlliances.push(id);
+        onProfileChanged();
+      });
+
+      el.inputPreferredZed.addEventListener('input', () => {
+        const raw = el.inputPreferredZed.value.toUpperCase().split(/[\s,;]+/);
+        const unique = [...new Set(raw.map(s => s.trim()).filter(s => /^[A-Z0-9]{2}$/.test(s)))];
+        state.profile.preferredZedCarriers = unique;
+        onProfileChanged();
+      });
+
+      el.btnResetProfile.addEventListener('click', () => {
+        state.profile = defaultBlankProfile();
+        el.inputPreferredZed.value = '';
+        onProfileChanged();
+      });
+
+      // Nearby Escape Mode Events (opt-in fetch, 0-unit radius re-filter)
+      el.sectionNearbyEscape.addEventListener('click', (e) => {
+        const radBtn = e.target.closest('[data-escape-radius]');
+        if (radBtn) {
+          state.nearbyEscape.radiusKm = Number(radBtn.dataset.escapeRadius) || 350;
+          renderNearbyEscapeSection();
+          return;
+        }
+        const trigBtn = e.target.closest('[data-trigger-escape]');
+        if (trigBtn) {
+          fetchNearbyEscapes();
+          return;
+        }
+        const sampleBtn = e.target.closest('[data-sample-escape]');
+        if (sampleBtn) {
+          const [orig, dest] = sampleBtn.dataset.sampleEscape.split(':');
+          state.nearbyEscape.sampleOverride = { origin: orig, dest };
+          state.nearbyEscape.loadedKey = null;
+          fetchNearbyEscapes();
+          return;
+        }
+        if (e.target.closest('[data-clear-sample-escape]')) {
+          state.nearbyEscape.sampleOverride = null;
+          state.nearbyEscape.loadedKey = null;
+          fetchNearbyEscapes();
+        }
+      });
 
       [el.inputOrigin, el.inputDest, el.inputHub1, el.inputHub2].forEach(inp => {
         inp.addEventListener('input', () => {
@@ -3428,6 +5832,12 @@
 
       // Section B: Airline Filter Bar
       el.airlineChipsRow.addEventListener('click', (e) => {
+        const prefBtn = e.target.closest('[data-toggle-preferred]');
+        if (prefBtn) {
+          state.preferredOnly = !state.preferredOnly;
+          renderSectionB();
+          return;
+        }
         const airBtn = e.target.closest('[data-airline]');
         if (airBtn) {
           state.selectedAirline = airBtn.dataset.airline;
@@ -3453,6 +5863,7 @@
         state.selectedAirline = 'ALL';
         state.legMatch = 'any';
         state.sameAirlineOnly = false;
+        state.preferredOnly = false;
         renderSectionB();
       }
 
@@ -3476,6 +5887,14 @@
       el.onwardList.addEventListener('click', (e) => {
         if (e.target.closest('[data-reset-airline]')) {
           resetAirlineFilter();
+          return;
+        }
+        const scoreBtn = e.target.closest('[data-toggle-score]');
+        if (scoreBtn) {
+          const sid = scoreBtn.dataset.toggleScore;
+          if (state.expandedScoreIds.has(sid)) state.expandedScoreIds.delete(sid);
+          else state.expandedScoreIds.add(sid);
+          renderSectionB();
           return;
         }
         const saveBtn = e.target.closest('[data-toggle-save]');
@@ -3567,11 +5986,13 @@
       // 13. BOOT (STRICTLY ZERO PAID API CALLS ON LOAD)
       // =========================================================================
       el.inputDate.value = state.date;
+      el.selectSort.value = state.sortBy;
       syncIdleStatus();
+      syncProfileUI();
       validateForm();
       updateCompareBadges();
       renderBackendTab();
-      loadAirlinesDb();
+      loadStaticDatabases();
     })();
   </script>
 </body>
