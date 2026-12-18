@@ -824,6 +824,64 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Airline SVG Logo Badges (Ocean & Coral Harmonized) */
+    .airline-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: var(--radius-xs);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      vertical-align: middle;
+    }
+
+    .airline-logo-box img {
+      display: block;
+      object-fit: contain;
+    }
+
+    .airline-logo-box.hero-logo {
+      border-radius: var(--radius-sm);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .airline-logo-box.chip-logo {
+      border-radius: 5px;
+      border-color: rgba(22, 32, 46, 0.1);
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .ribbon-leg-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .ribbon-leg.right .ribbon-leg-body {
+        flex-direction: row-reverse;
+      }
+    }
+
+    .compare-airline-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .mini-pill-btn.active {
@@ -2090,6 +2148,156 @@
       }
 
       // =========================================================================
+      // 4B. AIRLINES.JSON LOADER & MULTI-TIER SVG LOGO RENDERER
+      // =========================================================================
+      let AIRLINES_DB = {};
+
+      function makeInlineSvgBadge(iata, name, bg = '#334155', fg = '#FFFFFF') {
+        const code = (iata || '??').slice(0, 2).toUpperCase();
+        const safeName = String(name || code).replace(/["<>]/g, '');
+        const stroke = fg.toUpperCase() === '#FFFFFF' ? '#FFFFFF' : '#000000';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="${safeName}"><rect width="40" height="40" rx="10" fill="${bg}"/><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="${stroke}" stroke-opacity="0.16"/><text x="20" y="25.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700" letter-spacing="0.4" fill="${fg}">${code}</text></svg>`;
+      }
+
+      function makeBuiltinAirline(iata, icao, name, shortName, alliance, primaryColor, textColor, slug) {
+        return {
+          iata,
+          icao,
+          name,
+          shortName,
+          alliance,
+          primaryColor,
+          textColor,
+          slug,
+          svg: {
+            icon: `https://soaringsymbols.org/api/airlines/${iata}/icon.svg`,
+            logo: `https://soaringsymbols.org/api/airlines/${iata}/logo.svg?viewbox=auto`,
+            cdnIcon: `https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/${slug}/icon.svg`,
+            fallbackBadge: makeInlineSvgBadge(iata, name, primaryColor, textColor)
+          }
+        };
+      }
+
+      const BUILTIN_AIRLINES = {
+        QR: makeBuiltinAirline('QR', 'QTR', 'Qatar Airways', 'Qatar', 'oneworld', '#5C0632', '#FFFFFF', 'qatar-airways'),
+        BA: makeBuiltinAirline('BA', 'BAW', 'British Airways', 'British Airways', 'oneworld', '#075AAA', '#FFFFFF', 'british-airways'),
+        IB: makeBuiltinAirline('IB', 'IBE', 'Iberia', 'Iberia', 'oneworld', '#D7192D', '#FFFFFF', 'iberia'),
+        AA: makeBuiltinAirline('AA', 'AAL', 'American Airlines', 'American', 'oneworld', '#0078D2', '#FFFFFF', 'american-airlines'),
+        AF: makeBuiltinAirline('AF', 'AFR', 'Air France', 'Air France', 'SkyTeam', '#002157', '#FFFFFF', 'air-france'),
+        KL: makeBuiltinAirline('KL', 'KLM', 'KLM Royal Dutch Airlines', 'KLM', 'SkyTeam', '#00A1DE', '#FFFFFF', 'klm'),
+        LH: makeBuiltinAirline('LH', 'DLH', 'Lufthansa', 'Lufthansa', 'Star Alliance', '#05164D', '#FFFFFF', 'lufthansa'),
+        EK: makeBuiltinAirline('EK', 'UAE', 'Emirates', 'Emirates', null, '#D71920', '#FFFFFF', 'emirates'),
+        EY: makeBuiltinAirline('EY', 'ETD', 'Etihad Airways', 'Etihad', null, '#BD8B13', '#FFFFFF', 'etihad-airways'),
+        TK: makeBuiltinAirline('TK', 'THY', 'Turkish Airlines', 'Turkish', 'Star Alliance', '#C70A0C', '#FFFFFF', 'turkish-airlines'),
+        DL: makeBuiltinAirline('DL', 'DAL', 'Delta Air Lines', 'Delta', 'SkyTeam', '#003366', '#FFFFFF', 'delta-air-lines'),
+        UA: makeBuiltinAirline('UA', 'UAL', 'United Airlines', 'United', 'Star Alliance', '#002244', '#FFFFFF', 'united-airlines'),
+        AC: makeBuiltinAirline('AC', 'ACA', 'Air Canada', 'Air Canada', 'Star Alliance', '#F01428', '#FFFFFF', 'air-canada'),
+        EI: makeBuiltinAirline('EI', 'EIN', 'Aer Lingus', 'Aer Lingus', null, '#006272', '#FFFFFF', 'aer-lingus'),
+        VY: makeBuiltinAirline('VY', 'VLG', 'Vueling', 'Vueling', null, '#FFCC00', '#111827', 'vueling'),
+        LX: makeBuiltinAirline('LX', 'SWR', 'Swiss International Air Lines', 'SWISS', 'Star Alliance', '#E2001A', '#FFFFFF', 'swiss-international-air-lines'),
+        SQ: makeBuiltinAirline('SQ', 'SIA', 'Singapore Airlines', 'Singapore', 'Star Alliance', '#F99F1C', '#111827', 'singapore-airlines'),
+        CX: makeBuiltinAirline('CX', 'CPA', 'Cathay Pacific', 'Cathay', 'oneworld', '#006564', '#FFFFFF', 'cathay-pacific'),
+        QF: makeBuiltinAirline('QF', 'QFA', 'Qantas', 'Qantas', 'oneworld', '#E40000', '#FFFFFF', 'qantas'),
+        AY: makeBuiltinAirline('AY', 'FIN', 'Finnair', 'Finnair', 'oneworld', '#0B1560', '#FFFFFF', 'finnair'),
+        VS: makeBuiltinAirline('VS', 'VIR', 'Virgin Atlantic', 'Virgin Atlantic', 'SkyTeam', '#E10A0A', '#FFFFFF', 'virgin-atlantic')
+      };
+
+      async function loadAirlinesDb() {
+        try {
+          const res = await fetch('./airlines.json', { cache: 'default' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (!json || !json.byIata) throw new Error('Invalid airlines.json format');
+          AIRLINES_DB = json.byIata;
+        } catch {
+          AIRLINES_DB = BUILTIN_AIRLINES;
+        }
+
+        if (state.hasResults) {
+          renderResults();
+          if (state.activeTab === 'compare') renderCompareView();
+        }
+      }
+
+      function extractIata(flightCode) {
+        if (!flightCode) return '';
+        const m = String(flightCode).trim().match(/^([A-Z0-9]{2})/i);
+        return m ? m[1].toUpperCase() : '';
+      }
+
+      function getAirlineInfo(flightCode, fallbackName = '') {
+        const iata = extractIata(flightCode);
+        const found = iata ? (AIRLINES_DB[iata] || BUILTIN_AIRLINES[iata]) : null;
+        if (found) return found;
+
+        if (fallbackName) {
+          const norm = String(fallbackName).trim().toLowerCase();
+          const byName = Object.values(AIRLINES_DB).find(a =>
+            (a.name && a.name.toLowerCase() === norm) ||
+            (a.shortName && a.shortName.toLowerCase() === norm)
+          );
+          if (byName) return byName;
+        }
+
+        return {
+          iata: iata || '??',
+          name: fallbackName || iata || 'Unknown Airline',
+          shortName: fallbackName || iata || 'Airline',
+          primaryColor: '#334155',
+          textColor: '#FFFFFF',
+          svg: {
+            icon: iata ? `https://soaringsymbols.org/api/airlines/${iata}/icon.svg` : '',
+            cdnIcon: '',
+            logo: iata ? `https://soaringsymbols.org/api/airlines/${iata}/logo.svg?viewbox=auto` : '',
+            fallbackBadge: makeInlineSvgBadge(iata || '??', fallbackName || iata, '#334155', '#FFFFFF')
+          }
+        };
+      }
+
+      window.__airlineImgErr = function (img) {
+        const step = parseInt(img.dataset.step || '0', 10);
+        const cdn = img.dataset.cdn || '';
+        const logo = img.dataset.logo || '';
+        const fallback = img.dataset.fallback || '';
+
+        if (step === 0 && cdn) {
+          img.dataset.step = '1';
+          img.src = cdn;
+          return;
+        }
+        if (step <= 1 && logo) {
+          img.dataset.step = '2';
+          img.src = logo;
+          return;
+        }
+        img.onerror = null;
+        img.dataset.step = '3';
+        img.style.padding = '0';
+        img.src = fallback;
+      };
+
+      function renderAirlineLogo(flightCode, fallbackName = '', size = 28, variant = '') {
+        const a = getAirlineInfo(flightCode, fallbackName);
+        const fallbackUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+          (a.svg && a.svg.fallbackBadge) || makeInlineSvgBadge(a.iata, a.name, a.primaryColor, a.textColor)
+        );
+        const iconUrl = (a.svg && a.svg.icon) || '';
+        const cdnUrl = (a.svg && a.svg.cdnIcon) || '';
+        const logoUrl = (a.svg && a.svg.logo) || '';
+        const safeName = esc(a.name || fallbackName || a.iata);
+
+        const startSrc = iconUrl || cdnUrl || logoUrl || fallbackUri;
+        const startStep = iconUrl ? '0' : (cdnUrl ? '1' : (logoUrl ? '2' : '3'));
+        const pad = startStep === '3' ? 0 : Math.max(2, Math.round(size * 0.12));
+        const extraClass = variant ? ` ${variant}` : '';
+        const accentStyle = variant === 'chip-logo'
+          ? ''
+          : `border-bottom:2px solid ${esc(a.primaryColor || '#E3E8EF')};`;
+
+        return `<span class="airline-logo-box${extraClass}" style="width:${size}px;height:${size}px;${accentStyle}" title="${safeName}"><img src="${esc(startSrc)}" alt="${safeName}" width="${size}" height="${size}" loading="lazy" data-step="${startStep}" data-cdn="${esc(cdnUrl)}" data-logo="${esc(logoUrl)}" data-fallback="${esc(fallbackUri)}" style="width:100%;height:100%;padding:${pad}px;" ${startStep === '3' ? '' : 'onerror="window.__airlineImgErr(this)"'} /></span>`;
+      }
+
+      // =========================================================================
       // 5. LOCAL BROWSER CACHE (6-HOUR TTL) & SAVED ROUTES PERSISTENCE
       // =========================================================================
       function readLocalCacheStore() {
@@ -2685,18 +2893,22 @@
         const switcherHtml = state.directFlights.length > 1
           ? `<div class="direct-switcher-pills">${state.directFlights.map(f => `
               <button type="button" class="mini-pill-btn tabular ${f.id === direct.id ? 'active' : ''}" data-pick-direct="${esc(f.id)}">
-                ${esc(f.code)} · ${extractHHMM(f.depLocal)} (${fmtDur(f.durationMin)})
+                ${renderAirlineLogo(f.code, f.airline, 18, 'chip-logo')}
+                <span>${esc(f.code)} · ${extractHHMM(f.depLocal)} (${fmtDur(f.durationMin)})</span>
               </button>`).join('')}</div>`
           : `<span style="font-size:12px; font-weight:600; color:var(--ink-secondary);">Pinned automatically as your benchmark in Compare</span>`;
 
         el.sectionDirect.innerHTML = `
           <div class="card hero-verdict-card">
             <div class="hero-top">
-              <div>
-                <div class="hero-eyebrow tabular">Direct Nonstop Baseline &middot; ${esc(direct.code)}</div>
-                <div class="hero-duration tabular">${fmtDur(direct.durationMin)}</div>
-                <div class="hero-flight-meta tabular">
-                  ${extractHHMM(direct.depLocal)} ${state.origin}${depT ? ` (${depT})` : ''} &rarr; ${extractHHMM(direct.arrLocal)} ${state.dest}${arrT ? ` (${arrT})` : ''} &middot; ${esc(direct.airline)} &middot; ${esc(direct.aircraft)}
+              <div class="hero-identity">
+                ${renderAirlineLogo(direct.code, direct.airline, 42, 'hero-logo')}
+                <div>
+                  <div class="hero-eyebrow tabular">Direct Nonstop Baseline &middot; ${esc(direct.code)}</div>
+                  <div class="hero-duration tabular">${fmtDur(direct.durationMin)}</div>
+                  <div class="hero-flight-meta tabular">
+                    ${extractHHMM(direct.depLocal)} ${state.origin}${depT ? ` (${depT})` : ''} &rarr; ${extractHHMM(direct.arrLocal)} ${state.dest}${arrT ? ` (${arrT})` : ''} &middot; ${esc(direct.airline)} &middot; ${esc(direct.aircraft)}
+                  </div>
                 </div>
               </div>
               <div class="hero-right">
@@ -2783,16 +2995,19 @@
             const arrT = fmtTerm(l1.arrTerminal);
             return `
               <button type="button" class="leg1-card ${isSel ? 'selected' : ''} ${count === 0 ? 'dimmed' : ''}" data-select-leg1="${esc(l1.id)}" aria-pressed="${isSel}">
-                <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
-                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <span class="tabular" style="font-size:13px; font-weight:800;">${esc(l1.code)}</span>
-                    <span style="font-size:12px; font-weight:600; color:var(--ink-secondary);">${esc(l1.airline)}</span>
-                  </div>
-                  <div class="tabular" style="font-size:15px; font-weight:800;">
-                    ${extractHHMM(l1.depLocal)} ${state.origin} &rarr; ${extractHHMM(l1.arrLocal)} ${state.activeHub}
-                  </div>
-                  <div class="tabular" style="font-size:11px; font-weight:600; color:var(--ink-secondary);">
-                    ${fmtDur(l1.durationMin)}${arrT ? ` · Arr ${arrT}` : ''} &middot; ${esc(l1.aircraft)}
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                  ${renderAirlineLogo(l1.code, l1.airline, 32)}
+                  <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="tabular" style="font-size:13px; font-weight:800;">${esc(l1.code)}</span>
+                      <span style="font-size:12px; font-weight:600; color:var(--ink-secondary);">${esc(l1.airline)}</span>
+                    </div>
+                    <div class="tabular" style="font-size:15px; font-weight:800;">
+                      ${extractHHMM(l1.depLocal)} ${state.origin} &rarr; ${extractHHMM(l1.arrLocal)} ${state.activeHub}
+                    </div>
+                    <div class="tabular" style="font-size:11px; font-weight:600; color:var(--ink-secondary);">
+                      ${fmtDur(l1.durationMin)}${arrT ? ` · Arr ${arrT}` : ''} &middot; ${esc(l1.aircraft)}
+                    </div>
                   </div>
                 </div>
                 <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
@@ -2889,8 +3104,13 @@
                 <!-- 3-Stage Flight Ribbon -->
                 <div class="ribbon-grid">
                   <div class="ribbon-leg">
-                    <span class="ribbon-times tabular">${p.origin} ${extractHHMM(p.leg1.depLocal)} &rarr; ${p.hub} ${extractHHMM(p.leg1.arrLocal)}</span>
-                    <span class="ribbon-meta tabular">${esc(p.leg1.code)} &middot; ${esc(p.leg1.airline)} &middot; ${fmtDur(p.leg1.durationMin)}</span>
+                    <div class="ribbon-leg-body">
+                      ${renderAirlineLogo(p.leg1.code, p.leg1.airline, 30)}
+                      <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                        <span class="ribbon-times tabular">${p.origin} ${extractHHMM(p.leg1.depLocal)} &rarr; ${p.hub} ${extractHHMM(p.leg1.arrLocal)}</span>
+                        <span class="ribbon-meta tabular">${esc(p.leg1.code)} &middot; ${esc(p.leg1.airline)} &middot; ${fmtDur(p.leg1.durationMin)}</span>
+                      </div>
+                    </div>
                   </div>
 
                   <div class="ribbon-hub-node">
@@ -2899,8 +3119,13 @@
                   </div>
 
                   <div class="ribbon-leg right">
-                    <span class="ribbon-times tabular">${p.hub} ${extractHHMM(p.leg2.depLocal)}${nextDayTag} &rarr; ${p.dest} ${extractHHMM(p.leg2.arrLocal)}${nextDayTag}</span>
-                    <span class="ribbon-meta tabular">${esc(p.leg2.code)} &middot; ${esc(p.leg2.airline)} &middot; ${fmtDur(p.leg2.durationMin)}</span>
+                    <div class="ribbon-leg-body">
+                      ${renderAirlineLogo(p.leg2.code, p.leg2.airline, 30)}
+                      <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                        <span class="ribbon-times tabular">${p.hub} ${extractHHMM(p.leg2.depLocal)}${nextDayTag} &rarr; ${p.dest} ${extractHHMM(p.leg2.arrLocal)}${nextDayTag}</span>
+                        <span class="ribbon-meta tabular">${esc(p.leg2.code)} &middot; ${esc(p.leg2.airline)} &middot; ${fmtDur(p.leg2.durationMin)}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -2917,7 +3142,10 @@
           el.missedTitle.textContent = `${missed.length} unavailable / below-MCT ${state.activeHub} ${missed.length === 1 ? 'flight' : 'flights'}`;
           el.missedBody.innerHTML = missed.map(m => `
             <div class="missed-row tabular">
-              <span><strong>${esc(m.leg2.code)}</strong> ${esc(m.leg2.airline)} &middot; Dep ${extractHHMM(m.leg2.depLocal)}</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;">
+                ${renderAirlineLogo(m.leg2.code, m.leg2.airline, 20, 'chip-logo')}
+                <span><strong>${esc(m.leg2.code)}</strong> ${esc(m.leg2.airline)} &middot; Dep ${extractHHMM(m.leg2.depLocal)}</span>
+              </span>
               <span style="color:var(--tier-high); font-weight:700;">${esc(m.reason)}</span>
             </div>
           `).join('');
@@ -2935,11 +3163,14 @@
 
         // Count unique pairs per airline (respecting sameAirlineOnly if active? Show base counts so user can explore freely)
         const airlineCounts = {};
+        const airlineSampleCode = {};
         viablePairs.forEach(p => {
           const a1 = p.leg1.airline;
           const a2 = p.leg2.airline;
           airlineCounts[a1] = (airlineCounts[a1] || 0) + 1;
+          if (!airlineSampleCode[a1]) airlineSampleCode[a1] = p.leg1.code;
           if (a2 !== a1) airlineCounts[a2] = (airlineCounts[a2] || 0) + 1;
+          if (!airlineSampleCode[a2]) airlineSampleCode[a2] = p.leg2.code;
         });
 
         const airlines = Object.keys(airlineCounts).sort();
@@ -2963,6 +3194,7 @@
           const active = state.selectedAirline === name;
           chipsHtml += `
             <button type="button" class="airline-chip ${active ? 'active' : ''}" data-airline="${esc(name)}">
+              ${renderAirlineLogo(airlineSampleCode[name] || '', name, 18, 'chip-logo')}
               <span>${esc(name)}</span>
               <span class="chip-count tabular">${airlineCounts[name]}</span>
             </button>
@@ -3046,7 +3278,7 @@
               </div>
               <div>
                 <div class="metric-row tabular"><span>Route</span><strong>${state.origin} &rarr; ${state.dest}</strong></div>
-                <div class="metric-row tabular"><span>Airline</span><strong>${esc(direct.airline)}</strong></div>
+                <div class="metric-row tabular"><span>Airline</span><strong class="compare-airline-inline">${renderAirlineLogo(direct.code, direct.airline, 22, 'chip-logo')}<span>${esc(direct.airline)}</span></strong></div>
                 <div class="metric-row tabular"><span>Flying Time</span><strong>${fmtDur(direct.durationMin)}</strong></div>
                 <div class="metric-row tabular"><span>Layover</span><strong>0m (Nonstop)</strong></div>
                 <div class="metric-row tabular"><span>Delta vs Direct</span><strong style="color:var(--tier-low);">Baseline</strong></div>
@@ -3079,7 +3311,7 @@
               </div>
               <div>
                 <div class="metric-row tabular"><span>Route</span><strong>${s.origin} &rarr; ${s.hub} &rarr; ${s.dest}</strong></div>
-                <div class="metric-row"><span>Airlines</span><strong style="text-align:right;">${esc(s.leg1.airline)} + ${esc(s.leg2.airline)}</strong></div>
+                <div class="metric-row"><span>Airlines</span><strong class="compare-airline-inline" style="text-align:right;">${renderAirlineLogo(s.leg1.code, s.leg1.airline, 20, 'chip-logo')}<span>${esc(s.leg1.airline)}</span><span style="opacity:0.5;">+</span>${renderAirlineLogo(s.leg2.code, s.leg2.airline, 20, 'chip-logo')}<span>${esc(s.leg2.airline)}</span></strong></div>
                 <div class="metric-row tabular"><span>Flying Time</span><strong>${fmtDur(s.flyingMin)}</strong></div>
                 <div class="metric-row tabular"><span>Layover (${s.hub})</span><strong>${fmtDur(s.layoverMin)}</strong></div>
                 <div class="metric-row tabular"><span>Terminal</span><strong>${esc(s.termNote)}</strong></div>
@@ -3332,13 +3564,14 @@
       });
 
       // =========================================================================
-      // 13. BOOT (STRICTLY ZERO API CALLS ON LOAD)
+      // 13. BOOT (STRICTLY ZERO PAID API CALLS ON LOAD)
       // =========================================================================
       el.inputDate.value = state.date;
       syncIdleStatus();
       validateForm();
       updateCompareBadges();
       renderBackendTab();
+      loadAirlinesDb();
     })();
   </script>
 </body>
