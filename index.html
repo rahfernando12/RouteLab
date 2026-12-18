@@ -1134,7 +1134,7 @@
     .leg1-card {
       width: 100%;
       text-align: left;
-      padding: 14px;
+      padding: 13px 14px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-hairline);
       background-color: var(--surface-canvas);
@@ -1142,12 +1142,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       transition: all 150ms var(--ease);
+    }
+
+    .leg1-card.rank-1 {
+      border-left: 3.5px solid #F59E0B;
     }
 
     .leg1-card:hover {
       border-color: var(--action-primary);
+    }
+
+    .leg1-card.rank-1:hover {
+      border-left-color: #F59E0B;
     }
 
     .leg1-card.selected {
@@ -1156,8 +1164,99 @@
       box-shadow: var(--shadow-card);
     }
 
+    .leg1-card.rank-1.selected {
+      border-left: 4px solid #F59E0B;
+    }
+
     .leg1-card.dimmed {
-      opacity: 0.58;
+      opacity: 0.68;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .rank-badge.r1 {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    .rank-badge.r2 {
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #94A3B8;
+    }
+
+    .rank-badge.r3 {
+      background-color: #FFEDD5;
+      color: #9A3412;
+      border: 1px solid #FB923C;
+    }
+
+    .leg1-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .leg1-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.25;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+    }
+
+    .leg1-match-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .nextday-inline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .auto-nextday-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: #EDF7FE;
+      border: 1px solid #BAE6FD;
+      color: #0369A1;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .radio-dot {
@@ -2547,14 +2646,11 @@
       </section>
 
       <!-- RESULTS WORKSPACE -->
-      <div id="resultsWorkspace" class="hidden" style="display:flex; flex-direction:column; gap:22px;">
+      <div id="resultsWorkspace" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
 
-        <!-- Data Provenance Strip -->
-        <div id="provenanceStrip" class="provenance-strip tabular"></div>
-
-        <!-- Non-blocking Passport Prompt (shown when profile has no passport set) -->
+        <!-- Non-blocking Passport Prompt (shown only when profile has no passport set) -->
         <div id="passportPromptBar" class="passport-prompt-bar hidden">
-          <span>Set passport in Profile for visa &amp; e-Gate checks (currently scored neutrally at 7/10).</span>
+          <span>Set passport in Profile for visa &amp; e-Gate checks</span>
           <button type="button" class="mini-pill-btn" id="btnPromptOpenProfile" style="background:var(--surface-canvas); border-color:var(--action-primary); color:var(--action-primary);">Open Profile</button>
         </div>
 
@@ -2565,10 +2661,19 @@
         <section aria-label="Nearby Escape Mode" id="sectionNearbyEscape" class="card nearby-escape-card"></section>
 
         <!-- SECTION B: 1-STOP HUB EXPLORER -->
-        <section id="sectionHubs" aria-label="1-Stop Hub Explorer" style="display:flex; flex-direction:column; gap:16px;">
+        <section id="sectionHubs" aria-label="1-Stop Hub Explorer" style="display:flex; flex-direction:column; gap:14px;">
           <div class="section-header-row">
             <h2 class="section-title">1-Stop Hub Explorer</h2>
             <div class="hub-pills-row" id="hubPillsRow" role="tablist"></div>
+          </div>
+
+          <!-- Next-Day Hub Departures Toggle Bar -->
+          <div class="nextday-inline-bar">
+            <label class="checkbox-label" style="margin:0; font-size:12.5px;">
+              <input type="checkbox" id="checkNextDayResults" />
+              <span>Include next-day hub departures for overnight connections</span>
+            </label>
+            <span id="autoNextDayHint" class="auto-nextday-hint hidden">Auto-enabled for next-day connections</span>
           </div>
 
           <!-- 1-Stop Airline Filter Bar -->
@@ -2693,7 +2798,13 @@
         </div>
       </div>
 
-      <!-- Card 3: Airport MCT Reference -->
+      <!-- Card 3: Diagnostics & Loaded Datasets (Relocated from Explore View) -->
+      <div class="card" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
+        <h3 style="margin:0; font-size:15px; font-weight:800;">Telemetry &amp; Loaded Datasets</h3>
+        <div id="backendDiagnosticsGrid" class="mct-grid tabular" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));"></div>
+      </div>
+
+      <!-- Card 4: Airport MCT Reference -->
       <div class="card" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
         <h3 style="margin:0; font-size:15px; font-weight:800;">Airport Minimum Connection Times (MCT)</h3>
         <div class="mct-grid tabular" id="mctRefGrid"></div>
@@ -2930,6 +3041,9 @@
         hub2: '',
         date: getTomorrowISO(),
         includeNextDay: false,
+        nextDayAutoEnabled: false,
+        userManuallyDisabledNextDay: false,
+        nextDayLoadedHubs: new Set(),
         forceRefresh: false,
         isLoading: false,
         hasResults: false,
@@ -3013,13 +3127,14 @@
         standbyCard: document.getElementById('standbyCard'),
         btnLoadSample: document.getElementById('btnLoadSample'),
         resultsWorkspace: document.getElementById('resultsWorkspace'),
-        provenanceStrip: document.getElementById('provenanceStrip'),
         passportPromptBar: document.getElementById('passportPromptBar'),
         btnPromptOpenProfile: document.getElementById('btnPromptOpenProfile'),
         sectionDirect: document.getElementById('sectionDirect'),
         sectionNearbyEscape: document.getElementById('sectionNearbyEscape'),
         sectionHubs: document.getElementById('sectionHubs'),
         hubPillsRow: document.getElementById('hubPillsRow'),
+        checkNextDayResults: document.getElementById('checkNextDayResults'),
+        autoNextDayHint: document.getElementById('autoNextDayHint'),
         airlineFilterBar: document.getElementById('airlineFilterBar'),
         btnResetAirlineFilter: document.getElementById('btnResetAirlineFilter'),
         airlineChipsRow: document.getElementById('airlineChipsRow'),
@@ -3050,6 +3165,7 @@
         switchForceRefresh: document.getElementById('switchForceRefresh'),
         btnClearBrowserCache: document.getElementById('btnClearBrowserCache'),
         browserCacheList: document.getElementById('browserCacheList'),
+        backendDiagnosticsGrid: document.getElementById('backendDiagnosticsGrid'),
         mctRefGrid: document.getElementById('mctRefGrid'),
 
         profileBackdrop: document.getElementById('profileBackdrop'),
@@ -3686,6 +3802,7 @@
         ['DOH', 'LHR', 'BA 122', 'British Airways', '02:10', 475, 'T1', 'T5', 'Boeing 787-9'],
         ['DOH', 'LHR', 'QR 3', 'Qatar Airways', '07:55', 475, 'T1', 'T4', 'Boeing 777-300ER'],
         ['DOH', 'LHR', 'QR 7', 'Qatar Airways', '12:15', 475, 'T1', 'T4', 'Airbus A350-1000'],
+        ['DOH', 'LHR', 'QR 9', 'Qatar Airways', '18:30', 475, 'T1', 'T4', 'Airbus A350-900'],
         // Leg 2: LHR -> MIA
         ['LHR', 'MIA', 'BA 207', 'British Airways', '09:45', 580, 'T5', 'S', 'Airbus A380-800'],
         ['LHR', 'MIA', 'AA 57', 'American Airlines', '10:15', 580, 'T3', 'N', 'Boeing 777-300ER'],
@@ -4183,7 +4300,14 @@
           .sort((a, b) => (parseUtcMs(a.depUtc) || 0) - (parseUtcMs(b.depUtc) || 0));
 
         const leg2Flights = state.flights
-          .filter(f => f.from === hubCode && f.to === state.dest)
+          .filter(f => {
+            if (f.from !== hubCode || f.to !== state.dest) return false;
+            if (!state.includeNextDay && state.date) {
+              const depDate = extractDatePart(f.depLocal);
+              if (depDate && depDate > state.date) return false;
+            }
+            return true;
+          })
           .sort((a, b) => (parseUtcMs(a.depUtc) || 0) - (parseUtcMs(b.depUtc) || 0));
 
         const viable = [];
@@ -4528,9 +4652,8 @@
             `;
           } else {
             bodyHtml = `
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--ink-secondary);">
+              <div style="font-size:12px; color:var(--ink-secondary);">
                 <span><strong>${escapeAirports.length}</strong> same-country (${esc(origMeta.country)}) escape ${escapeAirports.length === 1 ? 'airport' : 'airports'} within ${ne.radiusKm} km of <strong>${esc(activeOrig)}</strong> with direct flights to <strong>${esc(activeDest)}</strong></span>
-                <span class="tabular" style="font-weight:700;">${esc(ne.cacheNote)}</span>
               </div>
               ${ne.sampleOverride ? `
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -4747,6 +4870,88 @@
         };
       }
 
+      function syncNextDayUI() {
+        el.checkNextDay.checked = Boolean(state.includeNextDay);
+        if (el.checkNextDayResults) el.checkNextDayResults.checked = Boolean(state.includeNextDay);
+        if (el.autoNextDayHint) {
+          el.autoNextDayHint.classList.toggle('hidden', !(state.includeNextDay && state.nextDayAutoEnabled));
+        }
+        validateForm();
+      }
+
+      function mergeUniqueFlights(newFlights) {
+        const seen = new Set(state.flights.map(f => f.id));
+        newFlights.forEach(f => {
+          if (f && f.id && !seen.has(f.id)) {
+            seen.add(f.id);
+            state.flights.push(f);
+          }
+        });
+      }
+
+      async function ensureNextDayForHubs(hubCodes, isAuto = false) {
+        const hubs = (hubCodes || []).filter(Boolean);
+        state.includeNextDay = true;
+        state.nextDayAutoEnabled = Boolean(isAuto);
+        syncNextDayUI();
+
+        const missing = hubs.filter(h => !state.nextDayLoadedHubs.has(h));
+        if (!missing.length) {
+          if (state.hasResults) renderSectionB();
+          return;
+        }
+
+        if (state.dataSource === 'sample' || !state.scriptUrl) {
+          const sampleWithNext = generateSampleFlights(state.date, true);
+          mergeUniqueFlights(sampleWithNext);
+          hubs.forEach(h => state.nextDayLoadedHubs.add(h));
+          if (state.hasResults) renderSectionB();
+          renderBackendTab();
+          return;
+        }
+
+        const nextDate = addDaysISO(state.date, 1);
+        updateStatusPill('fetching', 'Fetching D+1...');
+        try {
+          const results = await Promise.all(
+            missing.map(h => fetchAirportSchedule(h, nextDate, [state.dest]))
+          );
+          let units = 0;
+          const sources = new Set();
+          results.forEach(r => {
+            mergeUniqueFlights(r.flights);
+            units += r.unitsSpent;
+            sources.add(r.cacheSource);
+          });
+          missing.forEach(h => state.nextDayLoadedHubs.add(h));
+          state.sessionUnits += units;
+          if (units > 0 || sources.size) {
+            state.telemetryText = `${state.telemetryText || 'Live AeroDataBox'} + D+1 (${units}u, ${[...sources].join('/')})`;
+          }
+          updateStatusPill('live', 'Live API');
+        } catch (err) {
+          updateStatusPill('error', 'API Error');
+          el.errorText.textContent = `Could not fetch next-day hub schedules: ${err.message}`;
+          el.errorBanner.classList.remove('hidden');
+        } finally {
+          renderBackendTab();
+          if (state.hasResults) renderSectionB();
+        }
+      }
+
+      async function maybeAutoEnableNextDayForHubs(hubs) {
+        if (state.includeNextDay || state.userManuallyDisabledNextDay) return;
+        const validHubs = (hubs || []).filter(Boolean);
+        if (!validHubs.length) return;
+        const hubsWithZeroSameDay = validHubs.filter(h => {
+          const d = computeHubPairs(h);
+          return d.leg1Flights.length > 0 && d.viable.length === 0;
+        });
+        if (hubsWithZeroSameDay.length > 0) {
+          await ensureNextDayForHubs(hubsWithZeroSameDay, true);
+        }
+      }
+
       async function mapRoutes() {
         el.errorBanner.classList.add('hidden');
         if (!validateForm()) return;
@@ -4757,6 +4962,9 @@
         state.hub2 = el.inputHub2.value.trim().toUpperCase();
         state.date = el.inputDate.value || getTomorrowISO();
         state.includeNextDay = el.checkNextDay.checked;
+        state.nextDayAutoEnabled = false;
+        state.userManuallyDisabledNextDay = false;
+        state.nextDayLoadedHubs = new Set();
         state.selectedAirline = 'ALL';
         state.legMatch = 'any';
         state.sameAirlineOnly = false;
@@ -4771,17 +4979,20 @@
 
         const hubs = [state.hub1, state.hub2].filter(Boolean);
         state.activeHub = hubs[0] || null;
+        syncNextDayUI();
 
         // Offline Demo Mode if no live URL
         if (!state.scriptUrl) {
           state.dataSource = 'sample';
           state.flights = generateSampleFlights(state.date, state.includeNextDay);
+          if (state.includeNextDay) hubs.forEach(h => state.nextDayLoadedHubs.add(h));
           state.telemetryText = `Offline Demo Sample · 0 units · ${state.date}`;
           finalizeResults();
+          await maybeAutoEnableNextDayForHubs(hubs);
           return;
         }
 
-        // Live AeroDataBox v2 Mode
+        // Live AeroDataBox v3 Mode
         state.isLoading = true;
         validateForm();
         updateStatusPill('fetching', 'Fetching...');
@@ -4798,6 +5009,7 @@
             calls.push(fetchAirportSchedule(h, state.date, [state.dest]));
             if (state.includeNextDay) {
               calls.push(fetchAirportSchedule(h, nextDate, [state.dest]));
+              state.nextDayLoadedHubs.add(h);
             }
           });
 
@@ -4827,6 +5039,7 @@
 
           updateStatusPill('live', 'Live API');
           finalizeResults();
+          await maybeAutoEnableNextDayForHubs(hubs);
         } catch (err) {
           updateStatusPill('error', 'API Error');
           el.errorText.textContent = `Could not fetch live schedules: ${err.message}`;
@@ -4854,6 +5067,9 @@
         state.hub2 = 'BCN';
         state.date = el.inputDate.value || getTomorrowISO();
         state.includeNextDay = false;
+        state.nextDayAutoEnabled = false;
+        state.userManuallyDisabledNextDay = false;
+        state.nextDayLoadedHubs = new Set();
         state.activeHub = 'LHR';
         state.selectedAirline = 'ALL';
         state.legMatch = 'any';
@@ -4870,8 +5086,9 @@
         state.flights = generateSampleFlights(state.date, false);
         state.telemetryText = `Offline Demo Sample · 0 units · ${state.date}`;
 
-        validateForm();
+        syncNextDayUI();
         finalizeResults();
+        maybeAutoEnableNextDayForHubs(['LHR', 'BCN']);
       }
 
       function resetToStandby() {
@@ -4886,6 +5103,10 @@
         state.dest = '';
         state.hub1 = '';
         state.hub2 = '';
+        state.includeNextDay = false;
+        state.nextDayAutoEnabled = false;
+        state.userManuallyDisabledNextDay = false;
+        state.nextDayLoadedHubs = new Set();
         state.hasResults = false;
         state.flights = [];
         state.directFlights = [];
@@ -4895,6 +5116,7 @@
         state.nearbyEscape.arrivals = [];
         state.nearbyEscape.sampleOverride = null;
         syncProfileUI();
+        syncNextDayUI();
 
         el.resultsWorkspace.classList.add('hidden');
         el.btnResetRoute.classList.add('hidden');
@@ -4929,15 +5151,12 @@
       // 10. RENDER RESULTS (SECTION A + NEARBY ESCAPE + SECTION B)
       // =========================================================================
       function renderResults() {
-        const modeLabel = state.profile.ticketMode === 'protected' ? 'Protected Ticket' : 'Non-Rev / Separate';
-        el.provenanceStrip.innerHTML = `
-          <span>${esc(state.telemetryText)} &middot; <strong>${modeLabel}</strong></span>
-          <span style="color:var(--action-primary); font-weight:800;">${state.origin} &rarr; ${state.dest}</span>
-        `;
         syncProfileUI();
+        syncNextDayUI();
         renderSectionA();
         renderNearbyEscapeSection();
         renderSectionB();
+        renderBackendTab();
       }
 
       function renderSectionA() {
@@ -5168,33 +5387,62 @@
         const filteredPairs = activeData.viable.filter(matchesAirlineFilter);
         const filterIsActive = state.selectedAirline !== 'ALL' || state.sameAirlineOnly || state.preferredOnly;
 
-        // Count matching onward flights & top score per Leg 1
+        // Compute per-Leg-1 ranking metrics: bestScore, matchCount, bestTotalMin
         const matchCountByLeg1 = {};
         const topScoreByLeg1 = {};
+        const bestTotalMinByLeg1 = {};
         filteredPairs.forEach(p => {
-          matchCountByLeg1[p.leg1.id] = (matchCountByLeg1[p.leg1.id] || 0) + 1;
+          const id = p.leg1.id;
+          matchCountByLeg1[id] = (matchCountByLeg1[id] || 0) + 1;
           const s = p.scoreData ? p.scoreData.total : 0;
-          if (topScoreByLeg1[p.leg1.id] == null || s > topScoreByLeg1[p.leg1.id]) {
-            topScoreByLeg1[p.leg1.id] = s;
+          if (topScoreByLeg1[id] == null || s > topScoreByLeg1[id]) {
+            topScoreByLeg1[id] = s;
+          }
+          if (bestTotalMinByLeg1[id] == null || p.totalMin < bestTotalMinByLeg1[id]) {
+            bestTotalMinByLeg1[id] = p.totalMin;
           }
         });
 
-        const visibleLeg1 = filterIsActive
+        const baseLeg1 = filterIsActive
           ? activeData.leg1Flights.filter(l1 => (matchCountByLeg1[l1.id] || 0) > 0)
-          : activeData.leg1Flights;
+          : [...activeData.leg1Flights];
 
-        // Auto-select first Leg 1 with viable matches if current selection is invalid
+        // Rank Step 1 flights: matchCount>0 first -> bestScore desc -> matchCount desc -> bestTotalMin asc
+        const visibleLeg1 = baseLeg1.sort((a, b) => {
+          const ca = matchCountByLeg1[a.id] || 0;
+          const cb = matchCountByLeg1[b.id] || 0;
+          if ((ca > 0) !== (cb > 0)) return cb > 0 ? 1 : -1;
+          if (ca > 0 && cb > 0) {
+            const sa = topScoreByLeg1[a.id] != null ? topScoreByLeg1[a.id] : -1;
+            const sb = topScoreByLeg1[b.id] != null ? topScoreByLeg1[b.id] : -1;
+            if (sb !== sa) return sb - sa;
+            if (cb !== ca) return cb - ca;
+            const ta = bestTotalMinByLeg1[a.id] != null ? bestTotalMinByLeg1[a.id] : 999999;
+            const tb = bestTotalMinByLeg1[b.id] != null ? bestTotalMinByLeg1[b.id] : 999999;
+            if (ta !== tb) return ta - tb;
+          }
+          return (parseUtcMs(a.depUtc) || 0) - (parseUtcMs(b.depUtc) || 0);
+        });
+
+        // Auto-select the 1st ranked Leg 1 option by default when opening a hub
         let selectedLeg1Id = state.selectedLeg1ByHub[state.activeHub];
         if (!visibleLeg1.some(l1 => l1.id === selectedLeg1Id)) {
-          const firstWithMatches = visibleLeg1.find(l1 => (matchCountByLeg1[l1.id] || 0) > 0) || visibleLeg1[0];
-          selectedLeg1Id = firstWithMatches ? firstWithMatches.id : null;
+          const firstRanked = visibleLeg1.find(l1 => (matchCountByLeg1[l1.id] || 0) > 0) || visibleLeg1[0];
+          selectedLeg1Id = firstRanked ? firstRanked.id : null;
           state.selectedLeg1ByHub[state.activeHub] = selectedLeg1Id;
         }
 
-        // Render Step 1 (Leg 1 Selector)
+        function getLeg1ScoreColor(score) {
+          if (score >= 82) return '#059669'; // Seamless - Solid Emerald
+          if (score >= 65) return '#0D9488'; // Smooth - Solid Ocean Teal
+          if (score >= 45) return '#D97706'; // Moderate - Solid Amber
+          return '#DC2626';                  // Inconvenient - Solid Coral/Red
+        }
+
+        // Render Step 1 (Leg 1 Selector — Ranked 1st, 2nd, 3rd + Prominent Score Pill)
         el.step1Eyebrow.textContent = `Step 1 · ${state.origin} → ${state.activeHub} Departures`;
         el.step1Sub.textContent = visibleLeg1.length
-          ? `Select a departure to filter onward ${state.activeHub} → ${state.dest} options.`
+          ? `Ranked by best connection score. Select a departure to inspect ${state.activeHub} → ${state.dest} options.`
           : 'No departure flights match the active airline filter.';
 
         if (!visibleLeg1.length) {
@@ -5204,23 +5452,43 @@
             </div>
           `;
         } else {
+          let rankedPos = 0;
           el.leg1List.innerHTML = visibleLeg1.map(l1 => {
             const count = matchCountByLeg1[l1.id] || 0;
             const topSc = topScoreByLeg1[l1.id];
             const isSel = l1.id === selectedLeg1Id;
             const arrT = fmtTerm(l1.arrTerminal);
             const al1 = getCarrierAlliance(l1.code, l1.airline);
+
+            let rankNum = null;
+            if (count > 0) {
+              rankedPos += 1;
+              if (rankedPos <= 3) rankNum = rankedPos;
+            }
+            const rankLabels = { 1: '1st', 2: '2nd', 3: '3rd' };
+            const rankBadgeHtml = rankNum
+              ? `<span class="rank-badge r${rankNum}">${rankLabels[rankNum]}</span>`
+              : '';
+
+            const rightMetricsHtml = count > 0 && topSc != null
+              ? `
+                <span class="leg1-score-pill" style="background-color:${getLeg1ScoreColor(topSc)};">&#9733; ${topSc}</span>
+                <span class="leg1-match-text tabular">${count} ${count === 1 ? 'match' : 'matches'}</span>
+              `
+              : `<span class="match-badge tabular" style="color:#64748B;">0 matches</span>`;
+
             return `
-              <button type="button" class="leg1-card ${isSel ? 'selected' : ''} ${count === 0 ? 'dimmed' : ''}" data-select-leg1="${esc(l1.id)}" aria-pressed="${isSel}">
+              <button type="button" class="leg1-card ${rankNum === 1 ? 'rank-1' : ''} ${isSel ? 'selected' : ''} ${count === 0 ? 'dimmed' : ''}" data-select-leg1="${esc(l1.id)}" aria-pressed="${isSel}">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                   ${renderAirlineLogo(l1.code, l1.airline, 32)}
                   <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
                     <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                      ${rankBadgeHtml}
                       <span class="tabular" style="font-size:13px; font-weight:800;">${esc(l1.code)}</span>
                       <span style="font-size:12px; font-weight:600; color:var(--ink-secondary);">${esc(l1.airline)}</span>
                       ${renderAlliancePill(al1)}
                     </div>
-                    <div class="tabular" style="font-size:15px; font-weight:800;">
+                    <div class="tabular" style="font-size:14.5px; font-weight:800;">
                       ${extractHHMM(l1.depLocal)} ${state.origin} &rarr; ${extractHHMM(l1.arrLocal)} ${state.activeHub}
                     </div>
                     <div class="tabular" style="font-size:11px; font-weight:600; color:var(--ink-secondary);">
@@ -5228,11 +5496,11 @@
                     </div>
                   </div>
                 </div>
-                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
+                <div class="leg1-right-col">
                   <span class="radio-dot" aria-hidden="true">
                     ${isSel ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
                   </span>
-                  <span class="match-badge tabular">${count} ${count === 1 ? 'match' : 'matches'}${topSc != null ? ` · ★${topSc}` : ''}</span>
+                  ${rightMetricsHtml}
                 </div>
               </button>
             `;
@@ -5653,6 +5921,25 @@
           }).join('');
         }
 
+        if (el.backendDiagnosticsGrid) {
+          const diagRows = [
+            ['API Mode', state.scriptUrl ? 'Live AeroDataBox v3' : 'Demo / Offline Sample'],
+            ['Last Search', state.telemetryText || 'Standby (0 calls)'],
+            ['Nearby Escape', state.nearbyEscape.cacheNote || 'Not queried'],
+            ['Airlines DB', `${Object.keys(AIRLINES_DB || {}).length} carriers`],
+            ['Airports DB', `${Object.keys((AIRPORTS_DB && AIRPORTS_DB.byIata) || {}).length} airports`],
+            ['Hubs DB', `${Object.keys((HUBS_DB && HUBS_DB.byIata) || {}).length} hubs`],
+            ['Passports DB', `${((PASSPORTS_DB && PASSPORTS_DB.passports) || []).length} passports · ${((PASSPORTS_DB && PASSPORTS_DB.activeCredentials) || []).length} creds`],
+            ['Alliances DB', `${Object.keys((ALLIANCES_DB && ALLIANCES_DB.byId) || {}).length} alliances`]
+          ];
+          el.backendDiagnosticsGrid.innerHTML = diagRows.map(([k, v]) => `
+            <div class="mct-chip" style="flex-direction:column; align-items:flex-start; gap:2px;">
+              <span style="font-size:10.5px; text-transform:uppercase; color:var(--ink-muted);">${esc(k)}</span>
+              <span style="font-size:12px; font-weight:700; color:var(--ink-primary); word-break:break-word;">${esc(v)}</span>
+            </div>
+          `).join('');
+        }
+
         const hubEntries = (HUBS_DB && HUBS_DB.byIata && Object.keys(HUBS_DB.byIata).length)
           ? Object.values(HUBS_DB.byIata).slice(0, 24).map(h => `
               <div class="mct-chip" title="${esc(h.notes || h.name)}">
@@ -5804,7 +6091,22 @@
         el.btnToggleOptions.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
       });
 
-      el.checkNextDay.addEventListener('change', validateForm);
+      async function handleManualNextDayToggle(checked) {
+        state.includeNextDay = Boolean(checked);
+        state.nextDayAutoEnabled = false;
+        state.userManuallyDisabledNextDay = !checked;
+        syncNextDayUI();
+        if (!state.hasResults) return;
+        if (checked) {
+          const hubs = [state.hub1, state.hub2].filter(Boolean);
+          await ensureNextDayForHubs(hubs, false);
+        } else {
+          renderSectionB();
+        }
+      }
+
+      el.checkNextDay.addEventListener('change', () => handleManualNextDayToggle(el.checkNextDay.checked));
+      el.checkNextDayResults.addEventListener('change', () => handleManualNextDayToggle(el.checkNextDayResults.checked));
       el.btnMapRoutes.addEventListener('click', mapRoutes);
       el.btnRetryFetch.addEventListener('click', mapRoutes);
       el.btnLoadSample.addEventListener('click', loadOfflineSample);
@@ -5819,15 +6121,17 @@
       });
 
       // Section B: Hub Switcher
-      el.hubPillsRow.addEventListener('click', (e) => {
+      el.hubPillsRow.addEventListener('click', async (e) => {
         const btn = e.target.closest('[data-hub-pill]');
         if (!btn) return;
         state.activeHub = btn.dataset.hubPill;
+        state.userManuallyDisabledNextDay = false;
         state.selectedAirline = 'ALL';
         state.legMatch = 'any';
         state.sameAirlineOnly = false;
         state.missedOpen = false;
         renderSectionB();
+        await maybeAutoEnableNextDayForHubs([state.activeHub]);
       });
 
       // Section B: Airline Filter Bar
@@ -5869,12 +6173,21 @@
 
       el.btnResetAirlineFilter.addEventListener('click', resetAirlineFilter);
 
-      // Step 1: Select Leg 1 Flight
-      el.leg1List.addEventListener('click', (e) => {
+      // Step 1: Select Leg 1 Flight (auto-enables D+1 if 0 same-day onward matches)
+      el.leg1List.addEventListener('click', async (e) => {
         const btn = e.target.closest('[data-select-leg1]');
         if (!btn) return;
-        state.selectedLeg1ByHub[state.activeHub] = btn.dataset.selectLeg1;
+        const clickedId = btn.dataset.selectLeg1;
+        state.selectedLeg1ByHub[state.activeHub] = clickedId;
         state.missedOpen = false;
+        if (!state.includeNextDay && !state.userManuallyDisabledNextDay && state.activeHub) {
+          const hubData = computeHubPairs(state.activeHub);
+          const sameDayMatches = hubData.viable.filter(p => p.leg1.id === clickedId).length;
+          if (sameDayMatches === 0) {
+            await ensureNextDayForHubs([state.activeHub], true);
+            return;
+          }
+        }
         renderSectionB();
       });
 

@@ -150,7 +150,12 @@ function doGet(e) {
  */
 function fetchAeroDataBoxDay(airport, date, direction) {
   var props = PropertiesService.getScriptProperties();
-  var apiKey = props.getProperty('AERODATABOX_API_KEY') || props.getProperty('RAPIDAPI_KEY');
+  var apiKey = props.getProperty('AERODATABOX_API_KEY')
+    || props.getProperty('RAPIDAPI_KEY')
+    || props.getProperty('RAPID_API_KEY')
+    || props.getProperty('AERODATABOX_KEY')
+    || props.getProperty('ADB_API_KEY')
+    || props.getProperty('API_KEY');
   if (!apiKey) {
     throw new Error('Missing AERODATABOX_API_KEY in Script Properties.');
   }
