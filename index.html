@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="RouteLab" />
-  <title>RouteLab — Multi-Hub Flight Explorer</title>
+  <title>RouteLab — 3-Mode Airline Staff Flight Strategist</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230077C2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-dasharray='3 3' opacity='0.7'/%3E%3Cpath d='M7 22C11 13 18 10 25 11' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='21' r='3' fill='%23FA4747'/%3E%3C/svg%3E" />
 
   <!-- Google Font: Plus Jakarta Sans -->
@@ -382,13 +382,160 @@
     }
 
     /* =========================================================================
-       5. SEARCH CAPSULE (MOBILE STACKED / DESKTOP HORIZONTAL)
+       5. MODE LAUNCHER RAIL & SEARCH CAPSULES (MOBILE STACKED / DESKTOP CLEAN)
        ========================================================================= */
+    .mode-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .mode-rail {
+        gap: 12px;
+      }
+    }
+
+    .mode-tile {
+      min-width: 0;
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(22, 32, 46, 0.04);
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 120ms var(--ease);
+    }
+
+    @media (min-width: 680px) {
+      .mode-tile {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 12px 15px;
+        gap: 12px;
+      }
+    }
+
+    .mode-tile:hover {
+      border-color: #CBD5E1;
+      transform: translateY(-1px);
+    }
+
+    .mode-tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--surface-subtle);
+      color: var(--ink-secondary);
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    @media (min-width: 680px) {
+      .mode-tile-icon {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .mode-tile-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .mode-tile-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 680px) {
+      .mode-tile-title {
+        font-size: 14px;
+      }
+    }
+
+    .mode-tile-sub {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    @media (min-width: 680px) {
+      .mode-tile-sub {
+        display: block;
+      }
+    }
+
+    .mode-tile.active[data-mode="planRoute"] {
+      border-color: #0077C2;
+      background-color: #EDF7FE;
+      box-shadow: 0 4px 14px rgba(0, 119, 194, 0.14);
+    }
+    .mode-tile.active[data-mode="planRoute"] .mode-tile-icon {
+      background-color: #0077C2;
+      color: #FFFFFF;
+    }
+    .mode-tile.active[data-mode="planRoute"] .mode-tile-title {
+      color: #005F9C;
+    }
+
+    .mode-tile.active[data-mode="goAnywhere"] {
+      border-color: #007E8C;
+      background-color: #ECFAFB;
+      box-shadow: 0 4px 14px rgba(0, 126, 140, 0.14);
+    }
+    .mode-tile.active[data-mode="goAnywhere"] .mode-tile-icon {
+      background-color: #007E8C;
+      color: #FFFFFF;
+    }
+    .mode-tile.active[data-mode="goAnywhere"] .mode-tile-title {
+      color: #006672;
+    }
+
+    .mode-tile.active[data-mode="backToBase"] {
+      border-color: #FA4747;
+      background-color: #FFF0F0;
+      box-shadow: 0 4px 14px rgba(250, 71, 71, 0.14);
+    }
+    .mode-tile.active[data-mode="backToBase"] .mode-tile-icon {
+      background-color: #FA4747;
+      color: #FFFFFF;
+    }
+    .mode-tile.active[data-mode="backToBase"] .mode-tile-title {
+      color: #C82828;
+    }
+
     .search-capsule {
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     @media (min-width: 860px) {
@@ -402,31 +549,68 @@
       grid-template-columns: 1fr;
       gap: 12px;
       align-items: end;
+      width: 100%;
+      box-sizing: border-box;
     }
 
-    @media (min-width: 860px) {
-      .search-grid {
-        grid-template-columns: 2.3fr 1.1fr 1.1fr 1.3fr auto;
-        gap: 12px;
-      }
+    .search-grid > *,
+    .origin-dest-group > *,
+    .hubs-mobile-row > *,
+    .ga-search-grid > *,
+    .b2b-search-grid > * {
+      min-width: 0;
     }
 
     .origin-dest-group {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       gap: 8px;
       align-items: end;
+      width: 100%;
     }
 
     .hubs-mobile-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 10px;
+      width: 100%;
     }
 
-    @media (min-width: 860px) {
+    /* Tablet & mid-desktop (768px - 1120px): clean 2-row grid */
+    @media (min-width: 768px) and (max-width: 1120px) {
+      .search-grid {
+        grid-template-columns: minmax(220px, 1.85fr) minmax(100px, 0.9fr) minmax(100px, 0.9fr);
+        gap: 10px;
+      }
       .hubs-mobile-row {
         display: contents;
+      }
+      .plan-date-field {
+        grid-column: 1 / 2;
+      }
+      .plan-cta-btn {
+        grid-column: 2 / 4;
+        width: 100%;
+      }
+    }
+
+    /* Wide desktop (> 1120px): single crisp horizontal row, zero clipping */
+    @media (min-width: 1121px) {
+      .search-grid {
+        grid-template-columns: minmax(210px, 1.85fr) minmax(96px, 0.85fr) minmax(96px, 0.85fr) minmax(156px, 1.15fr) auto;
+        gap: 10px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .hubs-mobile-row {
+        display: contents;
+      }
+      .plan-date-field {
+        grid-column: auto;
+      }
+      .plan-cta-btn {
+        grid-column: auto;
+        width: auto;
       }
     }
 
@@ -434,6 +618,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
 
     .field-label {
@@ -442,6 +627,11 @@
       color: var(--ink-secondary);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      max-width: 100%;
     }
 
     .req-star {
@@ -452,10 +642,15 @@
       position: relative;
       display: flex;
       align-items: center;
+      min-width: 0;
+      width: 100%;
     }
 
     .rl-input {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       height: 46px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
@@ -465,6 +660,28 @@
       font-size: 16px; /* Prevents iOS Safari auto-zoom */
       font-weight: 700;
       transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .everywhere-shortcut-chip {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #99E1E8;
+      background-color: #ECFAFB;
+      color: #006672;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .everywhere-shortcut-chip:hover {
+      background-color: #D7F4F6;
+      border-color: #007E8C;
     }
 
     .rl-input.iata {
@@ -2445,6 +2662,440 @@
       color: var(--ink-secondary);
       white-space: nowrap;
     }
+
+    /* =========================================================================
+       11. v4 MODES: GO ANYWHERE, BACK TO BASE & COMPARE EXPORT SNAPSHOT
+       ========================================================================= */
+    .cta-btn.teal {
+      background-color: #007E8C;
+    }
+    .cta-btn.teal:hover:not(:disabled) {
+      background-color: #006672;
+    }
+    .cta-btn.coral {
+      background-color: #FA4747;
+    }
+    .cta-btn.coral:hover:not(:disabled) {
+      background-color: #DC2626;
+    }
+
+    .ga-search-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: end;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) and (max-width: 1100px) {
+      .ga-search-grid {
+        grid-template-columns: minmax(110px, 0.85fr) minmax(150px, 1.1fr) minmax(190px, 1.45fr);
+      }
+      .ga-cta-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 1101px) {
+      .ga-search-grid {
+        grid-template-columns: minmax(110px, 0.85fr) minmax(156px, 1.05fr) minmax(215px, 1.55fr) auto;
+      }
+    }
+
+    .b2b-search-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: end;
+      width: 100%;
+    }
+
+    .b2b-deadline-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 8px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) and (max-width: 1100px) {
+      .b2b-search-grid {
+        grid-template-columns: minmax(210px, 1.4fr) minmax(230px, 1.3fr);
+      }
+      .b2b-cta-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 1101px) {
+      .b2b-search-grid {
+        grid-template-columns: minmax(220px, 1.45fr) minmax(250px, 1.35fr) auto;
+      }
+    }
+
+    .stay-chips-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .stay-chip-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stay-chip {
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms var(--ease);
+    }
+
+    .stay-chip.active {
+      background-color: #007E8C;
+      border-color: #007E8C;
+      color: #FFFFFF;
+    }
+
+    .ga-filter-bar {
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ga-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ga-search-input {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-subtle);
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 170px;
+      max-width: 100%;
+    }
+
+    .ga-search-input:focus {
+      outline: none;
+      border-color: #007E8C;
+      background-color: var(--surface-canvas);
+    }
+
+    .ga-dest-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .ga-dest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ga-dest-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ga-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ga-city-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ga-iata-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: #ECFAFB;
+      color: #006672;
+      border: 1px solid #B2EBF2;
+    }
+
+    .ga-load-override-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .load-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .load-pill-btn {
+      min-height: 26px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-canvas);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 120ms var(--ease);
+    }
+
+    .load-pill-btn.active {
+      background-color: #007E8C;
+      border-color: #007E8C;
+      color: #FFFFFF;
+    }
+
+    .load-pill-btn.active[data-load-val="tight"] {
+      background-color: #D97706;
+      border-color: #D97706;
+    }
+
+    .load-pill-btn.active[data-load-val="full"] {
+      background-color: #DC2626;
+      border-color: #DC2626;
+    }
+
+    .ga-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .handoff-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-hairline);
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 140ms var(--ease);
+    }
+
+    .handoff-btn.primary {
+      border-color: #0077C2;
+      color: #0077C2;
+      background-color: #EDF7FE;
+    }
+    .handoff-btn.primary:hover {
+      background-color: #0077C2;
+      color: #FFFFFF;
+    }
+
+    .handoff-btn.return-btn {
+      border-color: #FA4747;
+      color: #C82828;
+      background-color: #FFF0F0;
+    }
+    .handoff-btn.return-btn:hover {
+      background-color: #FA4747;
+      color: #FFFFFF;
+    }
+
+    /* Back to Base Hero & Duty Buffer Pill */
+    .b2b-direct-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .b2b-direct-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .duty-buffer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      background-color: #ECFAFB;
+      color: #006672;
+      border: 1px solid #A5E8EE;
+      white-space: nowrap;
+    }
+
+    .duty-buffer-pill.tight {
+      background-color: #FFFBEB;
+      color: #B45309;
+      border-color: #FDE68A;
+    }
+
+    /* Compare Tab Export Snapshot Menu */
+    .compare-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .export-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .export-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 60;
+      min-width: 230px;
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(22, 32, 46, 0.16);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .export-item-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .export-item-btn:hover {
+      background-color: var(--surface-info);
+      color: var(--action-primary);
+    }
+
+    .copied-toast-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #047857;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        padding-bottom: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-header,
+      .mobile-bottom-nav,
+      #view-explore,
+      #view-backend,
+      #profileBackdrop,
+      .compare-header-actions,
+      [data-remove-compare] {
+        display: none !important;
+      }
+      #view-compare {
+        display: flex !important;
+      }
+      .main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+      .compare-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2464,7 +3115,7 @@
         </span>
         <span class="brand-text-wrap">
           <span class="brand-name">RouteLab</span>
-          <span class="brand-sub">Multi-Hub Flight Explorer</span>
+          <span class="brand-sub" style="white-space:nowrap;">Staff Flight Strategist</span>
         </span>
       </button>
 
@@ -2496,7 +3147,64 @@
   <main class="main-container">
 
     <!-- ==================== TAB 1: EXPLORE ==================== -->
-    <div id="view-explore" style="display:flex; flex-direction:column; gap:20px;">
+    <div id="view-explore" style="display:flex; flex-direction:column; gap:18px;">
+
+      <!-- MODE LAUNCHER RAIL (3 TACTILE MODES — 0 API CALLS ON SWITCH) -->
+      <nav class="mode-rail" aria-label="RouteLab Modes" role="tablist">
+        <button type="button" class="mode-tile active" data-mode="planRoute" role="tab" aria-selected="true">
+          <span class="mode-tile-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 16.5C10.5 11.5 13 9 16 7.5"/><path d="M13 6h5v5"/></svg>
+          </span>
+          <span class="mode-tile-text">
+            <span class="mode-tile-title">Plan Route</span>
+            <span class="mode-tile-sub">Direct vs. 1-stop hubs</span>
+          </span>
+        </button>
+
+        <button type="button" class="mode-tile" data-mode="goAnywhere" role="tab" aria-selected="false">
+          <span class="mode-tile-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </span>
+          <span class="mode-tile-text">
+            <span class="mode-tile-title">Go Anywhere</span>
+            <span class="mode-tile-sub">Discover + Return Easily</span>
+          </span>
+        </button>
+
+        <button type="button" class="mode-tile" data-mode="backToBase" role="tab" aria-selected="false">
+          <span class="mode-tile-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/><path d="M3 12h2"/></svg>
+          </span>
+          <span class="mode-tile-text">
+            <span class="mode-tile-title">Back to Base</span>
+            <span class="mode-tile-sub">Meet duty deadline</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Shared Airport Datalist -->
+      <datalist id="airportList">
+        <option value="DOH">Doha — Hamad Intl</option>
+        <option value="LHR">London — Heathrow</option>
+        <option value="BCN">Barcelona — El Prat</option>
+        <option value="MAD">Madrid — Barajas</option>
+        <option value="CDG">Paris — Charles de Gaulle</option>
+        <option value="FRA">Frankfurt</option>
+        <option value="AMS">Amsterdam — Schiphol</option>
+        <option value="IST">Istanbul</option>
+        <option value="DXB">Dubai Intl</option>
+        <option value="MIA">Miami Intl</option>
+        <option value="JFK">New York — JFK</option>
+        <option value="LAX">Los Angeles Intl</option>
+        <option value="ORD">Chicago — O'Hare</option>
+        <option value="SFO">San Francisco Intl</option>
+        <option value="BOS">Boston — Logan</option>
+        <option value="YYZ">Toronto Pearson</option>
+        <option value="DUB">Dublin</option>
+      </datalist>
+
+      <!-- ==================== MODE 1: PLAN ROUTE ==================== -->
+      <div id="mode-planRoute" style="display:flex; flex-direction:column; gap:20px;">
 
       <!-- SEARCH CAPSULE -->
       <section class="card search-capsule" aria-label="Route Search">
@@ -2548,13 +3256,13 @@
           </div>
 
           <!-- Travel Date -->
-          <div class="field-wrap">
+          <div class="field-wrap plan-date-field">
             <label class="field-label" for="inputDate">Travel Date</label>
             <input id="inputDate" type="date" class="rl-input tabular" />
           </div>
 
           <!-- Primary CTA -->
-          <button type="button" id="btnMapRoutes" class="cta-btn" disabled>
+          <button type="button" id="btnMapRoutes" class="cta-btn plan-cta-btn" disabled>
             <span>Map Routes</span>
             <span id="ctaCostBadge" class="cta-cost-pill tabular hidden"></span>
           </button>
@@ -2566,12 +3274,17 @@
           <span id="validationText"></span>
         </div>
 
-        <!-- Search Footer: Expandable Search Options + Reset -->
+        <!-- Search Footer: Expandable Search Options + Explore Everywhere Shortcut + Reset -->
         <div class="search-footer">
-          <button type="button" id="btnToggleOptions" class="options-toggle-btn" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Search options</span>
-          </button>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btnToggleOptions" class="options-toggle-btn" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Search options</span>
+            </button>
+            <button type="button" id="btnExploreEverywhere" class="everywhere-shortcut-chip" title="Open Go Anywhere carrying over Departure & Travel Date">
+              <span>Explore Everywhere &nearr;</span>
+            </button>
+          </div>
 
           <button type="button" id="btnResetRoute" class="mini-pill-btn hidden">Reset</button>
         </div>
@@ -2583,27 +3296,6 @@
           </label>
         </div>
       </section>
-
-      <!-- Shared Airport Datalist -->
-      <datalist id="airportList">
-        <option value="DOH">Doha — Hamad Intl</option>
-        <option value="LHR">London — Heathrow</option>
-        <option value="BCN">Barcelona — El Prat</option>
-        <option value="MAD">Madrid — Barajas</option>
-        <option value="CDG">Paris — Charles de Gaulle</option>
-        <option value="FRA">Frankfurt</option>
-        <option value="AMS">Amsterdam — Schiphol</option>
-        <option value="IST">Istanbul</option>
-        <option value="DXB">Dubai Intl</option>
-        <option value="MIA">Miami Intl</option>
-        <option value="JFK">New York — JFK</option>
-        <option value="LAX">Los Angeles Intl</option>
-        <option value="ORD">Chicago — O'Hare</option>
-        <option value="SFO">San Francisco Intl</option>
-        <option value="BOS">Boston — Logan</option>
-        <option value="YYZ">Toronto Pearson</option>
-        <option value="DUB">Dublin</option>
-      </datalist>
 
       <!-- Inline Error Banner -->
       <div id="errorBanner" class="error-banner hidden" role="alert">
@@ -2729,6 +3421,234 @@
           </div>
         </section>
       </div>
+      </div><!-- /#mode-planRoute -->
+
+      <!-- ==================== MODE 2: GO ANYWHERE ==================== -->
+      <div id="mode-goAnywhere" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <section class="card search-capsule" aria-label="Go Anywhere Search">
+          <div class="ga-search-grid">
+            <div class="field-wrap">
+              <label class="field-label" for="gaInputOrigin">Departure Airport <span class="req-star">*</span></label>
+              <div class="input-box">
+                <input id="gaInputOrigin" list="airportList" maxlength="3" autocomplete="off" spellcheck="false" placeholder="e.g. DOH" class="rl-input iata tabular" />
+              </div>
+            </div>
+
+            <div class="field-wrap">
+              <label class="field-label" for="gaInputDate">Travel Date</label>
+              <input id="gaInputDate" type="date" class="rl-input tabular" />
+            </div>
+
+            <div class="field-wrap">
+              <label class="field-label" for="gaSelectWindow">Departure Window</label>
+              <select id="gaSelectWindow" class="rl-input tabular" style="font-size:13.5px;">
+                <option value="pm">Afternoon/Eve PM (12:00–23:59 &middot; &le;2u)</option>
+                <option value="am">Morning AM (00:00–11:59 &middot; &le;2u)</option>
+                <option value="late">Late Night (19:00–23:59 &middot; &le;2u)</option>
+                <option value="any">Anytime (00:00–23:59 &middot; &le;4u)</option>
+              </select>
+            </div>
+
+            <button type="button" id="btnGaDiscover" class="cta-btn teal ga-cta-btn">
+              <span>Discover Destinations</span>
+              <span id="gaCostBadge" class="cta-cost-pill tabular">&le;2u + 6u weekly stats &middot; 0 if cached</span>
+            </button>
+          </div>
+
+          <div id="gaValidationBar" class="validation-bar hidden" role="status">
+            <span id="gaValidationText"></span>
+          </div>
+
+          <div class="stay-chips-row">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="field-label" style="margin:0;">Target Stay:</span>
+              <div class="stay-chip-group" id="gaStayChips" role="radiogroup" aria-label="Target Stay Length">
+                <button type="button" class="stay-chip tabular" data-ga-stay="2">2d</button>
+                <button type="button" class="stay-chip tabular active" data-ga-stay="3">3d</button>
+                <button type="button" class="stay-chip tabular" data-ga-stay="4">4d</button>
+                <button type="button" class="stay-chip tabular" data-ga-stay="5">5d</button>
+                <button type="button" class="stay-chip tabular" data-ga-stay="7">7d</button>
+              </div>
+              <span id="gaReturnDayHint" class="tabular" style="font-size:11.5px; font-weight:600; color:var(--ink-secondary);"></span>
+            </div>
+            <button type="button" id="btnGaReset" class="mini-pill-btn hidden">Reset</button>
+          </div>
+        </section>
+
+        <div id="gaErrorBanner" class="error-banner hidden" role="alert">
+          <span id="gaErrorText"></span>
+          <button type="button" id="btnGaRetry" class="mini-pill-btn" style="border-color:var(--brand-accent-text); color:var(--brand-accent-text); background:#FFFFFF;">Retry</button>
+        </div>
+
+        <div id="gaLoadingSkeleton" class="hidden" style="display:flex; flex-direction:column; gap:14px;" aria-busy="true">
+          <div class="card" style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+            <div class="skeleton-line" style="height:18px; width:220px;"></div>
+            <div class="skeleton-line" style="height:54px; width:100%;"></div>
+          </div>
+        </div>
+
+        <section id="gaStandbyCard" class="card standby-card" aria-label="Go Anywhere Standby">
+          <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="#ECFAFB"/>
+            <circle cx="40" cy="40" r="24" stroke="#007E8C" stroke-width="2" stroke-dasharray="4 4" opacity="0.55"/>
+            <polygon points="52 26 44 45 27 53 35 34 52 26" fill="#007E8C" opacity="0.2" stroke="#007E8C" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="40" cy="40" r="3.5" fill="#FA4747"/>
+          </svg>
+          <span class="standby-eyebrow tabular">Go Anywhere &middot; 0 API Credits Used</span>
+          <h2 class="standby-title">Discover destinations ranked by Return Easily</h2>
+          <p class="standby-desc">
+            See every nonstop destination leaving in your departure window, scored purely on <strong>Direct Return Depth</strong>, <strong>Standby Seat &amp; Load Ease</strong>, <strong>Backup Escape Net</strong>, and <strong>Carrier Diversity</strong>.
+          </p>
+          <button type="button" id="btnGaLoadSample" class="secondary-pill-btn" style="border-color:#007E8C; color:#006672;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Load Offline Sample (DOH PM Wave &middot; 8 Destinations)</span>
+          </button>
+        </section>
+
+        <div id="gaResultsWorkspace" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+          <!-- Filter Bar -->
+          <div class="card ga-filter-bar">
+            <div class="ga-filter-row">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <label class="sort-select-wrap">
+                  <span>Sort:</span>
+                  <select id="gaSelectSort" class="sort-select">
+                    <option value="score">Return Easily Score</option>
+                    <option value="freq">Most Daily Returns</option>
+                    <option value="duration">Shortest Flight</option>
+                  </select>
+                </label>
+
+                <div class="radius-seg" id="gaDurationFilter" role="radiogroup" aria-label="Flight Time Filter">
+                  <button type="button" class="radius-btn active" data-ga-dur="all">All</button>
+                  <button type="button" class="radius-btn tabular" data-ga-dur="short">Quick &lt;3.5h</button>
+                  <button type="button" class="radius-btn tabular" data-ga-dur="mid">Mid 3.5–6.5h</button>
+                  <button type="button" class="radius-btn tabular" data-ga-dur="long">Long 6.5h+</button>
+                </div>
+
+                <button type="button" id="btnGaPrefOnly" class="airline-chip hidden" style="border-color:#C4B5FD; background-color:#FAF8FF; color:#5C2D91;">
+                  <span>Preferred Alliance / ZED Only</span>
+                </button>
+              </div>
+
+              <input id="gaFilterSearch" type="search" placeholder="Filter city or IATA…" class="ga-search-input" />
+            </div>
+            <div id="gaSummaryLine" class="tabular" style="font-size:12px; font-weight:600; color:var(--ink-secondary);"></div>
+          </div>
+
+          <div id="gaDestGrid" class="ga-dest-grid"></div>
+        </div>
+      </div><!-- /#mode-goAnywhere -->
+
+      <!-- ==================== MODE 3: BACK TO BASE ==================== -->
+      <div id="mode-backToBase" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <section class="card search-capsule" aria-label="Back to Base Search">
+          <div class="b2b-search-grid">
+            <div class="origin-dest-group">
+              <div class="field-wrap">
+                <label class="field-label" for="b2bInputCurrent">Current Location <span class="req-star">*</span></label>
+                <div class="input-box">
+                  <input id="b2bInputCurrent" list="airportList" maxlength="3" autocomplete="off" spellcheck="false" placeholder="e.g. MIA" class="rl-input iata tabular" />
+                </div>
+              </div>
+
+              <button type="button" id="btnB2bSwap" class="swap-btn" title="Swap Current & Base" aria-label="Swap Current and Base">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>
+                </svg>
+              </button>
+
+              <div class="field-wrap">
+                <label class="field-label" for="b2bInputBase">Base Airport <span class="req-star">*</span></label>
+                <div class="input-box">
+                  <input id="b2bInputBase" list="airportList" maxlength="3" autocomplete="off" spellcheck="false" placeholder="e.g. DOH" class="rl-input iata tabular" />
+                </div>
+              </div>
+            </div>
+
+            <div class="b2b-deadline-pair">
+              <div class="field-wrap">
+                <label class="field-label" for="b2bInputDate">Must Arrive By</label>
+                <input id="b2bInputDate" type="date" class="rl-input tabular" />
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="b2bInputTime">Deadline Time</label>
+                <input id="b2bInputTime" type="time" value="08:00" class="rl-input tabular" />
+              </div>
+            </div>
+
+            <button type="button" id="btnB2bSearch" class="cta-btn coral b2b-cta-btn">
+              <span>Find Ways Home</span>
+              <span id="b2bCostBadge" class="cta-cost-pill tabular">&le;4–8u &middot; 0 if cached</span>
+            </button>
+          </div>
+
+          <div id="b2bValidationBar" class="validation-bar hidden" role="status">
+            <span id="b2bValidationText"></span>
+          </div>
+
+          <div class="search-footer">
+            <span id="b2bBucketHint" class="tabular" style="font-size:12px; font-weight:600; color:var(--ink-secondary);">Auto-discovers 1-stop hubs via Meet-in-the-Middle + zero-extra-unit same-country escapes.</span>
+            <button type="button" id="btnB2bReset" class="mini-pill-btn hidden">Reset</button>
+          </div>
+        </section>
+
+        <div id="b2bErrorBanner" class="error-banner hidden" role="alert">
+          <span id="b2bErrorText"></span>
+          <button type="button" id="btnB2bRetry" class="mini-pill-btn" style="border-color:var(--brand-accent-text); color:var(--brand-accent-text); background:#FFFFFF;">Retry</button>
+        </div>
+
+        <div id="b2bLoadingSkeleton" class="hidden" style="display:flex; flex-direction:column; gap:14px;" aria-busy="true">
+          <div class="card" style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+            <div class="skeleton-line" style="height:22px; width:260px;"></div>
+            <div class="skeleton-line" style="height:64px; width:100%;"></div>
+          </div>
+        </div>
+
+        <section id="b2bStandbyCard" class="card standby-card" aria-label="Back to Base Standby">
+          <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="#FFF0F0"/>
+            <circle cx="40" cy="40" r="22" stroke="#FA4747" stroke-width="2.4"/>
+            <polyline points="40 27 40 40 49 45" stroke="#FA4747" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="60" cy="24" r="5" fill="#007E8C"/>
+          </svg>
+          <span class="standby-eyebrow tabular" style="background:#FFF0F0; color:#C82828;">Back to Base &middot; 0 API Credits Used</span>
+          <h2 class="standby-title">Get back to base before your duty deadline</h2>
+          <p class="standby-desc">
+            Automatically discovers every viable <strong>Direct</strong>, <strong>1-stop transit hub</strong>, and <strong>same-country escape airport</strong> landing on or before your report time — with deadline-aware Plan B backups.
+          </p>
+          <button type="button" id="btnB2bLoadSample" class="secondary-pill-btn" style="border-color:#FA4747; color:#C82828;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Load Offline Sample (MIA &rarr; DOH by 08:00 Deadline)</span>
+          </button>
+        </section>
+
+        <div id="b2bResultsWorkspace" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+          <!-- Duty Deadline Hero Banner -->
+          <section id="b2bHeroSection" aria-label="Duty Deadline Summary"></section>
+
+          <!-- Auto-Discovered Hub Pills + Inbound Route Cards -->
+          <section id="b2bHubsSection" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="section-header-row">
+              <h2 class="section-title">Auto-Discovered 1-Stop Ways Home</h2>
+              <label class="sort-select-wrap">
+                <span>Sort:</span>
+                <select id="b2bSelectSort" class="sort-select">
+                  <option value="score">Highest Score</option>
+                  <option value="buffer">Most Duty Buffer</option>
+                  <option value="fastest">Shortest Journey</option>
+                </select>
+              </label>
+            </div>
+            <div class="hub-pills-row" id="b2bHubPillsRow" role="tablist"></div>
+            <div class="onward-list" id="b2bRoutesList"></div>
+          </section>
+
+          <!-- Zero-Extra-Unit Same-Country Nearby Escapes -->
+          <section id="b2bNearbySection" class="card nearby-escape-card" aria-label="Same-Country Nearby Escapes"></section>
+        </div>
+      </div><!-- /#mode-backToBase -->
+
     </div>
 
     <!-- ==================== TAB 2: COMPARE ==================== -->
@@ -2738,9 +3658,32 @@
           <h2 class="section-title" style="font-size:20px;">Compare Saved Routes</h2>
           <p id="compareSubtitle" style="margin:2px 0 0; font-size:13px; color:var(--ink-secondary);">Direct baseline vs. your saved 1-stop connections</p>
         </div>
-        <button type="button" id="btnClearSaved" class="secondary-pill-btn hidden" style="color:var(--brand-accent-text); border-color:#F5C2C2;">
-          Clear Saved
-        </button>
+        <div class="compare-header-actions">
+          <span id="compareCopiedBadge" class="copied-toast-badge hidden">&#10003; Copied!</span>
+          <div id="exportSnapshotWrap" class="export-wrap hidden">
+            <button type="button" id="btnExportSnapshot" class="cta-btn" style="min-height:40px; padding:0 16px; font-size:13px;" aria-expanded="false" aria-haspopup="menu">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <span>Export Snapshot</span>
+            </button>
+            <div id="exportDropdown" class="export-dropdown hidden" role="menu">
+              <button type="button" id="btnExportPng" class="export-item-btn" role="menuitem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Save Image (PNG)</span>
+              </button>
+              <button type="button" id="btnExportBrief" class="export-item-btn" role="menuitem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Crew Brief (Text)</span>
+              </button>
+              <button type="button" id="btnExportPrint" class="export-item-btn" role="menuitem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Print / Save PDF</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" id="btnClearSaved" class="secondary-pill-btn hidden" style="color:var(--brand-accent-text); border-color:#F5C2C2;">
+            Clear Saved
+          </button>
+        </div>
       </div>
       <div id="compareContainer"></div>
     </div>
@@ -2749,7 +3692,7 @@
     <div id="view-backend" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
       <div>
         <h2 class="section-title" style="font-size:20px;">Backend &amp; Cache Settings</h2>
-        <p style="margin:2px 0 0; font-size:13px; color:var(--ink-secondary);">Connect your Google Apps Script AeroDataBox v3 proxy (Departure &amp; Arrival support) and manage browser caching.</p>
+        <p style="margin:2px 0 0; font-size:13px; color:var(--ink-secondary);">Connect your Google Apps Script AeroDataBox v4 proxy (AM/PM buckets, Routes stats &amp; Back to Base) and manage browser caching.</p>
       </div>
 
       <div class="backend-grid">
@@ -2931,6 +3874,7 @@
       const STORAGE_SAVED_KEY = "routelab_saved_routes_v3";
       const STORAGE_PROFILE_KEY = "routelab_profile_v3";
       const BROWSER_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+      const ROUTES_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days for ROUTES_{ORIGIN}
 
       const AIRPORT_NAMES = {
         DOH: 'Doha', LHR: 'London', BCN: 'Barcelona', MAD: 'Madrid', CDG: 'Paris',
@@ -3035,6 +3979,8 @@
       const state = {
         scriptUrl: localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_SCRIPT_URL,
         activeTab: 'explore', // 'explore' | 'compare' | 'backend'
+        activeMode: 'planRoute', // 'planRoute' | 'goAnywhere' | 'backToBase'
+        lastSavedRouteKey: null,
         origin: '',
         dest: '',
         hub1: '',
@@ -3079,6 +4025,50 @@
           arrivals: [],
           cacheNote: '',
           sampleOverride: null
+        },
+
+        // Mode 2: Go Anywhere state
+        goAnywhere: {
+          origin: 'DOH',
+          date: getTomorrowISO(),
+          window: 'pm', // 'any' | 'am' | 'pm' | 'late'
+          stayDays: 3,
+          isLoading: false,
+          hasResults: false,
+          dataSource: null, // 'live' | 'sample' | null
+          depFlights: [],
+          routesByTo: {},
+          verifiedReturns: {}, // { [dest_returnDate]: { count, flights } }
+          verifyingDest: null,
+          loadOverrides: {},   // { [destIata]: 'auto'|'open'|'mod'|'tight'|'full' }
+          expandedDests: new Set(),
+          sortBy: 'score',     // 'score' | 'freq' | 'duration'
+          durFilter: 'all',    // 'all' | 'short' | 'mid' | 'long'
+          prefOnly: false,
+          searchQuery: '',
+          telemetryText: ''
+        },
+
+        // Mode 3: Back to Base state
+        backToBase: {
+          current: '',
+          base: '',
+          deadlineDate: addDaysISO(getTomorrowISO(), 1),
+          deadlineTime: '08:00',
+          isLoading: false,
+          hasResults: false,
+          dataSource: null, // 'live' | 'sample' | null
+          directFlights: [],
+          hideDirects: false,
+          depFlights: [],
+          arrFlights: [],
+          allBaseArrivals: [],
+          discoveredHubs: [],
+          activeHubFilter: 'ALL',
+          sortBy: 'score', // 'score' | 'buffer' | 'fastest'
+          expandedScoreIds: new Set(),
+          nearbyRadiusKm: 1000,
+          telemetryText: ''
         },
 
         // Saved routes persisted per route pair: { "DOH-MIA": [ { id, ...snapshot } ] }
@@ -3156,6 +4146,70 @@
         compareSubtitle: document.getElementById('compareSubtitle'),
         btnClearSaved: document.getElementById('btnClearSaved'),
         compareContainer: document.getElementById('compareContainer'),
+        compareCopiedBadge: document.getElementById('compareCopiedBadge'),
+        exportSnapshotWrap: document.getElementById('exportSnapshotWrap'),
+        btnExportSnapshot: document.getElementById('btnExportSnapshot'),
+        exportDropdown: document.getElementById('exportDropdown'),
+        btnExportPng: document.getElementById('btnExportPng'),
+        btnExportBrief: document.getElementById('btnExportBrief'),
+        btnExportPrint: document.getElementById('btnExportPrint'),
+
+        // Mode Containers & Shortcuts
+        modePlanRoute: document.getElementById('mode-planRoute'),
+        modeGoAnywhere: document.getElementById('mode-goAnywhere'),
+        modeBackToBase: document.getElementById('mode-backToBase'),
+        btnExploreEverywhere: document.getElementById('btnExploreEverywhere'),
+
+        // Mode 2: Go Anywhere DOM
+        gaInputOrigin: document.getElementById('gaInputOrigin'),
+        gaInputDate: document.getElementById('gaInputDate'),
+        gaSelectWindow: document.getElementById('gaSelectWindow'),
+        btnGaDiscover: document.getElementById('btnGaDiscover'),
+        gaCostBadge: document.getElementById('gaCostBadge'),
+        gaValidationBar: document.getElementById('gaValidationBar'),
+        gaValidationText: document.getElementById('gaValidationText'),
+        gaStayChips: document.getElementById('gaStayChips'),
+        gaReturnDayHint: document.getElementById('gaReturnDayHint'),
+        btnGaReset: document.getElementById('btnGaReset'),
+        gaErrorBanner: document.getElementById('gaErrorBanner'),
+        gaErrorText: document.getElementById('gaErrorText'),
+        btnGaRetry: document.getElementById('btnGaRetry'),
+        gaLoadingSkeleton: document.getElementById('gaLoadingSkeleton'),
+        gaStandbyCard: document.getElementById('gaStandbyCard'),
+        btnGaLoadSample: document.getElementById('btnGaLoadSample'),
+        gaResultsWorkspace: document.getElementById('gaResultsWorkspace'),
+        gaSelectSort: document.getElementById('gaSelectSort'),
+        gaDurationFilter: document.getElementById('gaDurationFilter'),
+        btnGaPrefOnly: document.getElementById('btnGaPrefOnly'),
+        gaFilterSearch: document.getElementById('gaFilterSearch'),
+        gaSummaryLine: document.getElementById('gaSummaryLine'),
+        gaDestGrid: document.getElementById('gaDestGrid'),
+
+        // Mode 3: Back to Base DOM
+        b2bInputCurrent: document.getElementById('b2bInputCurrent'),
+        b2bInputBase: document.getElementById('b2bInputBase'),
+        btnB2bSwap: document.getElementById('btnB2bSwap'),
+        b2bInputDate: document.getElementById('b2bInputDate'),
+        b2bInputTime: document.getElementById('b2bInputTime'),
+        btnB2bSearch: document.getElementById('btnB2bSearch'),
+        b2bCostBadge: document.getElementById('b2bCostBadge'),
+        b2bValidationBar: document.getElementById('b2bValidationBar'),
+        b2bValidationText: document.getElementById('b2bValidationText'),
+        b2bBucketHint: document.getElementById('b2bBucketHint'),
+        btnB2bReset: document.getElementById('btnB2bReset'),
+        b2bErrorBanner: document.getElementById('b2bErrorBanner'),
+        b2bErrorText: document.getElementById('b2bErrorText'),
+        btnB2bRetry: document.getElementById('btnB2bRetry'),
+        b2bLoadingSkeleton: document.getElementById('b2bLoadingSkeleton'),
+        b2bStandbyCard: document.getElementById('b2bStandbyCard'),
+        btnB2bLoadSample: document.getElementById('btnB2bLoadSample'),
+        b2bResultsWorkspace: document.getElementById('b2bResultsWorkspace'),
+        b2bHeroSection: document.getElementById('b2bHeroSection'),
+        b2bHubsSection: document.getElementById('b2bHubsSection'),
+        b2bSelectSort: document.getElementById('b2bSelectSort'),
+        b2bHubPillsRow: document.getElementById('b2bHubPillsRow'),
+        b2bRoutesList: document.getElementById('b2bRoutesList'),
+        b2bNearbySection: document.getElementById('b2bNearbySection'),
 
         inputScriptUrl: document.getElementById('inputScriptUrl'),
         btnSaveUrl: document.getElementById('btnSaveUrl'),
@@ -3253,6 +4307,68 @@
       let HUBS_DB = { defaults: null, byIata: {} };
       let PASSPORTS_DB = { passports: [], activeCredentials: [], countryMeta: {}, statusDefinitions: {}, visaRulesByPassport: {} };
       let AIRPORTS_DB = { byIata: {} };
+      let LOAD_PRESSURE_LOADED = false;
+      let LOAD_PRESSURE_DB = {
+        aircraftSeats: {
+          'A380': { seats: 485, widebody: true },
+          'B777-300': { seats: 365, widebody: true },
+          'B777-200': { seats: 300, widebody: true },
+          'B777': { seats: 340, widebody: true },
+          'A350-1000': { seats: 350, widebody: true },
+          'A350-900': { seats: 305, widebody: true },
+          'A350': { seats: 315, widebody: true },
+          'B787-10': { seats: 330, widebody: true },
+          'B787-9': { seats: 290, widebody: true },
+          'B787-8': { seats: 248, widebody: true },
+          'B787': { seats: 285, widebody: true },
+          'A330-900': { seats: 295, widebody: true },
+          'A330-300': { seats: 285, widebody: true },
+          'A330-200': { seats: 250, widebody: true },
+          'A330': { seats: 275, widebody: true },
+          'A321': { seats: 205, widebody: false },
+          'A320': { seats: 174, widebody: false },
+          'A319': { seats: 140, widebody: false },
+          'B737 MAX': { seats: 182, widebody: false },
+          'B737': { seats: 172, widebody: false },
+          'A220': { seats: 135, widebody: false },
+          'E195': { seats: 124, widebody: false },
+          'E190': { seats: 100, widebody: false },
+          'CRJ': { seats: 76, widebody: false },
+          'ATR': { seats: 70, widebody: false },
+          'default': { seats: 180, widebody: false }
+        },
+        dayOfWeekPenalty: {
+          gccCountries: ['QA', 'AE', 'SA', 'BH', 'KW', 'OM'],
+          standard: { Mon: 3, Tue: 0, Wed: 0, Thu: 1, Fri: 3, Sat: 1, Sun: 4 },
+          gcc: { Mon: 1, Tue: 0, Wed: 0, Thu: 2, Fri: 3, Sat: 4, Sun: 2 }
+        },
+        seasonalityByRegion: {
+          EUROPE: [2, 2, 3, 3, 4, 5, 5, 5, 4, 3, 2, 4],
+          SE_ASIA: [5, 4, 3, 3, 2, 2, 3, 3, 2, 2, 4, 5],
+          INDIAN_OCEAN: [5, 5, 4, 4, 2, 2, 2, 3, 2, 3, 4, 5],
+          SOUTH_ASIA: [4, 3, 3, 3, 3, 3, 3, 3, 2, 3, 4, 5],
+          GULF: [4, 4, 4, 3, 2, 2, 2, 2, 3, 4, 4, 5],
+          NORTH_AMERICA: [2, 2, 3, 3, 4, 5, 5, 5, 3, 3, 4, 5],
+          LATAM: [5, 4, 3, 3, 2, 2, 3, 3, 2, 3, 4, 5],
+          EAST_ASIA: [3, 4, 4, 5, 3, 3, 4, 4, 3, 4, 3, 4],
+          OCEANIA: [5, 4, 3, 3, 2, 2, 3, 2, 3, 3, 4, 5],
+          AFRICA: [4, 3, 3, 3, 2, 3, 4, 4, 3, 3, 3, 5]
+        },
+        countryToRegion: {
+          GB: 'EUROPE', ES: 'EUROPE', FR: 'EUROPE', DE: 'EUROPE', NL: 'EUROPE', TR: 'EUROPE',
+          AE: 'GULF', QA: 'GULF', SA: 'GULF', BH: 'GULF', KW: 'GULF', OM: 'GULF',
+          TH: 'SE_ASIA', SG: 'SE_ASIA', ID: 'SE_ASIA', MY: 'SE_ASIA',
+          IN: 'SOUTH_ASIA', LK: 'INDIAN_OCEAN', MV: 'INDIAN_OCEAN', SC: 'INDIAN_OCEAN', MU: 'INDIAN_OCEAN',
+          US: 'NORTH_AMERICA', CA: 'NORTH_AMERICA', MX: 'LATAM', JP: 'EAST_ASIA', AU: 'OCEANIA', ZA: 'AFRICA'
+        },
+        routeProfilePenalties: { trunk: 0, mixed: 1, leisure: 3, island: 4 },
+        routeOverrides: {
+          LHR: 'trunk', DXB: 'trunk', JFK: 'trunk', SIN: 'trunk', FRA: 'trunk', AMS: 'trunk',
+          MAD: 'trunk', IST: 'trunk', BOM: 'trunk', DEL: 'trunk', BCN: 'mixed', BKK: 'mixed',
+          CMB: 'mixed', DPS: 'leisure', HKT: 'leisure', CUN: 'leisure', MBJ: 'leisure',
+          PUJ: 'leisure', MLE: 'island', SEZ: 'island', MRU: 'island'
+        }
+      };
       let SCORING_CONFIG = {
         weights: { recoverySafetyNet: 35, connectionBuffer: 25, transferFriction: 25, timePenalty: 15 },
         recoverySafetyNet: {
@@ -3341,13 +4457,14 @@
       }
 
       async function loadStaticDatabases() {
-        const [airlines, alliances, hubs, passports, airports, scoring] = await Promise.all([
+        const [airlines, alliances, hubs, passports, airports, scoring, loadPressure] = await Promise.all([
           fetchJsonSafe('./data/airlines.json'),
           fetchJsonSafe('./data/alliances.json'),
           fetchJsonSafe('./data/hubs.json'),
           fetchJsonSafe('./data/passports-visas.json'),
           fetchJsonSafe('./data/airports-lite.json'),
-          fetchJsonSafe('./data/scoring-config.json')
+          fetchJsonSafe('./data/scoring-config.json'),
+          fetchJsonSafe('./data/load-pressure.json')
         ]);
 
         AIRLINES_DB = (airlines && airlines.byIata) ? airlines.byIata : BUILTIN_AIRLINES;
@@ -3367,14 +4484,24 @@
             state.nearbyEscape.radiusKm = scoring.nearbyEscape.defaultRadiusKm;
           }
         }
+        if (loadPressure && loadPressure.aircraftSeats) {
+          LOAD_PRESSURE_DB = loadPressure;
+          LOAD_PRESSURE_LOADED = true;
+        }
 
         populateProfileDrawerControls();
         syncProfileUI();
         renderBackendTab();
         if (state.hasResults) {
           renderResults();
-          if (state.activeTab === 'compare') renderCompareView();
         }
+        if (state.goAnywhere.hasResults) {
+          renderGoAnywhereResults();
+        }
+        if (state.backToBase.hasResults) {
+          renderBackToBaseResults();
+        }
+        if (state.activeTab === 'compare') renderCompareView();
       }
 
       function getEffectivePreferredCarriers() {
@@ -3527,12 +4654,13 @@
         saveProfile(state.profile);
         if (getEffectivePreferredCarriers().size === 0) {
           state.preferredOnly = false;
+          state.goAnywhere.prefOnly = false;
         }
         syncProfileUI();
-        if (state.hasResults) {
-          renderResults();
-          if (state.activeTab === 'compare') renderCompareView();
-        }
+        if (state.hasResults) renderResults();
+        if (state.goAnywhere.hasResults) renderGoAnywhereResults();
+        if (state.backToBase.hasResults) renderBackToBaseResults();
+        if (state.activeTab === 'compare') renderCompareView();
       }
 
       function openProfileDrawer() {
@@ -3695,11 +4823,11 @@
         }
       }
 
-      function getBrowserCache(cacheKey) {
+      function getBrowserCache(cacheKey, ttlMs = BROWSER_CACHE_TTL_MS) {
         const store = readLocalCacheStore();
         const entry = store[cacheKey];
         if (!entry) return null;
-        if (Date.now() - entry.savedAt > BROWSER_CACHE_TTL_MS) {
+        if (Date.now() - entry.savedAt > ttlMs) {
           delete store[cacheKey];
           writeLocalCacheStore(store);
           return null;
@@ -3728,8 +4856,17 @@
       }
 
       function getRouteKey() {
-        if (!state.origin || !state.dest) return null;
-        return `${state.origin}-${state.dest}`;
+        if (state.activeMode === 'backToBase' && state.backToBase.current && state.backToBase.base) {
+          return `${state.backToBase.current}-${state.backToBase.base}`;
+        }
+        if (state.origin && state.dest) {
+          return `${state.origin}-${state.dest}`;
+        }
+        if (state.lastSavedRouteKey && (state.savedMap[state.lastSavedRouteKey] || []).length > 0) {
+          return state.lastSavedRouteKey;
+        }
+        const firstNonEmpty = Object.keys(state.savedMap || {}).find(k => Array.isArray(state.savedMap[k]) && state.savedMap[k].length > 0);
+        return firstNonEmpty || null;
       }
 
       function getSavedForCurrentRoute() {
@@ -3743,10 +4880,10 @@
       // =========================================================================
       const SAMPLE_OFFSETS = {
         DOH: 3, LHR: 0, LGW: 0, MAN: 0, BHX: 0, EDI: 0, GLA: 0,
-        BCN: 1, MAD: 1, AGP: 1,
+        BCN: 1, MAD: 1, AGP: 1, CDG: 1, FRA: 1, AMS: 1, IST: 3,
         MIA: -5, FLL: -5, MCO: -5, TPA: -5, ATL: -5, JFK: -5, EWR: -5, BOS: -5, PHL: -5, IAD: -5,
-        BOM: 5.5, AMD: 5.5, GOX: 5.5, HYD: 5.5, BLR: 5.5, DEL: 5.5, MAA: 5.5,
-        BKK: 7, HKT: 7, CNX: 7, DMK: 7,
+        BOM: 5.5, AMD: 5.5, GOX: 5.5, HYD: 5.5, BLR: 5.5, DEL: 5.5, MAA: 5.5, CMB: 5.5, MLE: 5,
+        BKK: 7, HKT: 7, CNX: 7, DMK: 7, SIN: 8,
         DXB: 4, AUH: 4, SHJ: 4
       };
 
@@ -4039,7 +5176,7 @@
         return { points: pts, eGateEligible, usPreclearance: usPreclear, tags };
       }
 
-      function scoreConnection(pair, allLeg2ForHub, baselineMin) {
+      function scoreConnection(pair, allLeg2ForHub, baselineMin, opts = {}) {
         const p = state.profile;
         const nonRevMode = p.ticketMode !== 'protected';
         const effPref = getEffectivePreferredCarriers();
@@ -4057,13 +5194,17 @@
         // =====================================================================
         // PILLAR 1: Recovery Safety Net ("Plan B Depth", Max 25 pts)
         // 0 -> 0, 1 -> 10, 2 -> 17, 3 -> 22, 4+ -> 25 (+3 diversity/preferred bonus, cap 25)
+        // In Back to Base deadlineMode, allLeg2ForHub already contains only flights
+        // landing on or before the duty deadline, so backups may cross midnight.
         // =====================================================================
         const l2DepMs = parseUtcMs(pair.leg2.depUtc) || 0;
         const l2Date = extractDatePart(pair.leg2.depLocal);
         const laterBackups = (allLeg2ForHub || []).filter(f => {
           if (f.id === pair.leg2.id) return false;
           const fMs = parseUtcMs(f.depUtc) || 0;
-          return fMs > l2DepMs && extractDatePart(f.depLocal) === l2Date;
+          if (fMs <= l2DepMs) return false;
+          if (opts && opts.deadlineMode) return true;
+          return extractDatePart(f.depLocal) === l2Date;
         });
         const backupCount = laterBackups.length;
         const safetyTable = [0, 10, 17, 22, 25];
@@ -5796,8 +6937,33 @@
       }
 
       // =========================================================================
-      // 11. COMPARE VIEW & BACKEND TAB RENDERING
+      // 11. COMPARE VIEW, EXPORT SNAPSHOT & BACKEND TAB RENDERING
       // =========================================================================
+      function getActiveCompareDirect() {
+        const key = getRouteKey();
+        if (!key) return null;
+        if (state.activeMode === 'backToBase' && state.backToBase.hasResults && `${state.backToBase.current}-${state.backToBase.base}` === key) {
+          return state.backToBase.directFlights[0] || null;
+        }
+        if (state.origin && state.dest && `${state.origin}-${state.dest}` === key) {
+          return getActiveDirect();
+        }
+        if (state.backToBase.hasResults && `${state.backToBase.current}-${state.backToBase.base}` === key) {
+          return state.backToBase.directFlights[0] || null;
+        }
+        return null;
+      }
+
+      function getCompareRouteLabels() {
+        const key = getRouteKey();
+        if (!key) return { origin: state.origin || '', dest: state.dest || '', date: state.date };
+        const [o, d] = key.split('-');
+        const date = (state.backToBase.hasResults && `${state.backToBase.current}-${state.backToBase.base}` === key)
+          ? state.backToBase.deadlineDate
+          : state.date;
+        return { origin: o || '', dest: d || '', date: date || getTomorrowISO() };
+      }
+
       function updateCompareBadges() {
         const count = getSavedForCurrentRoute().length;
         [el.desktopCompareBadge, el.mobileCompareBadge].forEach(b => {
@@ -5809,9 +6975,11 @@
       function renderCompareView() {
         const saved = getSavedForCurrentRoute();
         el.btnClearSaved.classList.toggle('hidden', saved.length === 0);
+        if (el.exportSnapshotWrap) el.exportSnapshotWrap.classList.toggle('hidden', saved.length === 0);
+        if (el.exportDropdown) el.exportDropdown.classList.add('hidden');
 
         if (!saved.length) {
-          el.compareSubtitle.textContent = 'Save 2+ 1-stop connections from Explore to compare against Direct.';
+          el.compareSubtitle.textContent = 'Save 1+ 1-stop connections from Plan Route or Back to Base to compare & export.';
           el.compareContainer.innerHTML = `
             <div class="card standby-card">
               <h3 style="margin:0; font-size:18px; font-weight:800;">No saved routes yet</h3>
@@ -5822,8 +6990,9 @@
           return;
         }
 
-        const direct = getActiveDirect();
-        el.compareSubtitle.textContent = `${state.origin} → ${state.dest} · ${saved.length} saved ${saved.length === 1 ? 'option' : 'options'} vs. Direct`;
+        const routeMeta = getCompareRouteLabels();
+        const direct = getActiveCompareDirect();
+        el.compareSubtitle.textContent = `${routeMeta.origin} → ${routeMeta.dest} · ${saved.length} saved ${saved.length === 1 ? 'option' : 'options'} vs. Direct`;
 
         const minTotal = Math.min(...saved.map(s => s.totalMin));
         const maxScale = Math.max(direct ? direct.durationMin : 0, ...saved.map(s => s.totalMin));
@@ -5843,8 +7012,9 @@
                 <div class="bar-seg seg-leg2 tabular" style="width:${pct.toFixed(1)}%;">Nonstop</div>
               </div>
               <div>
-                <div class="metric-row tabular"><span>Route</span><strong>${state.origin} &rarr; ${state.dest}</strong></div>
+                <div class="metric-row tabular"><span>Route</span><strong>${esc(routeMeta.origin)} &rarr; ${esc(routeMeta.dest)}</strong></div>
                 <div class="metric-row tabular"><span>Airline</span><strong class="compare-airline-inline">${renderAirlineLogo(direct.code, direct.airline, 22, 'chip-logo')}<span>${esc(direct.airline)}</span></strong></div>
+                <div class="metric-row tabular"><span>Schedule</span><strong>${extractHHMM(direct.depLocal)} &rarr; ${extractHHMM(direct.arrLocal)}</strong></div>
                 <div class="metric-row tabular"><span>Flying Time</span><strong>${fmtDur(direct.durationMin)}</strong></div>
                 <div class="metric-row tabular"><span>Layover</span><strong>0m (Nonstop)</strong></div>
                 <div class="metric-row tabular"><span>Delta vs Direct</span><strong style="color:var(--tier-low);">Baseline</strong></div>
@@ -5854,9 +7024,14 @@
         }
 
         cardsHtml += saved.map(s => {
-          const leg2Pool = state.flights.filter(f => f.from === s.hub && f.to === s.dest);
+          const isB2b = Boolean(s.isBackToBase);
+          const leg2Pool = isB2b
+            ? state.backToBase.arrFlights.filter(f => f.from === s.hub && f.to === s.dest)
+            : state.flights.filter(f => f.from === s.hub && f.to === s.dest);
           const baselineMin = direct ? direct.durationMin : minTotal;
-          const liveScore = leg2Pool.length ? scoreConnection(s, leg2Pool, baselineMin) : (s.scoreData || scoreConnection(s, [], baselineMin));
+          const liveScore = leg2Pool.length
+            ? scoreConnection(s, leg2Pool, baselineMin, isB2b ? { deadlineMode: true } : {})
+            : (s.scoreData || scoreConnection(s, [], baselineMin));
           const l1Pct = (s.leg1.durationMin / maxScale) * 100;
           const layPct = (s.layoverMin / maxScale) * 100;
           const l2Pct = (s.leg2.durationMin / maxScale) * 100;
@@ -5884,13 +7059,13 @@
                 <div class="bar-seg seg-leg2 tabular" style="width:${l2Pct.toFixed(1)}%;">${fmtDur(s.leg2.durationMin)}</div>
               </div>
               <div>
-                <div class="metric-row tabular"><span>Route</span><strong>${s.origin} &rarr; ${s.hub} &rarr; ${s.dest}</strong></div>
+                <div class="metric-row tabular"><span>Route</span><strong>${esc(s.origin)} &rarr; ${esc(s.hub)} &rarr; ${esc(s.dest)}</strong></div>
                 <div class="metric-row"><span>Airlines</span><strong class="compare-airline-inline" style="text-align:right;">${renderAirlineLogo(s.leg1.code, s.leg1.airline, 20, 'chip-logo')}<span>${esc(s.leg1.airline)}</span>${renderAlliancePill(liveScore.al1)}<span style="opacity:0.5;">+</span>${renderAirlineLogo(s.leg2.code, s.leg2.airline, 20, 'chip-logo')}<span>${esc(s.leg2.airline)}</span>${renderAlliancePill(liveScore.al2)}</strong></div>
-                <div class="metric-row tabular"><span>Plan B Backups</span><strong style="color:${liveScore.backupCount > 0 ? '#047857' : '#B45309'};">${liveScore.backupCount > 0 ? `+${liveScore.backupCount} later today` : 'Last flight today'}</strong></div>
+                <div class="metric-row tabular"><span>Plan B Backups</span><strong style="color:${liveScore.backupCount > 0 ? '#047857' : '#B45309'};">${liveScore.backupCount > 0 ? `+${liveScore.backupCount} later${isB2b ? ' before duty' : ' today'}` : 'Last flight'}</strong></div>
                 <div class="metric-row tabular"><span>Flying Time</span><strong>${fmtDur(s.flyingMin)}</strong></div>
-                <div class="metric-row tabular"><span>Layover (${s.hub})</span><strong>${fmtDur(s.layoverMin)} (Eff. MCT ${liveScore.effectiveMct}m)</strong></div>
+                <div class="metric-row tabular"><span>Layover (${esc(s.hub)})</span><strong>${fmtDur(s.layoverMin)} (Eff. MCT ${liveScore.effectiveMct}m)</strong></div>
                 <div class="metric-row tabular"><span>Terminal</span><strong>${esc(s.termNote)}</strong></div>
-                <div class="metric-row tabular"><span>Delta vs Direct</span><strong style="color:var(--brand-accent-text);">${delta != null ? `+${fmtDur(delta)}` : 'N/A'}</strong></div>
+                <div class="metric-row tabular"><span>Delta vs Direct</span><strong style="color:var(--brand-accent-text);">${delta != null ? `${delta >= 0 ? '+' : '-'}${fmtDur(delta)}` : 'N/A'}</strong></div>
               </div>
             </article>
           `;
@@ -5898,6 +7073,373 @@
 
         el.compareContainer.innerHTML = `<div class="compare-grid">${cardsHtml}</div>`;
       }
+
+      // -------------------------------------------------------------------------
+      // 11B. EXPORT SNAPSHOT (2x CANVAS PNG + SHARE, CREW BRIEF TEXT, PRINT)
+      // -------------------------------------------------------------------------
+      function resolveCompareSnapshotItems() {
+        const saved = getSavedForCurrentRoute();
+        const routeMeta = getCompareRouteLabels();
+        const direct = getActiveCompareDirect();
+        const minTotal = saved.length ? Math.min(...saved.map(s => s.totalMin)) : 0;
+        const maxScale = Math.max(direct ? direct.durationMin : 0, ...saved.map(s => s.totalMin), 1);
+
+        const enriched = saved.map(s => {
+          const isB2b = Boolean(s.isBackToBase);
+          const leg2Pool = isB2b
+            ? state.backToBase.arrFlights.filter(f => f.from === s.hub && f.to === s.dest)
+            : state.flights.filter(f => f.from === s.hub && f.to === s.dest);
+          const baselineMin = direct ? direct.durationMin : minTotal;
+          const sc = leg2Pool.length
+            ? scoreConnection(s, leg2Pool, baselineMin, isB2b ? { deadlineMode: true } : {})
+            : (s.scoreData || scoreConnection(s, [], baselineMin));
+          return { ...s, liveScore: sc };
+        });
+
+        return { saved: enriched, direct, routeMeta, maxScale };
+      }
+
+      function buildCrewBriefText() {
+        const { saved, direct, routeMeta } = resolveCompareSnapshotItems();
+        if (!saved.length) return '';
+        const modeTxt = state.profile.ticketMode === 'protected' ? 'Protected / Single Ticket' : 'Separate / Non-Rev';
+        const lines = [
+          `RouteLab Crew Brief — ${routeMeta.origin} → ${routeMeta.dest}`,
+          `Date: ${routeMeta.date} | Mode: ${modeTxt}`,
+          ''
+        ];
+        if (direct) {
+          lines.push(`DIRECT BASELINE: ${direct.code} (${direct.airline}) | ${extractHHMM(direct.depLocal)}–${extractHHMM(direct.arrLocal)} | ${fmtDur(direct.durationMin)} Nonstop`);
+          lines.push('');
+        }
+        saved.forEach((s, idx) => {
+          const sc = s.liveScore;
+          const deltaTxt = direct ? ` (${s.totalMin - direct.durationMin >= 0 ? '+' : '-'}${fmtDur(s.totalMin - direct.durationMin)} vs Direct)` : '';
+          const backupsTxt = sc.backupCount > 0 ? `+${sc.backupCount} backups` : 'Last flight';
+          lines.push(`${idx + 1}. Via ${s.hub} — Score ${sc.total}/100 (${sc.tier.label}) | Total ${fmtDur(s.totalMin)}${deltaTxt}`);
+          lines.push(`   Leg 1: ${s.leg1.code} ${s.origin} ${extractHHMM(s.leg1.depLocal)} → ${s.hub} ${extractHHMM(s.leg1.arrLocal)} (${fmtDur(s.leg1.durationMin)})`);
+          lines.push(`   Layover: ${fmtDur(s.layoverMin)} in ${s.hub} · ${s.termNote} · ${backupsTxt}`);
+          lines.push(`   Leg 2: ${s.leg2.code} ${s.hub} ${extractHHMM(s.leg2.depLocal)} → ${s.dest} ${extractHHMM(s.leg2.arrLocal)} (${fmtDur(s.leg2.durationMin)})`);
+          lines.push('');
+        });
+        lines.push('Planned with RouteLab · Verify live loads before listing.');
+        return lines.join('\n');
+      }
+
+      async function copyCrewBriefText() {
+        const text = buildCrewBriefText();
+        if (!text) return;
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch {}
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ok = document.execCommand('copy'); } catch {}
+          document.body.removeChild(ta);
+        }
+        if (el.exportDropdown) el.exportDropdown.classList.add('hidden');
+        if (el.compareCopiedBadge) {
+          el.compareCopiedBadge.classList.remove('hidden');
+          clearTimeout(window.__rlCopyTimer);
+          window.__rlCopyTimer = setTimeout(() => {
+            el.compareCopiedBadge.classList.add('hidden');
+          }, 2600);
+        }
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function renderCompareSnapshotCanvas() {
+        const { saved, direct, routeMeta, maxScale } = resolveCompareSnapshotItems();
+        if (!saved.length) return null;
+
+        const cards = [];
+        if (direct) cards.push({ type: 'direct', data: direct });
+        saved.forEach(s => cards.push({ type: 'stop', data: s }));
+
+        const cols = cards.length <= 3 ? Math.max(1, cards.length) : 2;
+        const rows = Math.ceil(cards.length / cols);
+        const pad = 28;
+        const gap = 18;
+        const cardW = cols === 1 ? 560 : (cols === 2 ? 410 : 330);
+        const cardH = 264;
+        const headerH = 88;
+        const footerH = 44;
+        const width = pad * 2 + cols * cardW + (cols - 1) * gap;
+        const height = headerH + pad + rows * cardH + (rows - 1) * gap + pad + footerH;
+
+        const dpr = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const fontSans = 'Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+
+        // Background
+        ctx.fillStyle = '#F5F7FA';
+        ctx.fillRect(0, 0, width, height);
+
+        // Ocean Teal Header Bar (#007E8C)
+        ctx.fillStyle = '#007E8C';
+        ctx.fillRect(0, 0, width, headerH);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.font = `700 11px ${fontSans}`;
+        ctx.fillText('ROUTELAB COMPARISON SNAPSHOT', pad, 28);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 24px ${fontSans}`;
+        ctx.fillText(`${routeMeta.origin} → ${routeMeta.dest}`, pad, 58);
+
+        const modeTxt = state.profile.ticketMode === 'protected' ? 'Protected Ticket' : 'Separate / Non-Rev';
+        const subMeta = `${routeMeta.date}  ·  ${modeTxt}`;
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = `600 13px ${fontSans}`;
+        ctx.fillText(subMeta, pad, 76);
+
+        const genDate = new Date().toISOString().slice(0, 10);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = `600 12px ${fontSans}`;
+        ctx.fillText(`Generated ${genDate}`, width - pad, 56);
+        ctx.textAlign = 'left';
+
+        function drawAirlineBadge(x, y, code, fallbackName) {
+          const info = getAirlineInfo(code, fallbackName);
+          const bg = (info && info.primaryColor) || '#334155';
+          const fg = (info && info.textColor) || '#FFFFFF';
+          const iata = (info && info.iata) || extractIata(code) || '??';
+          drawRoundedRect(ctx, x, y, 28, 28, 7);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.fillStyle = fg;
+          ctx.font = `800 11px ${fontSans}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(iata.slice(0, 2), x + 14, y + 18);
+          ctx.textAlign = 'left';
+        }
+
+        function truncText(str, maxW) {
+          let s = String(str || '');
+          if (ctx.measureText(s).width <= maxW) return s;
+          while (s.length > 3 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+          return s + '…';
+        }
+
+        cards.forEach((item, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const cx = pad + col * (cardW + gap);
+          const cy = headerH + pad + row * (cardH + gap);
+
+          // Card surface
+          drawRoundedRect(ctx, cx, cy, cardW, cardH, 16);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.lineWidth = item.type === 'direct' ? 2 : 1;
+          ctx.strokeStyle = item.type === 'direct' ? '#007E8C' : '#E2E8F0';
+          ctx.stroke();
+
+          const innerX = cx + 18;
+          const innerW = cardW - 36;
+
+          if (item.type === 'direct') {
+            const d = item.data;
+            // Badge
+            drawRoundedRect(ctx, innerX, cy + 16, 152, 26, 13);
+            ctx.fillStyle = '#158054';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `700 11.5px ${fontSans}`;
+            ctx.fillText('Pinned Direct Baseline', innerX + 12, cy + 33);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#007E8C';
+            ctx.font = `800 13px ${fontSans}`;
+            ctx.fillText(d.code, cx + cardW - 18, cy + 34);
+            ctx.textAlign = 'left';
+
+            // Duration
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `800 26px ${fontSans}`;
+            ctx.fillText(fmtDur(d.durationMin), innerX, cy + 74);
+
+            ctx.fillStyle = '#059669';
+            ctx.font = `700 12px ${fontSans}`;
+            ctx.fillText('Nonstop · 0 Stops', innerX + 120, cy + 72);
+
+            // Proportional bar
+            const barY = cy + 92;
+            const barW = Math.max(40, (d.durationMin / maxScale) * innerW);
+            drawRoundedRect(ctx, innerX, barY, innerW, 14, 7);
+            ctx.fillStyle = '#F1F5F9';
+            ctx.fill();
+            drawRoundedRect(ctx, innerX, barY, barW, 14, 7);
+            ctx.fillStyle = '#1D8A8A';
+            ctx.fill();
+
+            // Flight detail
+            drawAirlineBadge(innerX, cy + 126, d.code, d.airline);
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `800 14px ${fontSans}`;
+            ctx.fillText(`${routeMeta.origin} ${extractHHMM(d.depLocal)} → ${routeMeta.dest} ${extractHHMM(d.arrLocal)}`, innerX + 38, cy + 140);
+            ctx.fillStyle = '#64748B';
+            ctx.font = `600 12px ${fontSans}`;
+            ctx.fillText(truncText(`${d.code} · ${d.airline}`, innerW - 38), innerX + 38, cy + 157);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = `600 12px ${fontSans}`;
+            ctx.fillText('Benchmark for all saved 1-stop connections', innerX, cy + 206);
+          } else {
+            const s = item.data;
+            const sc = s.liveScore;
+            // Solid tier Score Pill
+            const pillText = `${sc.total} · ${sc.tier.label}`;
+            ctx.font = `800 12px ${fontSans}`;
+            const pillW = Math.max(106, ctx.measureText(pillText).width + 24);
+            drawRoundedRect(ctx, innerX, cy + 16, pillW, 26, 8);
+            ctx.fillStyle = sc.tier.pillBg || sc.tier.color || '#0D9488';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(pillText, innerX + 12, cy + 33);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#475569';
+            ctx.font = `800 12px ${fontSans}`;
+            ctx.fillText(`Via ${s.hub}`, cx + cardW - 18, cy + 33);
+            ctx.textAlign = 'left';
+
+            // Total duration + delta
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `800 24px ${fontSans}`;
+            ctx.fillText(fmtDur(s.totalMin), innerX, cy + 72);
+
+            if (direct) {
+              const delta = s.totalMin - direct.durationMin;
+              const deltaStr = `${delta >= 0 ? '+' : '-'}${fmtDur(delta)} vs Direct`;
+              ctx.fillStyle = '#64748B';
+              ctx.font = `700 12px ${fontSans}`;
+              ctx.fillText(deltaStr, innerX + 112, cy + 70);
+            }
+
+            // 3-segment proportional bar
+            const barY = cy + 88;
+            drawRoundedRect(ctx, innerX, barY, innerW, 14, 7);
+            ctx.fillStyle = '#F1F5F9';
+            ctx.fill();
+
+            const w1 = Math.max(8, (s.leg1.durationMin / maxScale) * innerW);
+            const wLay = Math.max(6, (s.layoverMin / maxScale) * innerW);
+            const w2 = Math.max(8, (s.leg2.durationMin / maxScale) * innerW);
+            const layHex = s.tier === 'low' ? '#3DB47A' : (s.tier === 'mid' ? '#EAB308' : (s.tier === 'high' ? '#F08030' : '#EF4444'));
+
+            drawRoundedRect(ctx, innerX, barY, w1, 14, 4);
+            ctx.fillStyle = '#2D7FB8';
+            ctx.fill();
+
+            ctx.fillStyle = layHex;
+            ctx.fillRect(innerX + w1 + 2, barY, Math.max(4, wLay - 2), 14);
+
+            drawRoundedRect(ctx, innerX + w1 + wLay + 2, barY, Math.max(6, Math.min(w2, innerW - w1 - wLay - 2)), 14, 4);
+            ctx.fillStyle = '#1D8A8A';
+            ctx.fill();
+
+            // Leg 1
+            drawAirlineBadge(innerX, cy + 116, s.leg1.code, s.leg1.airline);
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `700 13px ${fontSans}`;
+            ctx.fillText(`${s.origin} ${extractHHMM(s.leg1.depLocal)} → ${s.hub} ${extractHHMM(s.leg1.arrLocal)}`, innerX + 36, cy + 129);
+            ctx.fillStyle = '#64748B';
+            ctx.font = `600 11.5px ${fontSans}`;
+            ctx.fillText(truncText(`${s.leg1.code} · ${s.leg1.airline} · ${fmtDur(s.leg1.durationMin)}`, innerW - 36), innerX + 36, cy + 144);
+
+            // Hub Layover + Terminal
+            drawRoundedRect(ctx, innerX, cy + 156, innerW, 28, 7);
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fill();
+            ctx.fillStyle = '#334155';
+            ctx.font = `700 11.5px ${fontSans}`;
+            ctx.fillText(truncText(`${fmtDur(s.layoverMin)} in ${s.hub} · ${s.termNote}`, innerW - 16), innerX + 10, cy + 174);
+
+            // Leg 2
+            drawAirlineBadge(innerX, cy + 194, s.leg2.code, s.leg2.airline);
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `700 13px ${fontSans}`;
+            ctx.fillText(`${s.hub} ${extractHHMM(s.leg2.depLocal)} → ${s.dest} ${extractHHMM(s.leg2.arrLocal)}`, innerX + 36, cy + 207);
+            ctx.fillStyle = '#64748B';
+            ctx.font = `600 11.5px ${fontSans}`;
+            ctx.fillText(truncText(`${s.leg2.code} · ${s.leg2.airline} · ${fmtDur(s.leg2.durationMin)}`, innerW - 36), innerX + 36, cy + 222);
+
+            // Plan B backup footer inside card
+            const backupTxt = sc.backupCount > 0 ? `+${sc.backupCount} backups today` : 'Last flight today';
+            ctx.fillStyle = sc.backupCount > 0 ? '#047857' : '#B45309';
+            ctx.font = `700 11.5px ${fontSans}`;
+            ctx.fillText(backupTxt, innerX, cy + 249);
+          }
+        });
+
+        // Bottom Footer
+        ctx.fillStyle = '#64748B';
+        ctx.font = `600 11.5px ${fontSans}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Planned with RouteLab · Schedule snapshot — verify live loads before listing', width / 2, height - 18);
+        ctx.textAlign = 'left';
+
+        return { canvas, filename: `routelab-compare-${routeMeta.origin}-${routeMeta.dest}-${routeMeta.date}.png` };
+      }
+
+      async function exportComparePng() {
+        if (el.exportDropdown) el.exportDropdown.classList.add('hidden');
+        const built = renderCompareSnapshotCanvas();
+        if (!built) return;
+
+        const { canvas, filename } = built;
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) return;
+
+        try {
+          const pngFile = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+            await navigator.share({ files: [pngFile], title: 'RouteLab Route Comparison' });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      // Expose canvas generator hook for verification/testing without side effects
+      window.__routeLabBuildSnapshotCanvas = renderCompareSnapshotCanvas;
 
       function renderBackendTab() {
         el.inputScriptUrl.value = state.scriptUrl;
@@ -5912,9 +7454,12 @@
           el.browserCacheList.innerHTML = keys.map(k => {
             const item = store[k];
             const minsAgo = Math.round((Date.now() - item.savedAt) / 60000);
+            const countLabel = Array.isArray(item.data)
+              ? `${item.data.length} flts`
+              : (item.data && item.data.byTo ? `${Object.keys(item.data.byTo).length} routes` : 'cached');
             return `
               <div class="mct-chip tabular" style="font-weight:600;">
-                <span>${esc(k)} (${(item.data || []).length} flts)</span>
+                <span>${esc(k)} (${countLabel})</span>
                 <span style="color:var(--ink-muted);">${minsAgo}m ago</span>
               </div>
             `;
@@ -5922,13 +7467,18 @@
         }
 
         if (el.backendDiagnosticsGrid) {
+          const lpSeatsCount = Object.keys((LOAD_PRESSURE_DB && LOAD_PRESSURE_DB.aircraftSeats) || {}).filter(k => k !== 'default').length;
+          const lpCountriesCount = Object.keys((LOAD_PRESSURE_DB && LOAD_PRESSURE_DB.countryToRegion) || {}).length;
           const diagRows = [
-            ['API Mode', state.scriptUrl ? 'Live AeroDataBox v3' : 'Demo / Offline Sample'],
-            ['Last Search', state.telemetryText || 'Standby (0 calls)'],
+            ['API Mode', state.scriptUrl ? 'Live AeroDataBox v4' : 'Demo / Offline Sample'],
+            ['Plan Route', state.telemetryText || 'Standby (0 calls)'],
+            ['Go Anywhere', state.goAnywhere.telemetryText || 'Standby (0 calls)'],
+            ['Back to Base', state.backToBase.telemetryText || 'Standby (0 calls)'],
             ['Nearby Escape', state.nearbyEscape.cacheNote || 'Not queried'],
             ['Airlines DB', `${Object.keys(AIRLINES_DB || {}).length} carriers`],
             ['Airports DB', `${Object.keys((AIRPORTS_DB && AIRPORTS_DB.byIata) || {}).length} airports`],
             ['Hubs DB', `${Object.keys((HUBS_DB && HUBS_DB.byIata) || {}).length} hubs`],
+            ['Load Pressure DB', `${LOAD_PRESSURE_LOADED ? 'Loaded' : 'Fallback'} · ${lpSeatsCount} aircraft · ${lpCountriesCount} countries`],
             ['Passports DB', `${((PASSPORTS_DB && PASSPORTS_DB.passports) || []).length} passports · ${((PASSPORTS_DB && PASSPORTS_DB.activeCredentials) || []).length} creds`],
             ['Alliances DB', `${Object.keys((ALLIANCES_DB && ALLIANCES_DB.byId) || {}).length} alliances`]
           ];
@@ -5954,6 +7504,1418 @@
               </div>
             `).join('');
         el.mctRefGrid.innerHTML = hubEntries;
+      }
+
+      // =========================================================================
+      // 11C. MODE SWITCHER (0 API CALLS — PRESERVES LOADED RESULTS PER MODE)
+      // =========================================================================
+      function switchMode(mode) {
+        if (!['planRoute', 'goAnywhere', 'backToBase'].includes(mode)) return;
+        state.activeMode = mode;
+        document.querySelectorAll('.mode-tile[data-mode]').forEach(btn => {
+          const isAct = btn.dataset.mode === mode;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        el.modePlanRoute.classList.toggle('hidden', mode !== 'planRoute');
+        el.modeGoAnywhere.classList.toggle('hidden', mode !== 'goAnywhere');
+        el.modeBackToBase.classList.toggle('hidden', mode !== 'backToBase');
+        if (mode === 'goAnywhere') validateGaForm();
+        if (mode === 'backToBase') validateB2bForm();
+        updateCompareBadges();
+      }
+
+      // =========================================================================
+      // 11D. MODE 2: GO ANYWHERE — 4-PILLAR "RETURN EASILY" ENGINE
+      // =========================================================================
+      const MEGA_HUB_RESILIENCE_SET = new Set([
+        'LHR', 'DXB', 'AUH', 'DOH', 'JFK', 'SIN', 'FRA', 'AMS', 'CDG', 'IST',
+        'MAD', 'BKK', 'HKG', 'ORD', 'ATL', 'DFW', 'LAX', 'ICN', 'HND', 'NRT',
+        'BOM', 'DEL', 'SYD', 'MIA', 'YYZ', 'MUC', 'ZRH', 'BCN', 'FCO', 'KUL'
+      ]);
+
+      function lookupAircraftCapacity(aircraftModel) {
+        const db = (LOAD_PRESSURE_DB && LOAD_PRESSURE_DB.aircraftSeats) || {};
+        const def = db.default || { seats: 180, widebody: false };
+        if (!aircraftModel || aircraftModel === '—' || aircraftModel === '-') {
+          return { seats: def.seats, widebody: def.widebody, known: false, matchedKey: 'default' };
+        }
+        const norm = String(aircraftModel).toUpperCase()
+          .replace(/BOEING\s+/g, 'B')
+          .replace(/AIRBUS\s+/g, '')
+          .replace(/EMBRAER\s+/g, 'E')
+          .replace(/BOMBARDIER\s+/g, '')
+          .trim();
+
+        const keys = Object.keys(db).filter(k => k !== 'default').sort((a, b) => b.length - a.length);
+        for (const k of keys) {
+          const ku = k.toUpperCase();
+          if (norm.includes(ku) || String(aircraftModel).toUpperCase().includes(ku)) {
+            return { seats: db[k].seats, widebody: Boolean(db[k].widebody), known: true, matchedKey: k };
+          }
+        }
+        return { seats: def.seats, widebody: def.widebody, known: false, matchedKey: 'default' };
+      }
+
+      function getWeekdayKey(isoDate) {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dow];
+      }
+
+      function updateGaReturnDayHint() {
+        const ga = state.goAnywhere;
+        const retDate = addDaysISO(ga.date || getTomorrowISO(), ga.stayDays || 3);
+        const dow = getWeekdayKey(retDate);
+        if (el.gaReturnDayHint) {
+          el.gaReturnDayHint.textContent = `Est. return: ${dow} ${retDate}`;
+        }
+      }
+
+      function validateGaForm() {
+        const orig = el.gaInputOrigin.value.trim().toUpperCase();
+        const win = el.gaSelectWindow.value || 'pm';
+        const ok = isIata(orig);
+        el.gaInputOrigin.classList.toggle('is-invalid', Boolean(orig && !ok));
+        if (orig && !ok) {
+          el.gaValidationText.textContent = 'Departure airport must be a 3-letter IATA code (e.g. DOH).';
+          el.gaValidationBar.classList.remove('hidden');
+        } else {
+          el.gaValidationBar.classList.add('hidden');
+        }
+        el.btnGaDiscover.disabled = !ok || state.goAnywhere.isLoading;
+        const depUnits = win === 'any' ? 4 : 2;
+        if (el.gaCostBadge) {
+          el.gaCostBadge.textContent = `≤${depUnits}u + 6u weekly stats · 0 if cached`;
+          el.gaCostBadge.classList.toggle('hidden', !state.scriptUrl);
+        }
+        updateGaReturnDayHint();
+        return ok;
+      }
+
+      function scoreReturnEasily(destItem) {
+        const ga = state.goAnywhere;
+        const destIata = destItem.to;
+        const origMeta = getAirportMeta(ga.origin);
+        const destMeta = getAirportMeta(destIata);
+        const destCountry = (destMeta && destMeta.country) || destItem.country || '';
+        const origCountry = (origMeta && origMeta.country) || '';
+        const returnDate = addDaysISO(ga.date, ga.stayDays);
+        const returnDow = getWeekdayKey(returnDate);
+        const returnMonthIdx = Math.max(0, Math.min(11, Number(returnDate.slice(5, 7)) - 1));
+
+        const routeStat = (ga.routesByTo && ga.routesByTo[destIata]) || null;
+        const verifyKey = `${destIata}_${returnDate}`;
+        const verified = ga.verifiedReturns[verifyKey] || null;
+
+        // 1. PILLAR 1: Direct Return Depth (35 pts)
+        const avgDaily = verified
+          ? verified.count
+          : (routeStat && routeStat.avgDailyFlights != null ? Number(routeStat.avgDailyFlights) : destItem.flights.length);
+        let p1 = 4;
+        if (avgDaily >= 4.0) p1 = 35;
+        else if (avgDaily >= 2.5) p1 = 29;
+        else if (avgDaily >= 1.5) p1 = 23;
+        else if (avgDaily >= 1.0) p1 = 16;
+        else if (avgDaily >= 0.5) p1 = 10;
+
+        // 2. PILLAR 2: Standby Seat & Load Ease (25 pts = Gauge 10 + Load 15)
+        let bestCap = { seats: 180, widebody: false, known: false, matchedKey: 'default' };
+        destItem.flights.forEach(f => {
+          const cap = lookupAircraftCapacity(f.aircraft);
+          if (cap.known && (!bestCap.known || cap.seats > bestCap.seats)) {
+            bestCap = cap;
+          }
+        });
+        const dailySeats = Math.round(avgDaily * bestCap.seats);
+        let p2a = 5;
+        if (bestCap.known) {
+          if (dailySeats >= 1000) p2a = 10;
+          else if (dailySeats >= 600) p2a = 8;
+          else if (dailySeats >= 350) p2a = 6;
+          else if (dailySeats >= 200) p2a = 4;
+          else p2a = 2;
+        }
+
+        const overrideMode = ga.loadOverrides[destIata] || 'auto';
+        const overrideMap = { open: 15, mod: 8, tight: 2, full: 0 };
+        let p2b = 15;
+        let loadExplain = '';
+        if (overrideMode !== 'auto' && overrideMap[overrideMode] != null) {
+          p2b = overrideMap[overrideMode];
+          loadExplain = `Manual override: ${overrideMode.toUpperCase()} (${p2b}/15)`;
+        } else {
+          const region = (LOAD_PRESSURE_DB.countryToRegion && LOAD_PRESSURE_DB.countryToRegion[destCountry]) || 'EUROPE';
+          const seasonArr = (LOAD_PRESSURE_DB.seasonalityByRegion && LOAD_PRESSURE_DB.seasonalityByRegion[region]) || [3,3,3,3,3,3,3,3,3,3,3,3];
+          const seasonLvl = seasonArr[returnMonthIdx] || 3;
+          const seasonPenMap = { 1: 0, 2: 2, 3: 3, 4: 5, 5: 7 };
+          const seasonPen = seasonPenMap[seasonLvl] != null ? seasonPenMap[seasonLvl] : 3;
+
+          const gccCountries = (LOAD_PRESSURE_DB.dayOfWeekPenalty && LOAD_PRESSURE_DB.dayOfWeekPenalty.gccCountries) || ['QA','AE','SA','BH','KW','OM'];
+          const useGcc = gccCountries.includes(origCountry);
+          const dowTable = useGcc
+            ? ((LOAD_PRESSURE_DB.dayOfWeekPenalty && LOAD_PRESSURE_DB.dayOfWeekPenalty.gcc) || { Mon:1, Tue:0, Wed:0, Thu:2, Fri:3, Sat:4, Sun:2 })
+            : ((LOAD_PRESSURE_DB.dayOfWeekPenalty && LOAD_PRESSURE_DB.dayOfWeekPenalty.standard) || { Mon:3, Tue:0, Wed:0, Thu:1, Fri:3, Sat:1, Sun:4 });
+          const dowPen = dowTable[returnDow] != null ? dowTable[returnDow] : 1;
+
+          const routeProfile = (LOAD_PRESSURE_DB.routeOverrides && LOAD_PRESSURE_DB.routeOverrides[destIata]) || 'mixed';
+          const routePenMap = (LOAD_PRESSURE_DB.routeProfilePenalties) || { trunk: 0, mixed: 1, leisure: 3, island: 4 };
+          const routePen = routePenMap[routeProfile] != null ? routePenMap[routeProfile] : 1;
+
+          p2b = Math.max(1, 15 - seasonPen - dowPen - routePen);
+          loadExplain = `${region} season -${seasonPen} · ${returnDow} (${useGcc ? 'GCC' : 'Std'}) -${dowPen} · ${routeProfile} -${routePen}`;
+        }
+        const p2 = p2a + p2b;
+
+        // 3. PILLAR 3: Backup Escape Net (25 pts = Same-Country Nearby 15 + Hub Resilience 10)
+        const { nearby } = findSameCountryNearbyAirports(destIata, 350);
+        const nearbyDirects = nearby.filter(ap => ga.routesByTo && ga.routesByTo[ap.iata]);
+        let p3a = 0;
+        if (nearbyDirects.length >= 2) p3a = 15;
+        else if (nearbyDirects.length === 1) p3a = 10;
+
+        const hubRec = (HUBS_DB && HUBS_DB.byIata && HUBS_DB.byIata[destIata]) || null;
+        let p3b = 2;
+        let hubResLabel = 'Spoke / Unprofiled';
+        if (hubRec) {
+          const isMega = MEGA_HUB_RESILIENCE_SET.has(destIata) || (Array.isArray(hubRec.alliances) && hubRec.alliances.length >= 2);
+          p3b = isMega ? 10 : 6;
+          hubResLabel = isMega ? 'Major Multi-Hub' : 'Profiled Hub';
+        }
+        const p3 = p3a + p3b;
+
+        // 4. PILLAR 4: Carrier & ZED Diversity (15 pts = Operators 9 + Preferred/Alliance 6)
+        const operatorSet = new Set();
+        if (routeStat && Array.isArray(routeStat.operators)) {
+          routeStat.operators.forEach(op => {
+            const c = String(op.iata || op.name || '').toUpperCase();
+            if (c) operatorSet.add(c);
+          });
+        }
+        destItem.flights.forEach(f => {
+          const c = extractIata(f.code) || f.airline;
+          if (c) operatorSet.add(c);
+        });
+        const opCount = operatorSet.size;
+        const p4a = opCount >= 3 ? 9 : (opCount === 2 ? 6 : 3);
+
+        const effPref = getEffectivePreferredCarriers();
+        let p4b = 1;
+        let prefCarrierCount = 0;
+        let hasAnyAlliance = false;
+        const prefAlSet = new Set(state.profile.preferredAlliances || []);
+
+        operatorSet.forEach(code => {
+          const al = MEMBER_TO_ALLIANCE[code] || getCarrierAlliance(code, '');
+          if (al) hasAnyAlliance = true;
+          if (effPref.has(code) || (al && prefAlSet.has(al))) prefCarrierCount++;
+        });
+
+        if (effPref.size > 0) {
+          if (prefCarrierCount >= 2) p4b = 6;
+          else if (prefCarrierCount === 1) p4b = 4;
+          else p4b = 0;
+        } else {
+          p4b = hasAnyAlliance ? 3 : 1;
+        }
+        const p4 = p4a + p4b;
+
+        let total = Math.max(0, Math.min(100, p1 + p2 + p3 + p4));
+        let sparseGate = false;
+        if (avgDaily < 0.5 && nearbyDirects.length === 0) {
+          total = Math.min(total, 48);
+          sparseGate = true;
+        }
+
+        let tier = { label: 'Tight Return', color: '#DC2626', bg: '#FEF2F2', border: '#FECACA', icon: 'alert' };
+        if (total >= 80) tier = { label: 'Effortless', color: '#059669', bg: '#ECFDF5', border: '#A7F3D0', icon: 'check' };
+        else if (total >= 62) tier = { label: 'Easy', color: '#0D9488', bg: '#F0FDFA', border: '#99F6E4', icon: 'clock' };
+        else if (total >= 45) tier = { label: 'Plan Ahead', color: '#D97706', bg: '#FFFBEB', border: '#FDE68A', icon: 'warn' };
+
+        return {
+          total,
+          tier,
+          sparseGate,
+          avgDaily,
+          verified: Boolean(verified),
+          returnDate,
+          returnDow,
+          p1,
+          p2, p2a, p2b,
+          dailySeats,
+          widebody: bestCap.widebody,
+          aircraftSeats: bestCap.seats,
+          overrideMode,
+          loadExplain,
+          p3, p3a, p3b,
+          nearbyDirects,
+          hubResLabel,
+          p4, p4a, p4b,
+          opCount,
+          hasPrefMatch: effPref.size > 0 ? prefCarrierCount > 0 : hasAnyAlliance
+        };
+      }
+
+      function generateGoAnywhereSample(dateISO) {
+        const specs = [
+          // DXB (High freq trunk + AUH/SHJ nearby)
+          ['DOH', 'DXB', 'QR 1008', 'Qatar Airways', '13:30', 75, 'T1', 'T1', 'Airbus A350-900'],
+          ['DOH', 'DXB', 'FZ 16', 'flydubai', '16:15', 75, 'T1', 'T2', 'Boeing 737 MAX 8'],
+          ['DOH', 'DXB', 'EK 842', 'Emirates', '19:40', 75, 'T1', 'T3', 'Boeing 777-300ER'],
+          ['DOH', 'DXB', 'QR 1018', 'Qatar Airways', '22:10', 75, 'T1', 'T1', 'Boeing 787-9'],
+          // LHR (Ultra-deep trunk + LGW/MAN nearby + multi-carrier)
+          ['DOH', 'LHR', 'QR 7', 'Qatar Airways', '12:15', 455, 'T1', 'T4', 'Airbus A350-1000'],
+          ['DOH', 'LHR', 'BA 124', 'British Airways', '14:30', 460, 'T1', 'T5', 'Boeing 787-9'],
+          ['DOH', 'LHR', 'QR 11', 'Qatar Airways', '15:40', 455, 'T1', 'T4', 'Airbus A380-800'],
+          ['DOH', 'LHR', 'QR 15', 'Qatar Airways', '18:30', 455, 'T1', 'T4', 'Boeing 777-300ER'],
+          // BKK (High widebody freq + HKT nearby)
+          ['DOH', 'BKK', 'QR 830', 'Qatar Airways', '14:05', 410, 'T1', 'M', 'Airbus A380-800'],
+          ['DOH', 'BKK', 'QR 836', 'Qatar Airways', '20:15', 410, 'T1', 'M', 'Boeing 777-300ER'],
+          // BOM (High freq + AMD/HYD/BLR nearby)
+          ['DOH', 'BOM', 'QR 556', 'Qatar Airways', '19:35', 225, 'T1', 'T2', 'Boeing 787-8'],
+          ['DOH', 'BOM', 'AI 972', 'Air India', '20:45', 230, 'T1', 'T2', 'Airbus A321'],
+          ['DOH', 'BOM', '6E 1344', 'IndiGo', '22:30', 235, 'T1', 'T2', 'Airbus A320'],
+          // MAD (Solid trunk + BCN/AGP)
+          ['DOH', 'MAD', 'IB 6700', 'Iberia', '14:55', 455, 'T1', 'T4S', 'Airbus A330-200'],
+          ['DOH', 'MAD', 'QR 151', 'Qatar Airways', '15:30', 455, 'T1', 'T4S', 'Boeing 787-9'],
+          // IST (Deep Star+oneworld trunk)
+          ['DOH', 'IST', 'QR 245', 'Qatar Airways', '13:45', 275, 'T1', 'I', 'Airbus A330-300'],
+          ['DOH', 'IST', 'TK 781', 'Turkish Airlines', '15:10', 275, 'T1', 'I', 'Airbus A321'],
+          ['DOH', 'IST', 'QR 241', 'Qatar Airways', '20:30', 275, 'T1', 'I', 'Boeing 787-8'],
+          // CMB (Mixed Indian Ocean)
+          ['DOH', 'CMB', 'QR 668', 'Qatar Airways', '19:10', 295, 'T1', 'M', 'Airbus A350-900'],
+          ['DOH', 'CMB', 'UL 218', 'SriLankan Airlines', '21:55', 300, 'T1', 'M', 'Airbus A330-300'],
+          // MLE (Island non-rev trap — 0 nearby alternates, island load penalty)
+          ['DOH', 'MLE', 'QR 674', 'Qatar Airways', '19:05', 290, 'T1', 'M', 'Boeing 777-200ER']
+        ];
+
+        const routesByTo = {
+          DXB: { to: 'DXB', city: 'Dubai', country: 'AE', avgDailyFlights: 8.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'EK', name: 'Emirates' }, { iata: 'FZ', name: 'flydubai' }] },
+          AUH: { to: 'AUH', city: 'Abu Dhabi', country: 'AE', avgDailyFlights: 5.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'EY', name: 'Etihad Airways' }] },
+          SHJ: { to: 'SHJ', city: 'Sharjah', country: 'AE', avgDailyFlights: 3.0, operators: [{ iata: 'G9', name: 'Air Arabia' }, { iata: 'QR', name: 'Qatar Airways' }] },
+          LHR: { to: 'LHR', city: 'London', country: 'GB', avgDailyFlights: 7.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'BA', name: 'British Airways' }] },
+          LGW: { to: 'LGW', city: 'London Gatwick', country: 'GB', avgDailyFlights: 2.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }] },
+          MAN: { to: 'MAN', city: 'Manchester', country: 'GB', avgDailyFlights: 2.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }] },
+          BHX: { to: 'BHX', city: 'Birmingham', country: 'GB', avgDailyFlights: 1.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }] },
+          BKK: { to: 'BKK', city: 'Bangkok', country: 'TH', avgDailyFlights: 4.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'TG', name: 'Thai Airways' }] },
+          HKT: { to: 'HKT', city: 'Phuket', country: 'TH', avgDailyFlights: 2.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }] },
+          BOM: { to: 'BOM', city: 'Mumbai', country: 'IN', avgDailyFlights: 4.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'AI', name: 'Air India' }, { iata: '6E', name: 'IndiGo' }] },
+          AMD: { to: 'AMD', city: 'Ahmedabad', country: 'IN', avgDailyFlights: 1.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }] },
+          DEL: { to: 'DEL', city: 'Delhi', country: 'IN', avgDailyFlights: 4.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'AI', name: 'Air India' }, { iata: '6E', name: 'IndiGo' }] },
+          MAD: { to: 'MAD', city: 'Madrid', country: 'ES', avgDailyFlights: 3.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'IB', name: 'Iberia' }] },
+          BCN: { to: 'BCN', city: 'Barcelona', country: 'ES', avgDailyFlights: 2.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }] },
+          IST: { to: 'IST', city: 'Istanbul', country: 'TR', avgDailyFlights: 4.5, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'TK', name: 'Turkish Airlines' }] },
+          CMB: { to: 'CMB', city: 'Colombo', country: 'LK', avgDailyFlights: 3.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }, { iata: 'UL', name: 'SriLankan Airlines' }] },
+          MLE: { to: 'MLE', city: 'Malé', country: 'MV', avgDailyFlights: 2.0, operators: [{ iata: 'QR', name: 'Qatar Airways' }] }
+        };
+
+        return {
+          depFlights: specs.map(s => buildSampleFlight(dateISO, s)),
+          routesByTo
+        };
+      }
+
+      function filterGaFlightsByWindow(flights, win) {
+        return (flights || []).filter(f => {
+          const hhmm = extractHHMM(f.depLocal);
+          if (!hhmm || hhmm === '--:--') return true;
+          if (win === 'am') return hhmm >= '00:00' && hhmm <= '11:59';
+          if (win === 'pm') return hhmm >= '12:00' && hhmm <= '23:59';
+          if (win === 'late') return hhmm >= '19:00' && hhmm <= '23:59';
+          return true;
+        });
+      }
+
+      async function fetchGaBucket(origin, date, bucket) {
+        const cacheKey = `DEP_${origin}_${date}_${bucket}`;
+        if (!state.forceRefresh) {
+          const cached = getBrowserCache(cacheKey, BROWSER_CACHE_TTL_MS);
+          if (cached) return { flights: cached, cacheSource: 'browser', unitsSpent: 0 };
+        }
+        const refreshParam = state.forceRefresh ? '&refresh=1' : '';
+        const url = `${state.scriptUrl}?airport=${encodeURIComponent(origin)}&date=${encodeURIComponent(date)}&direction=Departure&bucket=${bucket}${refreshParam}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} from proxy`);
+        const json = await res.json();
+        if (json.status === 'error') throw new Error(json.message || 'Proxy error');
+        const flights = Array.isArray(json.flights) ? json.flights : [];
+        setBrowserCache(cacheKey, flights);
+        return { flights, cacheSource: json.cacheSource || 'live', unitsSpent: Number(json.unitsSpent || 0) };
+      }
+
+      async function fetchGaRoutesStats(origin) {
+        const cacheKey = `ROUTES_${origin}`;
+        if (!state.forceRefresh) {
+          const cached = getBrowserCache(cacheKey, ROUTES_CACHE_TTL_MS);
+          if (cached) return { byTo: cached.byTo || {}, cacheSource: 'browser', unitsSpent: 0 };
+        }
+        const refreshParam = state.forceRefresh ? '&refresh=1' : '';
+        const url = `${state.scriptUrl}?action=routes&airport=${encodeURIComponent(origin)}${refreshParam}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} from proxy`);
+        const json = await res.json();
+        if (json.status === 'error') throw new Error(json.message || 'Proxy error');
+        const payload = { routes: json.routes || [], byTo: json.byTo || {} };
+        setBrowserCache(cacheKey, payload);
+        return { byTo: payload.byTo, cacheSource: json.cacheSource || 'live', unitsSpent: Number(json.unitsSpent || 0) };
+      }
+
+      async function discoverGoAnywhere() {
+        el.gaErrorBanner.classList.add('hidden');
+        if (!validateGaForm()) return;
+
+        const ga = state.goAnywhere;
+        ga.origin = el.gaInputOrigin.value.trim().toUpperCase();
+        ga.date = el.gaInputDate.value || getTomorrowISO();
+        ga.window = el.gaSelectWindow.value || 'pm';
+        ga.expandedDests = new Set();
+
+        if (!state.scriptUrl) {
+          loadGoAnywhereSample();
+          return;
+        }
+
+        ga.isLoading = true;
+        validateGaForm();
+        updateStatusPill('fetching', 'Discovering...');
+        el.gaStandbyCard.classList.add('hidden');
+        el.gaResultsWorkspace.classList.add('hidden');
+        el.gaLoadingSkeleton.classList.remove('hidden');
+
+        try {
+          const neededBuckets = ga.window === 'any' ? ['AM', 'PM'] : (ga.window === 'am' ? ['AM'] : ['PM']);
+          const [routesRes, ...bucketResults] = await Promise.all([
+            fetchGaRoutesStats(ga.origin),
+            ...neededBuckets.map(b => fetchGaBucket(ga.origin, ga.date, b))
+          ]);
+
+          let combined = [];
+          let units = routesRes.unitsSpent;
+          const sources = new Set([routesRes.cacheSource]);
+          bucketResults.forEach(r => {
+            combined = combined.concat(r.flights);
+            units += r.unitsSpent;
+            sources.add(r.cacheSource);
+          });
+
+          const seen = new Set();
+          ga.depFlights = combined.filter(f => {
+            if (!f || !f.id || seen.has(f.id)) return false;
+            seen.add(f.id);
+            return true;
+          });
+          ga.routesByTo = routesRes.byTo || {};
+          ga.dataSource = 'live';
+          ga.hasResults = true;
+          state.sessionUnits += units;
+          ga.telemetryText = `Live ${ga.origin} (${ga.window.toUpperCase()}) · ${units}u (${[...sources].join('/')}) · ${ga.date}`;
+
+          updateStatusPill('live', 'Live API');
+          el.gaStandbyCard.classList.add('hidden');
+          el.gaResultsWorkspace.classList.remove('hidden');
+          el.btnGaReset.classList.remove('hidden');
+          renderGoAnywhereResults();
+        } catch (err) {
+          updateStatusPill('error', 'API Error');
+          el.gaErrorText.textContent = `Could not discover destinations: ${err.message}`;
+          el.gaErrorBanner.classList.remove('hidden');
+          el.gaStandbyCard.classList.remove('hidden');
+        } finally {
+          ga.isLoading = false;
+          el.gaLoadingSkeleton.classList.add('hidden');
+          validateGaForm();
+          renderBackendTab();
+        }
+      }
+
+      function loadGoAnywhereSample() {
+        el.gaErrorBanner.classList.add('hidden');
+        const ga = state.goAnywhere;
+        ga.origin = 'DOH';
+        ga.date = el.gaInputDate.value || getTomorrowISO();
+        ga.window = 'pm';
+        el.gaInputOrigin.value = 'DOH';
+        el.gaSelectWindow.value = 'pm';
+
+        const sample = generateGoAnywhereSample(ga.date);
+        ga.depFlights = sample.depFlights;
+        ga.routesByTo = sample.routesByTo;
+        ga.verifiedReturns = {};
+        ga.loadOverrides = {};
+        ga.expandedDests = new Set();
+        ga.dataSource = 'sample';
+        ga.hasResults = true;
+        ga.telemetryText = `Offline Sample (DOH PM Wave · 8 destinations) · 0 units`;
+
+        el.gaStandbyCard.classList.add('hidden');
+        el.gaResultsWorkspace.classList.remove('hidden');
+        el.btnGaReset.classList.remove('hidden');
+        validateGaForm();
+        renderGoAnywhereResults();
+        renderBackendTab();
+      }
+
+      async function verifyGaExactReturn(destIata) {
+        const ga = state.goAnywhere;
+        const returnDate = addDaysISO(ga.date, ga.stayDays);
+        const vKey = `${destIata}_${returnDate}`;
+
+        if (!state.scriptUrl || ga.dataSource === 'sample') {
+          const stat = ga.routesByTo[destIata];
+          const est = stat ? Math.max(1, Math.round(stat.avgDailyFlights)) : 1;
+          ga.verifiedReturns[vKey] = { count: est, flights: [] };
+          renderGoAnywhereResults();
+          return;
+        }
+
+        const arrCacheKey = `ARR_${ga.origin}_${returnDate}`;
+        ga.verifyingDest = destIata;
+        renderGoAnywhereResults();
+        try {
+          let arrivals = !state.forceRefresh ? getBrowserCache(arrCacheKey, BROWSER_CACHE_TTL_MS) : null;
+          let units = 0;
+          if (!arrivals) {
+            const refreshParam = state.forceRefresh ? '&refresh=1' : '';
+            const url = `${state.scriptUrl}?airport=${encodeURIComponent(ga.origin)}&date=${encodeURIComponent(returnDate)}&direction=Arrival${refreshParam}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (json.status === 'error') throw new Error(json.message || 'Proxy error');
+            arrivals = Array.isArray(json.flights) ? json.flights : [];
+            setBrowserCache(arrCacheKey, arrivals);
+            units = Number(json.unitsSpent || 0);
+            state.sessionUnits += units;
+          }
+          const matching = arrivals.filter(f => f.from === destIata);
+          ga.verifiedReturns[vKey] = { count: matching.length, flights: matching };
+          renderBackendTab();
+        } catch (err) {
+          el.gaErrorText.textContent = `Could not verify ${destIata} → ${ga.origin} on ${returnDate}: ${err.message}`;
+          el.gaErrorBanner.classList.remove('hidden');
+        } finally {
+          ga.verifyingDest = null;
+          renderGoAnywhereResults();
+        }
+      }
+
+      function renderGoAnywhereResults() {
+        const ga = state.goAnywhere;
+        if (!ga.hasResults) return;
+        updateGaReturnDayHint();
+
+        const effPref = getEffectivePreferredCarriers();
+        el.btnGaPrefOnly.classList.toggle('hidden', effPref.size === 0);
+        el.btnGaPrefOnly.classList.toggle('active', ga.prefOnly);
+        el.btnGaPrefOnly.style.backgroundColor = ga.prefOnly ? '#5C2D91' : '#FAF8FF';
+        el.btnGaPrefOnly.style.color = ga.prefOnly ? '#FFFFFF' : '#5C2D91';
+
+        const windowedFlights = filterGaFlightsByWindow(ga.depFlights, ga.window);
+        const byDest = {};
+        windowedFlights.forEach(f => {
+          if (!f.to || f.to === ga.origin) return;
+          if (!byDest[f.to]) {
+            const meta = getAirportMeta(f.to);
+            const rStat = ga.routesByTo[f.to];
+            byDest[f.to] = {
+              to: f.to,
+              city: (meta && meta.city) || (rStat && rStat.city) || AIRPORT_NAMES[f.to] || f.to,
+              name: (meta && meta.name) || (rStat && rStat.name) || f.to,
+              country: (meta && meta.country) || (rStat && rStat.country) || '',
+              flights: []
+            };
+          }
+          byDest[f.to].flights.push(f);
+        });
+
+        let items = Object.values(byDest).map(d => {
+          d.flights.sort((a, b) => (parseUtcMs(a.depUtc) || 0) - (parseUtcMs(b.depUtc) || 0));
+          const durations = d.flights.map(f => f.durationMin).filter(n => n != null && n > 0);
+          d.minDurMin = durations.length ? Math.min(...durations) : null;
+          d.score = scoreReturnEasily(d);
+          return d;
+        });
+
+        // Apply filters
+        if (ga.durFilter === 'short') items = items.filter(d => d.minDurMin != null && d.minDurMin < 210);
+        else if (ga.durFilter === 'mid') items = items.filter(d => d.minDurMin != null && d.minDurMin >= 210 && d.minDurMin <= 390);
+        else if (ga.durFilter === 'long') items = items.filter(d => d.minDurMin != null && d.minDurMin > 390);
+
+        if (ga.prefOnly && effPref.size > 0) {
+          items = items.filter(d => d.score.hasPrefMatch);
+        }
+
+        const q = (ga.searchQuery || '').trim().toLowerCase();
+        if (q) {
+          items = items.filter(d =>
+            d.to.toLowerCase().includes(q) ||
+            d.city.toLowerCase().includes(q) ||
+            d.country.toLowerCase().includes(q) ||
+            d.name.toLowerCase().includes(q)
+          );
+        }
+
+        items.sort((a, b) => {
+          if (ga.sortBy === 'freq') return b.score.avgDaily - a.score.avgDaily || b.score.total - a.score.total;
+          if (ga.sortBy === 'duration') return (a.minDurMin || 99999) - (b.minDurMin || 99999);
+          return b.score.total - a.score.total || b.score.avgDaily - a.score.avgDaily;
+        });
+
+        const retDate = addDaysISO(ga.date, ga.stayDays);
+        el.gaSummaryLine.textContent = `${items.length} ${items.length === 1 ? 'destination' : 'destinations'} from ${ga.origin} on ${ga.date} (${ga.window.toUpperCase()} wave) · ${ga.stayDays}-day stay (return ${getWeekdayKey(retDate)} ${retDate})`;
+
+        if (!items.length) {
+          el.gaDestGrid.innerHTML = `
+            <div class="card" style="padding:28px; text-align:center; grid-column:1/-1; color:var(--ink-secondary); font-size:13px;">
+              No destinations match your active filters. Try widening the flight-time filter or clearing the search box.
+            </div>
+          `;
+          return;
+        }
+
+        const pct = (v, m) => Math.max(0, Math.min(100, Math.round((v / m) * 100)));
+        const barCol = (v, m) => {
+          const r = v / m;
+          return r >= 0.75 ? '#10B981' : (r >= 0.5 ? '#0D9488' : (r >= 0.25 ? '#F59E0B' : '#EF4444'));
+        };
+
+        el.gaDestGrid.innerHTML = items.map(d => {
+          const sc = d.score;
+          const isExp = ga.expandedDests.has(d.to);
+          const uniqueCarriers = [];
+          const seenC = new Set();
+          d.flights.forEach(f => {
+            const c = extractIata(f.code) || f.airline;
+            if (!seenC.has(c)) {
+              seenC.add(c);
+              uniqueCarriers.push(f);
+            }
+          });
+          const firstDep = extractHHMM(d.flights[0].depLocal);
+          const lastDep = extractHHMM(d.flights[d.flights.length - 1].depLocal);
+          const waveStr = d.flights.length > 1 ? `${firstDep}–${lastDep} (${d.flights.length} flts)` : `${firstDep} (1 flt)`;
+          const isVerifying = ga.verifyingDest === d.to;
+
+          const overrideBtns = [
+            ['auto', 'Auto'],
+            ['open', 'Open (15)'],
+            ['mod', 'Mod (8)'],
+            ['tight', 'Tight (2)'],
+            ['full', 'Full (0)']
+          ].map(([val, lbl]) => `
+            <button type="button" class="load-pill-btn ${sc.overrideMode === val ? 'active' : ''}" data-ga-load="${esc(d.to)}" data-load-val="${val}">${lbl}</button>
+          `).join('');
+
+          const expandedHtml = isExp ? `
+            <div class="score-breakdown-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:12.5px;">Return Easily Breakdown (${sc.total}/100 &middot; ${esc(sc.tier.label)})</strong>
+                <button type="button" class="mini-pill-btn" data-ga-verify="${esc(d.to)}" ${isVerifying ? 'disabled' : ''}>
+                  ${isVerifying ? 'Verifying…' : (sc.verified ? `Verified ${sc.returnDate} (${sc.avgDaily} flts)` : 'Verify exact return date (≤4u)')}
+                </button>
+              </div>
+
+              <div class="breakdown-bars">
+                <div class="b-metric">
+                  <div class="b-metric-head tabular"><span>1. Direct Return Depth</span><span>${sc.p1} / 35</span></div>
+                  <div class="b-track"><div class="b-fill" style="width:${pct(sc.p1, 35)}%; background:${barCol(sc.p1, 35)};"></div></div>
+                  <div class="b-sub">${sc.avgDaily.toFixed(1)}/day ${sc.verified ? `live on ${sc.returnDate}` : 'avg direct returns'}</div>
+                </div>
+
+                <div class="b-metric">
+                  <div class="b-metric-head tabular"><span>2. Standby Seat &amp; Load</span><span>${sc.p2} / 25</span></div>
+                  <div class="b-track"><div class="b-fill" style="width:${pct(sc.p2, 25)}%; background:${barCol(sc.p2, 25)};"></div></div>
+                  <div class="b-sub">Gauge ${sc.p2a}/10 (~${sc.dailySeats.toLocaleString()} seats/d) &middot; Load ${sc.p2b}/15 (${esc(sc.loadExplain)})</div>
+                </div>
+
+                <div class="b-metric">
+                  <div class="b-metric-head tabular"><span>3. Backup Escape Net</span><span>${sc.p3} / 25</span></div>
+                  <div class="b-track"><div class="b-fill" style="width:${pct(sc.p3, 25)}%; background:${barCol(sc.p3, 25)};"></div></div>
+                  <div class="b-sub">Nearby direct gateways ${sc.p3a}/15 (${sc.nearbyDirects.length}) &middot; ${esc(sc.hubResLabel)} ${sc.p3b}/10</div>
+                </div>
+
+                <div class="b-metric">
+                  <div class="b-metric-head tabular"><span>4. Carrier &amp; ZED Diversity</span><span>${sc.p4} / 15</span></div>
+                  <div class="b-track"><div class="b-fill" style="width:${pct(sc.p4, 15)}%; background:${barCol(sc.p4, 15)};"></div></div>
+                  <div class="b-sub">${sc.opCount} operating ${sc.opCount === 1 ? 'airline' : 'airlines'} (${sc.p4a}/9) &middot; Alliance/ZED match (${sc.p4b}/6)</div>
+                </div>
+              </div>
+
+              ${sc.nearbyDirects.length ? `
+                <div style="font-size:11.5px; color:var(--ink-secondary);">
+                  <strong>Same-Country Escape Gateways (&le;350 km):</strong>
+                  ${sc.nearbyDirects.map(n => `<span class="ctx-tag tabular" style="margin-left:4px;">${esc(n.iata)} (${n.distKm} km)</span>`).join('')}
+                </div>
+              ` : `<div style="font-size:11.5px; color:#B45309; font-weight:600;">No same-country alternate gateways within 350 km flying direct to ${esc(ga.origin)}.</div>`}
+
+              <div class="backups-list">
+                <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-secondary);">Outbound options (${d.flights.length})</div>
+                ${d.flights.map(f => `
+                  <div class="backup-flight-item tabular">
+                    <span style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      ${renderAirlineLogo(f.code, f.airline, 22, 'chip-logo')}
+                      <strong>${extractHHMM(f.depLocal)} &rarr; ${extractHHMM(f.arrLocal)}</strong>
+                      <span>${esc(f.code)} &middot; ${esc(f.airline)}</span>
+                      ${renderAlliancePill(getCarrierAlliance(f.code, f.airline))}
+                    </span>
+                    <span style="color:var(--ink-secondary); font-weight:600;">${fmtDur(f.durationMin)} &middot; ${esc(f.aircraft)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <article class="card ga-dest-card">
+              <div class="ga-card-head">
+                <div style="min-width:0; flex:1;">
+                  <div class="ga-city-title">
+                    <span>${esc(d.city)}</span>
+                    <span class="ga-iata-tag tabular">${esc(d.to)}</span>
+                    ${d.country ? `<span style="font-size:12px; font-weight:700; color:var(--ink-muted);">${esc(d.country)}</span>` : ''}
+                  </div>
+                  <div class="tabular" style="font-size:12px; font-weight:600; color:var(--ink-secondary); margin-top:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span>Dep ${waveStr}</span>
+                    <span>&middot;</span>
+                    <span>${fmtDur(d.minDurMin)}</span>
+                    <span>&middot;</span>
+                    <strong style="color:#006672;">${sc.avgDaily.toFixed(1)} returns/day${sc.verified ? ' (live)' : ''}</strong>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  ${sc.sparseGate ? `<span class="gate-pill warning">Sparse Return</span>` : ''}
+                  <button type="button" class="score-pill-btn tabular" data-ga-expand="${esc(d.to)}" aria-expanded="${isExp}" style="background-color:${esc(sc.tier.color)}; color:#FFFFFF;" title="Toggle 4-pillar Return Easily breakdown">
+                    ${scorePillIconSvg(sc.tier.icon)}
+                    <span class="score-num">${sc.total}</span>
+                    <span>&middot; ${esc(sc.tier.label)}</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${isExp ? 180 : 0}deg); transition:transform 160ms;"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Carrier Logos + Quick Meta Tags -->
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  ${uniqueCarriers.slice(0, 4).map(f => `
+                    <span style="display:inline-flex; align-items:center; gap:4px;">
+                      ${renderAirlineLogo(f.code, f.airline, 24, 'chip-logo')}
+                      ${renderAlliancePill(getCarrierAlliance(f.code, f.airline))}
+                    </span>
+                  `).join('')}
+                </div>
+                <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                  ${sc.widebody ? `<span class="meta-tag good">Widebody &middot; Multi-Cabin</span>` : ''}
+                  ${sc.nearbyDirects.length ? `<span class="meta-tag tabular">+${sc.nearbyDirects.length} nearby ${sc.nearbyDirects.length === 1 ? 'gateway' : 'gateways'}</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Inline Return Load Override Pills (0 API calls) -->
+              <div class="ga-load-override-row">
+                <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-secondary);">Return Load:</span>
+                <div class="load-pill-group tabular">${overrideBtns}</div>
+              </div>
+
+              ${expandedHtml}
+
+              <!-- 1-Tap Handoffs -->
+              <div class="ga-card-actions">
+                <button type="button" class="handoff-btn primary" data-ga-plan-outbound="${esc(d.to)}">
+                  <span>Plan Outbound &rarr;</span>
+                </button>
+                <button type="button" class="handoff-btn return-btn" data-ga-check-return="${esc(d.to)}">
+                  <span>Check Return Home &#8617;</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 11E. MODE 3: BACK TO BASE — DUTY DEADLINE RECOVERY
+      // =========================================================================
+      function computeB2bBuckets(current, base, deadlineDate, deadlineTime) {
+        const curMeta = getAirportMeta(current);
+        const baseMeta = getAirportMeta(base);
+        const distKm = (curMeta && baseMeta && curMeta.lat != null && baseMeta.lat != null)
+          ? haversineKm(curMeta.lat, curMeta.lon, baseMeta.lat, baseMeta.lon)
+          : 6000;
+        const minFlightHrs = distKm / 850 + 0.75;
+        const maxJourneyHrs = minFlightHrs * 1.7 + 10;
+
+        const [dlH, dlM] = (deadlineTime || '08:00').split(':').map(Number);
+        const [y, m, d] = (deadlineDate || getTomorrowISO()).split('-').map(Number);
+        const deadlineMs = Date.UTC(y, m - 1, d, dlH || 0, dlM || 0);
+
+        // Arrival buckets covering 12–24h ending at deadline
+        const arrBuckets = [];
+        if (dlH < 12) {
+          arrBuckets.push(`${addDaysISO(deadlineDate, -1)}:PM`, `${deadlineDate}:AM`);
+        } else {
+          arrBuckets.push(`${deadlineDate}:AM`, `${deadlineDate}:PM`);
+        }
+
+        // Departure buckets spanning [deadline - maxJourneyHrs, deadline - minFlightHrs]
+        const startMs = deadlineMs - maxJourneyHrs * 3600000;
+        const endMs = deadlineMs - minFlightHrs * 3600000;
+        const depSet = new Set();
+        const addBucketForMs = (ms) => {
+          const dt = new Date(ms);
+          const iso = dt.toISOString().slice(0, 10);
+          const b = dt.getUTCHours() < 12 ? 'AM' : 'PM';
+          depSet.add(`${iso}:${b}`);
+        };
+        for (let t = startMs; t <= endMs; t += 6 * 3600000) addBucketForMs(t);
+        addBucketForMs(endMs);
+
+        const depBuckets = [...depSet].sort().slice(-3);
+        const maxUnits = (depBuckets.length + arrBuckets.length) * 2;
+        return { distKm, minFlightHrs, maxJourneyHrs, depBuckets, arrBuckets, maxUnits };
+      }
+
+      function validateB2bForm() {
+        const cur = el.b2bInputCurrent.value.trim().toUpperCase();
+        const base = el.b2bInputBase.value.trim().toUpperCase();
+        const dDate = el.b2bInputDate.value || addDaysISO(getTomorrowISO(), 1);
+        const dTime = el.b2bInputTime.value || '08:00';
+
+        el.b2bInputCurrent.classList.remove('is-invalid');
+        el.b2bInputBase.classList.remove('is-invalid');
+        let err = '';
+        let ok = true;
+
+        if (!cur || !base) ok = false;
+        if (cur && !isIata(cur)) {
+          err = 'Current Location must be a 3-letter IATA code (e.g. MIA).';
+          el.b2bInputCurrent.classList.add('is-invalid');
+          ok = false;
+        } else if (base && !isIata(base)) {
+          err = 'Base Airport must be a 3-letter IATA code (e.g. DOH).';
+          el.b2bInputBase.classList.add('is-invalid');
+          ok = false;
+        } else if (cur && base && cur === base) {
+          err = 'Current Location and Base Airport cannot be the same.';
+          el.b2bInputCurrent.classList.add('is-invalid');
+          el.b2bInputBase.classList.add('is-invalid');
+          ok = false;
+        }
+
+        if (err) {
+          el.b2bValidationText.textContent = err;
+          el.b2bValidationBar.classList.remove('hidden');
+        } else {
+          el.b2bValidationBar.classList.add('hidden');
+        }
+
+        el.btnB2bSearch.disabled = !ok || state.backToBase.isLoading;
+
+        if (ok) {
+          const plan = computeB2bBuckets(cur, base, dDate, dTime);
+          if (el.b2bCostBadge) {
+            el.b2bCostBadge.textContent = `≤${plan.maxUnits}u · 0 if cached`;
+            el.b2bCostBadge.classList.toggle('hidden', !state.scriptUrl);
+          }
+          if (el.b2bBucketHint) {
+            el.b2bBucketHint.textContent = `${plan.distKm.toLocaleString()} km · Est. flight ≥${plan.minFlightHrs.toFixed(1)}h · ${plan.depBuckets.length} dep + ${plan.arrBuckets.length} arr buckets`;
+          }
+        } else if (el.b2bCostBadge) {
+          el.b2bCostBadge.textContent = '≤4–8u · 0 if cached';
+          el.b2bCostBadge.classList.toggle('hidden', !state.scriptUrl);
+        }
+        return ok;
+      }
+
+      function computeDutyMarginMin(arrLocalStr, deadlineDate, deadlineTime) {
+        const m = String(arrLocalStr || '').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})/);
+        if (!m || !deadlineDate || !deadlineTime) return null;
+        const [ay, am, ad] = m[1].split('-').map(Number);
+        const arrFakeMs = Date.UTC(ay, am - 1, ad, Number(m[2]), Number(m[3]));
+        const [dy, dm, dd] = deadlineDate.split('-').map(Number);
+        const [dh, dmin] = deadlineTime.split(':').map(Number);
+        const dlFakeMs = Date.UTC(dy, dm - 1, dd, dh, dmin);
+        return Math.round((dlFakeMs - arrFakeMs) / 60000);
+      }
+
+      function generateBackToBaseSample(deadlineDate) {
+        const dMinus2 = addDaysISO(deadlineDate, -2);
+        const dMinus1 = addDaysISO(deadlineDate, -1);
+
+        // Direct MIA -> DOH (820m = 13h40m): dep dMinus1 08:45 (-5) = 13:45Z -> arr deadlineDate 06:25 (+3) (1h35m before 08:00!)
+        const directFlights = [
+          buildSampleFlight(dMinus1, ['MIA', 'DOH', 'QR 778', 'Qatar Airways', '08:45', 820, 'S', 'T1', 'Airbus A350-1000'])
+        ];
+
+        // Leg 1 departures from MIA
+        const depFlights = [
+          // Via LHR (dep dMinus2 evening -> arr dMinus1 morning LHR)
+          buildSampleFlight(dMinus2, ['MIA', 'LHR', 'BA 208', 'British Airways', '20:45', 505, 'S', 'T5', 'Airbus A380-800']),
+          buildSampleFlight(dMinus2, ['MIA', 'LHR', 'AA 56', 'American Airlines', '21:15', 500, 'N', 'T3', 'Boeing 777-300ER']),
+          buildSampleFlight(dMinus2, ['MIA', 'LHR', 'VS 6', 'Virgin Atlantic', '22:30', 505, 'S', 'T3', 'Airbus A350-1000']),
+          // Via MAD (dep dMinus2 evening -> arr dMinus1 morning MAD)
+          buildSampleFlight(dMinus2, ['MIA', 'MAD', 'IB 6124', 'Iberia', '17:50', 515, 'S', 'T4S', 'Airbus A350-900']),
+          buildSampleFlight(dMinus2, ['MIA', 'MAD', 'AA 68', 'American Airlines', '18:45', 510, 'N', 'T4S', 'Boeing 777-200ER']),
+          // Via JFK (dep dMinus1 early morning -> arr JFK 08:30/09:15 for JFK->DOH wave landing before 08:00 DOH!)
+          buildSampleFlight(dMinus1, ['MIA', 'JFK', 'AA 306', 'American Airlines', '05:30', 180, 'N', 'T8', 'Boeing 737 MAX 8']),
+          buildSampleFlight(dMinus1, ['MIA', 'JFK', 'DL 442', 'Delta Air Lines', '06:15', 185, 'S', 'T4', 'Airbus A321']),
+          // Via IST (dep dMinus2 evening -> arr dMinus1 afternoon IST)
+          buildSampleFlight(dMinus2, ['MIA', 'IST', 'TK 78', 'Turkish Airlines', '21:20', 670, 'S', 'I', 'Boeing 787-9'])
+        ];
+
+        // Leg 2 arrivals into DOH landing on or before deadlineDate 08:00 (+3)
+        const arrFlights = [
+          // LHR -> DOH (410m = 6h50m, +3h TZ shift)
+          buildSampleFlight(dMinus1, ['LHR', 'DOH', 'QR 4', 'Qatar Airways', '14:15', 410, 'T4', 'T1', 'Airbus A380-800']),
+          buildSampleFlight(dMinus1, ['LHR', 'DOH', 'QR 8', 'Qatar Airways', '16:00', 410, 'T4', 'T1', 'Airbus A350-1000']),
+          buildSampleFlight(dMinus1, ['LHR', 'DOH', 'BA 123', 'British Airways', '20:30', 415, 'T5', 'T1', 'Boeing 787-9']),
+          buildSampleFlight(dMinus1, ['LHR', 'DOH', 'QR 2', 'Qatar Airways', '21:15', 410, 'T4', 'T1', 'Boeing 777-300ER']),
+          // MAD -> DOH (400m = 6h40m, +2h TZ shift)
+          buildSampleFlight(dMinus1, ['MAD', 'DOH', 'QR 150', 'Qatar Airways', '15:10', 400, 'T4S', 'T1', 'Boeing 787-9']),
+          buildSampleFlight(dMinus1, ['MAD', 'DOH', 'IB 6701', 'Iberia', '21:35', 405, 'T4S', 'T1', 'Airbus A330-200']),
+          buildSampleFlight(dMinus1, ['MAD', 'DOH', 'QR 152', 'Qatar Airways', '22:15', 400, 'T4S', 'T1', 'Boeing 787-8']),
+          // JFK -> DOH (745m = 12h25m, +8h TZ shift: dep 10:15 -> arr 06:40 DOH; dep 11:05 -> arr 07:30 DOH)
+          buildSampleFlight(dMinus1, ['JFK', 'DOH', 'QR 704', 'Qatar Airways', '10:15', 745, 'T8', 'T1', 'Airbus A350-1000']),
+          buildSampleFlight(dMinus1, ['JFK', 'DOH', 'QR 702', 'Qatar Airways', '11:05', 745, 'T8', 'T1', 'Boeing 777-300ER']),
+          // IST -> DOH (250m = 4h10m, 0h TZ shift)
+          buildSampleFlight(dMinus1, ['IST', 'DOH', 'QR 246', 'Qatar Airways', '20:10', 250, 'I', 'T1', 'Airbus A330-300']),
+          buildSampleFlight(dMinus1, ['IST', 'DOH', 'TK 780', 'Turkish Airlines', '23:55', 255, 'I', 'T1', 'Airbus A321']),
+          buildSampleFlight(deadlineDate, ['IST', 'DOH', 'QR 242', 'Qatar Airways', '01:15', 250, 'I', 'T1', 'Boeing 787-8'])
+        ];
+
+        // Extra same-country nearby escapes included in allBaseArrivals (0 extra units!)
+        // MCO (309 km from MIA): dep 08:35 (-5) -> arr 06:10 (+3) DOH; ATL (957 km): dep 09:15 (-5) -> arr 06:30 (+3) DOH
+        const nearbyEscapes = [
+          buildSampleFlight(dMinus1, ['MCO', 'DOH', 'QR 776', 'Qatar Airways', '08:35', 815, 'C', 'T1', 'Boeing 777-300ER']),
+          buildSampleFlight(dMinus1, ['ATL', 'DOH', 'QR 756', 'Qatar Airways', '09:15', 795, 'I', 'T1', 'Airbus A350-1000'])
+        ];
+
+        return {
+          directFlights,
+          depFlights,
+          arrFlights,
+          allBaseArrivals: [...directFlights, ...arrFlights, ...nearbyEscapes]
+        };
+      }
+
+      async function searchBackToBase() {
+        el.b2bErrorBanner.classList.add('hidden');
+        if (!validateB2bForm()) return;
+
+        const b2b = state.backToBase;
+        b2b.current = el.b2bInputCurrent.value.trim().toUpperCase();
+        b2b.base = el.b2bInputBase.value.trim().toUpperCase();
+        b2b.deadlineDate = el.b2bInputDate.value || addDaysISO(getTomorrowISO(), 1);
+        b2b.deadlineTime = el.b2bInputTime.value || '08:00';
+        b2b.activeHubFilter = 'ALL';
+        b2b.expandedScoreIds = new Set();
+
+        if (!state.scriptUrl) {
+          loadBackToBaseSample();
+          return;
+        }
+
+        const cacheKey = `B2B_${b2b.current}_${b2b.base}_${b2b.deadlineDate}_${b2b.deadlineTime}`;
+        if (!state.forceRefresh) {
+          const cached = getBrowserCache(cacheKey, BROWSER_CACHE_TTL_MS);
+          if (cached) {
+            b2b.directFlights = cached.directFlights || [];
+            b2b.depFlights = cached.depFlights || [];
+            b2b.arrFlights = cached.arrFlights || [];
+            b2b.allBaseArrivals = cached.allBaseArrivals || [];
+            b2b.dataSource = 'live';
+            b2b.hasResults = true;
+            b2b.telemetryText = `Browser cache (${b2b.current}→${b2b.base} by ${b2b.deadlineTime}) · 0u`;
+            el.b2bStandbyCard.classList.add('hidden');
+            el.b2bResultsWorkspace.classList.remove('hidden');
+            el.btnB2bReset.classList.remove('hidden');
+            renderBackToBaseResults();
+            renderBackendTab();
+            return;
+          }
+        }
+
+        const plan = computeB2bBuckets(b2b.current, b2b.base, b2b.deadlineDate, b2b.deadlineTime);
+        b2b.isLoading = true;
+        validateB2bForm();
+        updateStatusPill('fetching', 'Finding ways home...');
+        el.b2bStandbyCard.classList.add('hidden');
+        el.b2bResultsWorkspace.classList.add('hidden');
+        el.b2bLoadingSkeleton.classList.remove('hidden');
+
+        try {
+          const refreshParam = state.forceRefresh ? '&refresh=1' : '';
+          const url = `${state.scriptUrl}?action=backToBase&current=${encodeURIComponent(b2b.current)}&base=${encodeURIComponent(b2b.base)}&deadlineDate=${encodeURIComponent(b2b.deadlineDate)}&deadlineTime=${encodeURIComponent(b2b.deadlineTime)}&depBuckets=${encodeURIComponent(plan.depBuckets.join(','))}&arrBuckets=${encodeURIComponent(plan.arrBuckets.join(','))}&includeAllArrivals=1${refreshParam}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status} from proxy`);
+          const json = await res.json();
+          if (json.status === 'error') throw new Error(json.message || 'Proxy error');
+
+          b2b.directFlights = Array.isArray(json.directFlights) ? json.directFlights : [];
+          b2b.depFlights = Array.isArray(json.depFlights) ? json.depFlights : [];
+          b2b.arrFlights = Array.isArray(json.arrFlights) ? json.arrFlights : [];
+          b2b.allBaseArrivals = Array.isArray(json.allBaseArrivals) ? json.allBaseArrivals : [];
+          b2b.dataSource = 'live';
+          b2b.hasResults = true;
+
+          setBrowserCache(cacheKey, {
+            directFlights: b2b.directFlights,
+            depFlights: b2b.depFlights,
+            arrFlights: b2b.arrFlights,
+            allBaseArrivals: b2b.allBaseArrivals
+          });
+
+          const units = Number(json.unitsSpent || 0);
+          state.sessionUnits += units;
+          b2b.telemetryText = `Live MITM ${b2b.current}→${b2b.base} · ${units}u (${json.cacheSource || 'live'})`;
+
+          updateStatusPill('live', 'Live API');
+          el.b2bStandbyCard.classList.add('hidden');
+          el.b2bResultsWorkspace.classList.remove('hidden');
+          el.btnB2bReset.classList.remove('hidden');
+          renderBackToBaseResults();
+        } catch (err) {
+          updateStatusPill('error', 'API Error');
+          el.b2bErrorText.textContent = `Could not find ways home: ${err.message}`;
+          el.b2bErrorBanner.classList.remove('hidden');
+          el.b2bStandbyCard.classList.remove('hidden');
+        } finally {
+          b2b.isLoading = false;
+          el.b2bLoadingSkeleton.classList.add('hidden');
+          validateB2bForm();
+          renderBackendTab();
+        }
+      }
+
+      function loadBackToBaseSample() {
+        el.b2bErrorBanner.classList.add('hidden');
+        const b2b = state.backToBase;
+        b2b.current = 'MIA';
+        b2b.base = 'DOH';
+        b2b.deadlineDate = el.b2bInputDate.value || addDaysISO(getTomorrowISO(), 1);
+        b2b.deadlineTime = el.b2bInputTime.value || '08:00';
+        el.b2bInputCurrent.value = 'MIA';
+        el.b2bInputBase.value = 'DOH';
+        el.b2bInputDate.value = b2b.deadlineDate;
+        el.b2bInputTime.value = b2b.deadlineTime;
+
+        const sample = generateBackToBaseSample(b2b.deadlineDate);
+        b2b.directFlights = sample.directFlights;
+        b2b.depFlights = sample.depFlights;
+        b2b.arrFlights = sample.arrFlights;
+        b2b.allBaseArrivals = sample.allBaseArrivals;
+        b2b.hideDirects = false;
+        b2b.activeHubFilter = 'ALL';
+        b2b.expandedScoreIds = new Set();
+        b2b.dataSource = 'sample';
+        b2b.hasResults = true;
+        b2b.telemetryText = `Offline Sample (MIA→DOH by ${b2b.deadlineTime}) · 0 units`;
+
+        el.b2bStandbyCard.classList.add('hidden');
+        el.b2bResultsWorkspace.classList.remove('hidden');
+        el.btnB2bReset.classList.remove('hidden');
+        validateB2bForm();
+        renderBackToBaseResults();
+        renderBackendTab();
+      }
+
+      function computeBackToBasePairs() {
+        const b2b = state.backToBase;
+        const onTimeArr = (b2b.arrFlights || []).filter(f => {
+          const margin = computeDutyMarginMin(f.arrLocal, b2b.deadlineDate, b2b.deadlineTime);
+          return margin === null || margin >= 0;
+        });
+
+        const depByHub = {};
+        (b2b.depFlights || []).forEach(f => {
+          if (!f.to || f.to === b2b.base || f.to === b2b.current) return;
+          if (!depByHub[f.to]) depByHub[f.to] = [];
+          depByHub[f.to].push(f);
+        });
+
+        const arrByHub = {};
+        onTimeArr.forEach(f => {
+          if (!f.from || f.from === b2b.current || f.from === b2b.base) return;
+          if (!arrByHub[f.from]) arrByHub[f.from] = [];
+          arrByHub[f.from].push(f);
+        });
+
+        const rawPairs = [];
+        const hubStats = {};
+        const directMin = b2b.directFlights.length
+          ? Math.min(...b2b.directFlights.map(d => d.durationMin || 99999))
+          : null;
+
+        Object.keys(depByHub).forEach(hub => {
+          if (!arrByHub[hub]) return;
+          const hubMct = getHubMct(hub);
+          const l1List = depByHub[hub];
+          const l2List = arrByHub[hub];
+
+          l1List.forEach(l1 => {
+            const l1Dep = parseUtcMs(l1.depUtc);
+            const l1Arr = parseUtcMs(l1.arrUtc);
+            if (!l1Dep || !l1Arr) return;
+            const l1Dur = Math.round((l1Arr - l1Dep) / 60000) || l1.durationMin || 0;
+
+            l2List.forEach(l2 => {
+              const l2Dep = parseUtcMs(l2.depUtc);
+              const l2Arr = parseUtcMs(l2.arrUtc);
+              if (!l2Dep || !l2Arr) return;
+              const l2Dur = Math.round((l2Arr - l2Dep) / 60000) || l2.durationMin || 0;
+              const layoverMin = Math.round((l2Dep - l1Arr) / 60000);
+              if (layoverMin < 40 || layoverMin > 1440) return;
+
+              const cls = classifyLayover(layoverMin, hubMct);
+              if (!cls.valid) return;
+
+              const totalMin = Math.round((l2Arr - l1Dep) / 60000);
+              const dutyMarginMin = computeDutyMarginMin(l2.arrLocal, b2b.deadlineDate, b2b.deadlineTime);
+              if (dutyMarginMin != null && dutyMarginMin < 0) return;
+
+              const arrT = fmtTerm(l1.arrTerminal);
+              const depT = fmtTerm(l2.depTerminal);
+              let termNote = 'Terminal N/A';
+              let isTermChange = false;
+              if (arrT && depT) {
+                if (arrT === depT) termNote = `Same terminal (${arrT})`;
+                else {
+                  termNote = `Terminal change (${arrT} → ${depT})`;
+                  isTermChange = true;
+                }
+              } else if (arrT || depT) {
+                termNote = arrT ? `Arr ${arrT}` : `Dep ${depT}`;
+              }
+
+              rawPairs.push({
+                id: `B2B_${hub}__${l1.id}__${l2.id}`,
+                isBackToBase: true,
+                hub,
+                hubMct,
+                origin: b2b.current,
+                dest: b2b.base,
+                leg1: { ...l1, durationMin: l1Dur },
+                leg2: { ...l2, durationMin: l2Dur },
+                layoverMin,
+                totalMin,
+                flyingMin: l1Dur + l2Dur,
+                arrUtcMs: l2Arr,
+                dutyMarginMin,
+                tier: cls.tier,
+                tierLabel: cls.label,
+                tierColor: cls.colorVar,
+                tierInk: cls.inkVar,
+                termNote,
+                isTermChange
+              });
+            });
+          });
+        });
+
+        const fastest1Stop = rawPairs.length ? Math.min(...rawPairs.map(p => p.totalMin)) : null;
+        const baselineMin = directMin != null ? directMin : fastest1Stop;
+
+        rawPairs.forEach(pair => {
+          const onTimeHubLeg2 = arrByHub[pair.hub] || [];
+          pair.scoreData = scoreConnection(pair, onTimeHubLeg2, baselineMin, { deadlineMode: true });
+          if (!hubStats[pair.hub]) hubStats[pair.hub] = { hub: pair.hub, count: 0, topScore: 0 };
+          hubStats[pair.hub].count++;
+          if (pair.scoreData.total > hubStats[pair.hub].topScore) {
+            hubStats[pair.hub].topScore = pair.scoreData.total;
+          }
+        });
+
+        const hubList = Object.values(hubStats).sort((a, b) => b.topScore - a.topScore || b.count - a.count);
+        return { pairs: rawPairs, hubList, directMin };
+      }
+
+      function renderBackToBaseResults() {
+        const b2b = state.backToBase;
+        if (!b2b.hasResults) return;
+
+        const { pairs, hubList, directMin } = computeBackToBasePairs();
+        const onTimeDirects = (b2b.directFlights || []).filter(f => {
+          const m = computeDutyMarginMin(f.arrLocal, b2b.deadlineDate, b2b.deadlineTime);
+          return m === null || m >= 0;
+        });
+
+        // 1. Ocean-Teal Duty Deadline Hero Banner
+        const directsHtml = (!b2b.hideDirects && onTimeDirects.length)
+          ? `<div class="b2b-direct-list">
+              ${onTimeDirects.map(d => {
+                const margin = computeDutyMarginMin(d.arrLocal, b2b.deadlineDate, b2b.deadlineTime);
+                const marginTxt = margin != null ? `Arrives ${fmtDur(margin)} before ${b2b.deadlineTime} deadline` : 'On time';
+                return `
+                  <div class="b2b-direct-chip tabular">
+                    <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      ${renderAirlineLogo(d.code, d.airline, 26, 'hero-logo')}
+                      <strong>${esc(d.code)}</strong>
+                      <span>${esc(d.airline)}</span>
+                      ${renderAlliancePill(getCarrierAlliance(d.code, d.airline))}
+                      <span>&middot; ${esc(b2b.current)} ${extractHHMM(d.depLocal)} &rarr; ${esc(b2b.base)} ${extractHHMM(d.arrLocal)} (${fmtDur(d.durationMin)})</span>
+                    </span>
+                    <span class="tier-pill tier-low">${esc(marginTxt)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+          : (b2b.hideDirects
+              ? `<div style="font-size:12.5px; opacity:0.9; margin-top:6px;">Direct flights hidden — focusing on 1-stop hubs &amp; nearby escapes.</div>`
+              : `<div style="font-size:12.5px; opacity:0.9; margin-top:6px;">No nonstop ${esc(b2b.current)} &rarr; ${esc(b2b.base)} flights land before ${esc(b2b.deadlineTime)}. Showing auto-discovered 1-stop hubs below.</div>`);
+
+        el.b2bHeroSection.innerHTML = `
+          <div class="card hero-verdict-card">
+            <div class="hero-top" style="flex-direction:column; align-items:stretch;">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <div class="hero-eyebrow tabular">Duty Deadline Recovery &middot; ${esc(b2b.current)} &rarr; ${esc(b2b.base)}</div>
+                  <div class="hero-duration tabular" style="font-size:28px;">Back to ${esc(b2b.base)} by ${esc(b2b.deadlineDate)} ${esc(b2b.deadlineTime)}</div>
+                  <div class="hero-flight-meta tabular">${onTimeDirects.length} nonstop &middot; ${hubList.length} auto-discovered hubs (${pairs.length} 1-stop options) landing before deadline</div>
+                </div>
+                <label style="display:inline-flex; align-items:center; gap:9px; background:rgba(255,255,255,0.16); padding:8px 12px; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:700; white-space:nowrap;">
+                  <span>Direct is Full (Hide Directs)</span>
+                  <button type="button" id="btnB2bHideDirects" class="switch-btn" role="switch" aria-checked="${b2b.hideDirects ? 'true' : 'false'}" aria-label="Direct is Full Hide Directs">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </label>
+              </div>
+              ${directsHtml}
+            </div>
+          </div>
+        `;
+
+        // 2. Auto-Discovered Hub Filter Pills
+        if (b2b.activeHubFilter !== 'ALL' && !hubList.some(h => h.hub === b2b.activeHubFilter)) {
+          b2b.activeHubFilter = 'ALL';
+        }
+        el.b2bHubPillsRow.innerHTML = `
+          <button type="button" role="tab" aria-selected="${b2b.activeHubFilter === 'ALL'}" class="hub-pill ${b2b.activeHubFilter === 'ALL' ? 'active' : ''}" data-b2b-hub="ALL">
+            <span>All Hubs</span>
+            <span class="hub-pill-count tabular">${pairs.length}</span>
+          </button>
+          ${hubList.map(h => {
+            const city = getAirportCity(h.hub);
+            const active = b2b.activeHubFilter === h.hub;
+            return `
+              <button type="button" role="tab" aria-selected="${active}" class="hub-pill ${active ? 'active' : ''}" data-b2b-hub="${esc(h.hub)}">
+                <span>Via ${esc(h.hub)}${city ? ` · ${esc(city)}` : ''}</span>
+                <span class="hub-pill-count tabular">${h.count} · ★${h.topScore}</span>
+              </button>
+            `;
+          }).join('')}
+        `;
+
+        // 3. Inbound Route Cards (reusing v3.1 Connection Card + Buffer-Before-Duty + Save to Compare)
+        let visible = b2b.activeHubFilter === 'ALL'
+          ? [...pairs]
+          : pairs.filter(p => p.hub === b2b.activeHubFilter);
+
+        visible.sort((a, b) => {
+          if (b2b.sortBy === 'buffer') return (b.dutyMarginMin || 0) - (a.dutyMarginMin || 0);
+          if (b2b.sortBy === 'fastest') return a.totalMin - b.totalMin;
+          return (b.scoreData ? b.scoreData.total : 0) - (a.scoreData ? a.scoreData.total : 0) || a.totalMin - b.totalMin;
+        });
+
+        const routeKey = `${b2b.current}-${b2b.base}`;
+        const savedIds = new Set((state.savedMap[routeKey] || []).map(s => s.id));
+        const maxScale = Math.max(directMin || 0, ...visible.map(p => p.totalMin), 1);
+
+        if (!visible.length) {
+          el.b2bRoutesList.innerHTML = `
+            <div class="card" style="padding:24px; text-align:center; color:var(--ink-secondary); font-size:13px;">
+              No 1-stop connections found landing before ${esc(b2b.deadlineDate)} ${esc(b2b.deadlineTime)}. Check Same-Country Nearby Escapes below.
+            </div>
+          `;
+        } else {
+          el.b2bRoutesList.innerHTML = visible.map(p => {
+            const sc = p.scoreData;
+            const isSaved = savedIds.has(p.id);
+            const isExpanded = b2b.expandedScoreIds.has(p.id);
+            const l1Pct = (p.leg1.durationMin / maxScale) * 100;
+            const layPct = (p.layoverMin / maxScale) * 100;
+            const l2Pct = (p.leg2.durationMin / maxScale) * 100;
+            const deltaMin = directMin != null ? (p.totalMin - directMin) : null;
+            const layBarColor = p.tier === 'low' ? '#3DB47A' : (p.tier === 'mid' ? '#EAB308' : (p.tier === 'high' ? '#F08030' : '#EF4444'));
+            const layBarInk = p.tier === 'mid' ? '#1E293B' : '#FFFFFF';
+            const hubCity = getAirportCity(p.hub);
+            const hubCityLabel = hubCity ? `${hubCity} ${p.hub}` : p.hub;
+            const backupHubText = sc.backupCount > 0 ? `+${sc.backupCount} pre-duty ${sc.backupCount === 1 ? 'backup' : 'backups'}` : 'Last flight before duty';
+            const marginTxt = p.dutyMarginMin != null
+              ? `Arrives ${fmtDur(p.dutyMarginMin)} before ${b2b.deadlineTime} deadline`
+              : `Lands by ${b2b.deadlineTime}`;
+            const isTightDuty = p.dutyMarginMin != null && p.dutyMarginMin < 75;
+
+            const bottomPills = [
+              sc.backupCount > 0
+                ? `<span class="meta-tag good tabular">+${sc.backupCount} pre-duty ${sc.backupCount === 1 ? 'backup' : 'backups'}</span>`
+                : `<span class="meta-tag warn">Last flight before duty</span>`,
+              `<span class="meta-tag">${esc(p.termNote)}</span>`
+            ];
+            if (sc.sameAlliance && sc.al1) {
+              bottomPills.push(`<span class="meta-tag ${sc.preferredMatchType === 'full' ? 'pref' : ''}">${esc(sc.al1)} Alliance Match</span>`);
+            }
+            (sc.contextTags || []).slice(0, 3).forEach(t => {
+              bottomPills.push(`<span class="meta-tag ${esc(t.tone || '')}">${esc(t.label)}</span>`);
+            });
+
+            return `
+              <article class="card onward-card ${isSaved ? 'is-saved' : ''}">
+                <div class="onward-top-row">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="score-pill-btn tabular" data-b2b-toggle-score="${esc(p.id)}" aria-expanded="${isExpanded}" style="background-color:${esc(sc.tier.pillBg)}; color:#FFFFFF;">
+                      ${scorePillIconSvg(sc.tier.icon)}
+                      <span class="score-num">${sc.total}</span>
+                      <span>&middot; ${esc(sc.tier.label)}</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${isExpanded ? 180 : 0}deg); transition:transform 160ms;"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <span class="total-duration-big tabular">${fmtDur(p.totalMin)}</span>
+                    <span class="duty-buffer-pill tabular ${isTightDuty ? 'tight' : ''}">&#9201; ${esc(marginTxt)}</span>
+                    ${deltaMin != null ? `<span class="delta-badge tabular">${deltaMin >= 0 ? '+' : '-'}${fmtDur(deltaMin)} vs Direct</span>` : ''}
+                    <span class="layover-soft-pill tier-${p.tier} tabular">${tierIconSvg(p.tier)}<span>${p.tierLabel} &middot; ${fmtDur(p.layoverMin)}</span></span>
+                    ${(sc.hardGates || []).map(g => `<span class="gate-pill ${esc(g.severity)}">${esc(g.badge)}</span>`).join('')}
+                  </div>
+
+                  <button type="button" class="save-compare-btn ${isSaved ? 'saved' : ''}" data-b2b-save="${esc(p.id)}">
+                    ${isSaved
+                      ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Saved</span>`
+                      : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Save to Compare</span>`}
+                  </button>
+                </div>
+
+                ${isExpanded ? renderScoreBreakdownHtml(p) : ''}
+
+                <div class="journey-bar-box no-direct">
+                  <div class="stacked-bar-26">
+                    <div class="bar-seg seg-leg1 tabular" style="width:${l1Pct.toFixed(1)}%;">${l1Pct > 12 ? fmtDur(p.leg1.durationMin) : ''}</div>
+                    <div class="bar-seg seg-layover tabular" style="width:${layPct.toFixed(1)}%; background-color:${layBarColor}; color:${layBarInk};">${layPct > 7 ? fmtDur(p.layoverMin) : ''}</div>
+                    <div class="bar-seg seg-leg2 tabular" style="width:${l2Pct.toFixed(1)}%;">${l2Pct > 12 ? fmtDur(p.leg2.durationMin) : ''}</div>
+                  </div>
+                </div>
+
+                <div class="ribbon-grid">
+                  <div class="ribbon-leg">
+                    <div class="ribbon-leg-body">
+                      ${renderAirlineLogo(p.leg1.code, p.leg1.airline, 32, 'clean-logo')}
+                      <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+                        <span class="ribbon-times tabular">${esc(p.origin)} ${extractHHMM(p.leg1.depLocal)} &rarr; ${esc(p.hub)} ${extractHHMM(p.leg1.arrLocal)}</span>
+                        <span class="ribbon-meta tabular">${esc(p.leg1.code)} &middot; ${fmtDur(p.leg1.durationMin)}${p.leg1.aircraft && p.leg1.aircraft !== '—' ? ` &middot; ${esc(p.leg1.aircraft)}` : ''}</span>
+                        ${sc.al1 ? `<div>${renderAlliancePill(sc.al1)}</div>` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ribbon-hub-node">
+                    <span class="tabular" style="font-size:12.5px; font-weight:800; color:#0F172A;">${fmtDur(p.layoverMin)} in ${esc(hubCityLabel)}</span>
+                    <span style="font-size:11.5px; font-weight:600; color:${p.isTermChange ? '#C2410C' : '#475569'};">${esc(p.termNote)}</span>
+                    <span class="tabular" style="font-size:11.5px; font-weight:700; color:${sc.backupCount > 0 ? '#047857' : '#B45309'};">${esc(backupHubText)}</span>
+                  </div>
+
+                  <div class="ribbon-leg right">
+                    <div class="ribbon-leg-body">
+                      ${renderAirlineLogo(p.leg2.code, p.leg2.airline, 32, 'clean-logo')}
+                      <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+                        <span class="ribbon-times tabular">${esc(p.hub)} ${extractHHMM(p.leg2.depLocal)} &rarr; ${esc(p.dest)} ${extractHHMM(p.leg2.arrLocal)}</span>
+                        <span class="ribbon-meta tabular">${esc(p.leg2.code)} &middot; ${fmtDur(p.leg2.durationMin)}${p.leg2.aircraft && p.leg2.aircraft !== '—' ? ` &middot; ${esc(p.leg2.aircraft)}` : ''}</span>
+                        ${sc.al2 ? `<div>${renderAlliancePill(sc.al2)}</div>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-meta-row">${bottomPills.join('')}</div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        // 4. Zero-Extra-Unit Same-Country Nearby Escapes (from allBaseArrivals)
+        renderBackToBaseNearbyEscapes();
+      }
+
+      function renderBackToBaseNearbyEscapes() {
+        const b2b = state.backToBase;
+        const speedKmh = (SCORING_CONFIG.nearbyEscape && SCORING_CONFIG.nearbyEscape.groundEstimateSpeedKmh) || 75;
+        const overheadMin = (SCORING_CONFIG.nearbyEscape && SCORING_CONFIG.nearbyEscape.groundTransferOverheadMin) || 25;
+        const effPref = getEffectivePreferredCarriers();
+        const radii = [350, 800, 1000, 1400];
+
+        const { origin: curMeta, nearby } = findSameCountryNearbyAirports(b2b.current, b2b.nearbyRadiusKm);
+        const byFrom = {};
+        (b2b.allBaseArrivals || []).forEach(f => {
+          if (!f.from || f.from === b2b.current) return;
+          const margin = computeDutyMarginMin(f.arrLocal, b2b.deadlineDate, b2b.deadlineTime);
+          if (margin != null && margin < 0) return;
+          const code = String(f.from).toUpperCase();
+          if (!byFrom[code]) byFrom[code] = [];
+          byFrom[code].push({ ...f, dutyMarginMin: margin });
+        });
+
+        const escapeAirports = nearby
+          .filter(ap => byFrom[ap.iata] && byFrom[ap.iata].length > 0)
+          .map(ap => ({
+            ...ap,
+            groundMin: Math.round((ap.distKm / speedKmh) * 60) + overheadMin,
+            flights: byFrom[ap.iata]
+          }));
+
+        const bodyHtml = escapeAirports.length
+          ? `<div class="escape-grid">
+              ${escapeAirports.map(ap => `
+                <div class="escape-airport-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div style="min-width:0;">
+                      <div style="font-size:15px; font-weight:800; display:flex; align-items:center; gap:5px;" class="tabular">
+                        <span style="color:#02678A;">${esc(ap.iata)}</span>
+                        <span style="color:#64748B;">&rarr;</span>
+                        <span>${esc(b2b.base)}</span>
+                      </div>
+                      <div style="font-size:11px; color:var(--ink-secondary); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(ap.city)} &middot; ${esc(ap.name)}</div>
+                    </div>
+                    <span class="escape-nonstop-badge tabular">${ap.flights.length} pre-duty</span>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:11px; font-weight:700;" class="tabular">
+                    <span class="ctx-tag">${ap.distKm} km from ${esc(b2b.current)}</span>
+                    <span class="ctx-tag">~${fmtDur(ap.groundMin)} ground est.</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    ${ap.flights.map(f => {
+                      const isPref = effPref.has(extractIata(f.code));
+                      const mTxt = f.dutyMarginMin != null ? `${fmtDur(f.dutyMarginMin)} before ${b2b.deadlineTime}` : 'On time';
+                      return `
+                        <div class="escape-flight-row ${isPref ? 'preferred-highlight' : ''}">
+                          <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
+                            ${renderAirlineLogo(f.code, f.airline, 24, 'chip-logo')}
+                            <div style="min-width:0;">
+                              <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                                <strong class="tabular" style="font-size:12px;">${esc(f.code)}</strong>
+                                ${renderAlliancePill(getCarrierAlliance(f.code, f.airline))}
+                              </div>
+                              <div style="font-size:10.5px; color:#047857; font-weight:700;" class="tabular">${esc(mTxt)}</div>
+                            </div>
+                          </div>
+                          <div class="escape-sched-col">
+                            <div class="escape-sched-times">${esc(ap.iata)} ${extractHHMM(f.depLocal)} &rarr; ${esc(b2b.base)} ${extractHHMM(f.arrLocal)}</div>
+                            <div class="escape-sched-sub">${fmtDur(f.durationMin)}</div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+          : `<div style="font-size:13px; color:var(--ink-secondary);">No same-country (${esc(curMeta ? curMeta.country : '?')}) alternate airports within <strong>${b2b.nearbyRadiusKm} km</strong> of ${esc(b2b.current)} have nonstop arrivals into ${esc(b2b.base)} before ${esc(b2b.deadlineTime)}.</div>`;
+
+        el.b2bNearbySection.innerHTML = `
+          <div class="nearby-header">
+            <div>
+              <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--hero-surface);">Zero-Extra-Unit Nearby Same-Country Escapes</div>
+              <div style="font-size:13px; color:var(--ink-secondary); margin-top:2px;">Nonstop flights to ${esc(b2b.base)} before ${esc(b2b.deadlineTime)} from other airports in the same country as ${esc(b2b.current)} (already included in arrivals).</div>
+            </div>
+            <div class="radius-seg" role="radiogroup" aria-label="Back to Base Escape Radius">
+              ${radii.map(r => `<button type="button" class="radius-btn tabular ${b2b.nearbyRadiusKm === r ? 'active' : ''}" data-b2b-radius="${r}">${r} km</button>`).join('')}
+            </div>
+          </div>
+          ${bodyHtml}
+        `;
       }
 
       function switchTab(tab) {
@@ -6213,8 +9175,8 @@
         const saveBtn = e.target.closest('[data-toggle-save]');
         if (!saveBtn) return;
         const id = saveBtn.dataset.toggleSave;
-        const key = getRouteKey();
-        if (!key) return;
+        const key = `${state.origin}-${state.dest}`;
+        if (!state.origin || !state.dest) return;
         const list = state.savedMap[key] || [];
         const idx = list.findIndex(x => x.id === id);
         if (idx >= 0) {
@@ -6225,6 +9187,7 @@
           if (pair) list.push(pair);
         }
         state.savedMap[key] = list;
+        state.lastSavedRouteKey = key;
         persistSavedMap();
         updateCompareBadges();
         renderSectionB();
@@ -6235,7 +9198,7 @@
         renderSectionB();
       });
 
-      // Compare View Actions
+      // Compare View Actions & Export Snapshot
       el.compareContainer.addEventListener('click', (e) => {
         if (e.target.closest('#btnCompareGoExplore')) {
           switchTab('explore');
@@ -6250,6 +9213,7 @@
           updateCompareBadges();
           renderCompareView();
           if (state.hasResults) renderSectionB();
+          if (state.backToBase.hasResults) renderBackToBaseResults();
         }
       });
 
@@ -6261,6 +9225,259 @@
         updateCompareBadges();
         renderCompareView();
         if (state.hasResults) renderSectionB();
+        if (state.backToBase.hasResults) renderBackToBaseResults();
+      });
+
+      el.btnExportSnapshot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = el.exportDropdown.classList.toggle('hidden');
+        el.btnExportSnapshot.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (el.exportDropdown && !el.exportDropdown.classList.contains('hidden')) {
+          if (!e.target.closest('#exportSnapshotWrap')) {
+            el.exportDropdown.classList.add('hidden');
+            el.btnExportSnapshot.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+
+      el.btnExportPng.addEventListener('click', exportComparePng);
+      el.btnExportBrief.addEventListener('click', copyCrewBriefText);
+      el.btnExportPrint.addEventListener('click', () => {
+        el.exportDropdown.classList.add('hidden');
+        window.print();
+      });
+
+      // Mode Launcher Rail & Cross-Mode Shortcuts (0 API calls)
+      document.querySelectorAll('.mode-tile[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+
+      el.btnExploreEverywhere.addEventListener('click', () => {
+        const carryOrigin = el.inputOrigin.value.trim().toUpperCase() || state.origin || 'DOH';
+        const carryDate = el.inputDate.value || state.date || getTomorrowISO();
+        el.gaInputOrigin.value = carryOrigin;
+        el.gaInputDate.value = carryDate;
+        state.goAnywhere.origin = carryOrigin;
+        state.goAnywhere.date = carryDate;
+        switchMode('goAnywhere');
+      });
+
+      // Mode 2: Go Anywhere Event Listeners
+      el.gaInputOrigin.addEventListener('input', () => {
+        el.gaInputOrigin.value = el.gaInputOrigin.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3);
+        state.goAnywhere.origin = el.gaInputOrigin.value;
+        validateGaForm();
+      });
+
+      el.gaInputDate.addEventListener('change', () => {
+        state.goAnywhere.date = el.gaInputDate.value || getTomorrowISO();
+        validateGaForm();
+        if (state.goAnywhere.hasResults) renderGoAnywhereResults();
+      });
+
+      el.gaSelectWindow.addEventListener('change', () => {
+        state.goAnywhere.window = el.gaSelectWindow.value || 'pm';
+        validateGaForm();
+        if (state.goAnywhere.hasResults) renderGoAnywhereResults();
+      });
+
+      el.gaStayChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-ga-stay]');
+        if (!chip) return;
+        state.goAnywhere.stayDays = Number(chip.dataset.gaStay) || 3;
+        el.gaStayChips.querySelectorAll('[data-ga-stay]').forEach(c => {
+          c.classList.toggle('active', Number(c.dataset.gaStay) === state.goAnywhere.stayDays);
+        });
+        updateGaReturnDayHint();
+        if (state.goAnywhere.hasResults) renderGoAnywhereResults();
+      });
+
+      el.btnGaDiscover.addEventListener('click', discoverGoAnywhere);
+      el.btnGaRetry.addEventListener('click', discoverGoAnywhere);
+      el.btnGaLoadSample.addEventListener('click', loadGoAnywhereSample);
+      el.btnGaReset.addEventListener('click', () => {
+        const ga = state.goAnywhere;
+        ga.hasResults = false;
+        ga.depFlights = [];
+        ga.routesByTo = {};
+        ga.loadOverrides = {};
+        ga.expandedDests = new Set();
+        ga.telemetryText = '';
+        el.gaResultsWorkspace.classList.add('hidden');
+        el.btnGaReset.classList.add('hidden');
+        el.gaStandbyCard.classList.remove('hidden');
+        el.gaErrorBanner.classList.add('hidden');
+        renderBackendTab();
+      });
+
+      el.gaSelectSort.addEventListener('change', () => {
+        state.goAnywhere.sortBy = el.gaSelectSort.value;
+        renderGoAnywhereResults();
+      });
+
+      el.gaDurationFilter.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ga-dur]');
+        if (!btn) return;
+        state.goAnywhere.durFilter = btn.dataset.gaDur;
+        el.gaDurationFilter.querySelectorAll('[data-ga-dur]').forEach(b => {
+          b.classList.toggle('active', b.dataset.gaDur === state.goAnywhere.durFilter);
+        });
+        renderGoAnywhereResults();
+      });
+
+      el.btnGaPrefOnly.addEventListener('click', () => {
+        state.goAnywhere.prefOnly = !state.goAnywhere.prefOnly;
+        renderGoAnywhereResults();
+      });
+
+      el.gaFilterSearch.addEventListener('input', () => {
+        state.goAnywhere.searchQuery = el.gaFilterSearch.value;
+        renderGoAnywhereResults();
+      });
+
+      el.gaDestGrid.addEventListener('click', (e) => {
+        const expBtn = e.target.closest('[data-ga-expand]');
+        if (expBtn) {
+          const code = expBtn.dataset.gaExpand;
+          if (state.goAnywhere.expandedDests.has(code)) state.goAnywhere.expandedDests.delete(code);
+          else state.goAnywhere.expandedDests.add(code);
+          renderGoAnywhereResults();
+          return;
+        }
+        const loadBtn = e.target.closest('[data-ga-load]');
+        if (loadBtn) {
+          const code = loadBtn.dataset.gaLoad;
+          state.goAnywhere.loadOverrides[code] = loadBtn.dataset.loadVal || 'auto';
+          renderGoAnywhereResults();
+          return;
+        }
+        const verifyBtn = e.target.closest('[data-ga-verify]');
+        if (verifyBtn) {
+          verifyGaExactReturn(verifyBtn.dataset.gaVerify);
+          return;
+        }
+        const planOutBtn = e.target.closest('[data-ga-plan-outbound]');
+        if (planOutBtn) {
+          const destCode = planOutBtn.dataset.gaPlanOutbound;
+          el.inputOrigin.value = state.goAnywhere.origin || 'DOH';
+          el.inputDest.value = destCode;
+          el.inputDate.value = state.goAnywhere.date || getTomorrowISO();
+          validateForm();
+          switchMode('planRoute');
+          return;
+        }
+        const checkRetBtn = e.target.closest('[data-ga-check-return]');
+        if (checkRetBtn) {
+          const destCode = checkRetBtn.dataset.gaCheckReturn;
+          const retDate = addDaysISO(state.goAnywhere.date || getTomorrowISO(), state.goAnywhere.stayDays || 3);
+          el.b2bInputCurrent.value = destCode;
+          el.b2bInputBase.value = state.goAnywhere.origin || 'DOH';
+          el.b2bInputDate.value = retDate;
+          el.b2bInputTime.value = '08:00';
+          state.backToBase.current = destCode;
+          state.backToBase.base = state.goAnywhere.origin || 'DOH';
+          state.backToBase.deadlineDate = retDate;
+          state.backToBase.deadlineTime = '08:00';
+          validateB2bForm();
+          switchMode('backToBase');
+        }
+      });
+
+      // Mode 3: Back to Base Event Listeners
+      [el.b2bInputCurrent, el.b2bInputBase].forEach(inp => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3);
+          validateB2bForm();
+        });
+      });
+
+      el.btnB2bSwap.addEventListener('click', () => {
+        const tmp = el.b2bInputCurrent.value;
+        el.b2bInputCurrent.value = el.b2bInputBase.value;
+        el.b2bInputBase.value = tmp;
+        validateB2bForm();
+      });
+
+      el.b2bInputDate.addEventListener('change', validateB2bForm);
+      el.b2bInputTime.addEventListener('change', validateB2bForm);
+      el.btnB2bSearch.addEventListener('click', searchBackToBase);
+      el.btnB2bRetry.addEventListener('click', searchBackToBase);
+      el.btnB2bLoadSample.addEventListener('click', loadBackToBaseSample);
+
+      el.btnB2bReset.addEventListener('click', () => {
+        const b2b = state.backToBase;
+        b2b.hasResults = false;
+        b2b.directFlights = [];
+        b2b.depFlights = [];
+        b2b.arrFlights = [];
+        b2b.allBaseArrivals = [];
+        b2b.expandedScoreIds = new Set();
+        b2b.telemetryText = '';
+        el.b2bResultsWorkspace.classList.add('hidden');
+        el.btnB2bReset.classList.add('hidden');
+        el.b2bStandbyCard.classList.remove('hidden');
+        el.b2bErrorBanner.classList.add('hidden');
+        renderBackendTab();
+      });
+
+      el.b2bHeroSection.addEventListener('click', (e) => {
+        if (e.target.closest('#btnB2bHideDirects')) {
+          state.backToBase.hideDirects = !state.backToBase.hideDirects;
+          renderBackToBaseResults();
+        }
+      });
+
+      el.b2bHubPillsRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-b2b-hub]');
+        if (!btn) return;
+        state.backToBase.activeHubFilter = btn.dataset.b2bHub;
+        renderBackToBaseResults();
+      });
+
+      el.b2bSelectSort.addEventListener('change', () => {
+        state.backToBase.sortBy = el.b2bSelectSort.value;
+        renderBackToBaseResults();
+      });
+
+      el.b2bRoutesList.addEventListener('click', (e) => {
+        const scoreBtn = e.target.closest('[data-b2b-toggle-score]');
+        if (scoreBtn) {
+          const sid = scoreBtn.dataset.b2bToggleScore;
+          if (state.backToBase.expandedScoreIds.has(sid)) state.backToBase.expandedScoreIds.delete(sid);
+          else state.backToBase.expandedScoreIds.add(sid);
+          renderBackToBaseResults();
+          return;
+        }
+        const saveBtn = e.target.closest('[data-b2b-save]');
+        if (saveBtn) {
+          const sid = saveBtn.dataset.b2bSave;
+          const b2b = state.backToBase;
+          const key = `${b2b.current}-${b2b.base}`;
+          const list = state.savedMap[key] || [];
+          const idx = list.findIndex(x => x.id === sid);
+          if (idx >= 0) {
+            list.splice(idx, 1);
+          } else {
+            const { pairs } = computeBackToBasePairs();
+            const found = pairs.find(p => p.id === sid);
+            if (found) list.push(found);
+          }
+          state.savedMap[key] = list;
+          state.lastSavedRouteKey = key;
+          persistSavedMap();
+          updateCompareBadges();
+          renderBackToBaseResults();
+        }
+      });
+
+      el.b2bNearbySection.addEventListener('click', (e) => {
+        const radBtn = e.target.closest('[data-b2b-radius]');
+        if (!radBtn) return;
+        state.backToBase.nearbyRadiusKm = Number(radBtn.dataset.b2bRadius) || 1000;
+        renderBackToBaseNearbyEscapes();
       });
 
       // Backend Tab Actions (NEVER auto-fetches)
@@ -6271,7 +9488,9 @@
         else localStorage.removeItem(STORAGE_URL_KEY);
         syncIdleStatus();
         validateForm();
-        el.urlSavedFeedback.textContent = url ? 'Saved! No API call made until you click Map Routes.' : 'Switched to Demo Mode.';
+        validateGaForm();
+        validateB2bForm();
+        el.urlSavedFeedback.textContent = url ? 'Saved! No API call made until you trigger a search.' : 'Switched to Demo Mode.';
         el.urlSavedFeedback.classList.remove('hidden');
       });
 
@@ -6281,6 +9500,8 @@
         localStorage.removeItem(STORAGE_URL_KEY);
         syncIdleStatus();
         validateForm();
+        validateGaForm();
+        validateB2bForm();
         el.urlSavedFeedback.textContent = 'Disconnected. App is now in Demo Mode.';
         el.urlSavedFeedback.classList.remove('hidden');
       });
@@ -6300,9 +9521,17 @@
       // =========================================================================
       el.inputDate.value = state.date;
       el.selectSort.value = state.sortBy;
+      el.gaInputOrigin.value = state.goAnywhere.origin;
+      el.gaInputDate.value = state.goAnywhere.date;
+      el.gaSelectWindow.value = state.goAnywhere.window;
+      el.b2bInputDate.value = state.backToBase.deadlineDate;
+      el.b2bInputTime.value = state.backToBase.deadlineTime;
+
       syncIdleStatus();
       syncProfileUI();
       validateForm();
+      validateGaForm();
+      validateB2bForm();
       updateCompareBadges();
       renderBackendTab();
       loadStaticDatabases();
